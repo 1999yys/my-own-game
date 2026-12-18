@@ -1,0 +1,1 @@
+{"name":"my-own-game","private":true,"engines":{"node":">=22.13"},"scripts":{"start":"node server/main.mjs","test":"node --test"}}

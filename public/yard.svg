@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" preserveAspectRatio="none">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9fc7b9"/><stop offset="1" stop-color="#fff1b7"/></linearGradient>
+<pattern id="reed" width="18" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+<rect width="18" height="40" fill="#bc803b"/><path d="M3 0V40M10 5V37" stroke="#e1a94f" stroke-width="5"/></pattern>
+<pattern id="fence" width="37" height="80" patternUnits="userSpaceOnUse"><path d="M7 80V15L14 4L21 15V80" fill="#88603d"/><path d="M0 37H37" stroke="#ac7843" stroke-width="12"/></pattern>
+<g id="tree"><path d="M0 0L8 -120L22 -125L22 -80L50 -113L61 -110L26 -52L31 0" fill="#67492e"/>
+<g fill="#587342"><circle cy="-142" r="69"/><circle cx="62" cy="-123" r="48"/></g>
+<g fill="#839843"><circle cy="-177" r="58"/><circle cx="65" cy="-150" r="41"/></g><circle cx="-25" cy="-191" r="35" fill="#acb94b"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H1000V210H0Z"/><circle cx="786" cy="70" r="42" fill="#fff2bd"/>
+<path fill="#91a68b" d="M0 140L110 45L256 138L486 25L680 130L738 96L900 157L1000 83V220H0Z"/>
+<path fill="#718660" d="M0 120L300 163L560 89L750 173L1000 112V230H0Z"/>
+<path fill="#afb458" d="M0 187H1000V440H0Z"/><path fill="#dfbc78" d="M305 234Q590 245 730 440H72Z"/>
+<path fill="url(#fence)" d="M0 167H1000V240H0Z"/>
+<use href="#tree" x="890" y="260"/><use href="#tree" x="57" y="273"/>
+<path fill="#b38a46" d="M90 304L595 300L717 347H204Z"/>
+<g stroke="#6d4026" stroke-width="10"><path fill="#e2b369" d="M135 135H584V302H135Z"/>
+<path fill="#66422c" d="M308 182H408V302H308Z"/>
+<path fill="#775134" d="M202 199H267V250H202ZM456 199H530V250H456Z"/>
+<path d="M99 159L188 60H542L628 159Z" fill="url(#reed)"/>
+<path d="M168 58H562M134 174H583"/></g>
+<path stroke="#e1af64" stroke-width="5" d="M221 202V245M245 202V245M480 202V245M503 202V245M204 225H265M463 225H526"/>
+<path fill="#94816a" d="M294 292H423V308H294ZM278 308H440V321H278Z"/>
+<path fill="url(#fence)" d="M0 338H255V400H0ZM770 338H1000V400H770Z"/>
+<use href="#tree" x="966" y="413"/>
+</svg>
