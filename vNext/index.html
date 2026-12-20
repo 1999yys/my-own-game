@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>七侠镇 · 同福客栈 | vNext</title>
+  </head>
+  <body>
+    <main id="game" aria-label="七侠镇行走场景"></main>
+    <section id="location">
+      <svg viewBox="0 0 66 66" aria-hidden="true">
+        <defs>
+          <clipPath id="disc"><circle cx="33" cy="33" r="30" /></clipPath>
+        </defs>
+        <g clip-path="url(#disc)">
+          <path fill="#f8e1ae" d="M0 0h66v66H0z" />
+          <circle cx="43" cy="21" r="10" fill="#ca532b" />
+          <path fill="#839e88" d="M0 42 14 21 21 27 28 16 44 37 55 27 66 44Z" />
+          <path fill="#38625a" d="M0 33 12 29 29 40 52 31 66 19V45H0" />
+          <path fill="#1b3937" d="M0 24Q20 41 38 43L0 49M66 33 45 44 66 49M-1 51 32 56 66 45V66H0" />
+          <path
+            fill="none"
+            stroke="#253b31"
+            stroke-linecap="round"
+            d="M15 18l4 2 4-4M23 12l3 1 4-3M25 48h23m-29 3h19"
+          />
+        </g>
+        <circle cx="33" cy="33" r="32" stroke="#efc681" fill="none" />
+      </svg>
+      <div><strong>七侠镇</strong><i>春</i><small id="place"></small></div>
+    </section>
+    <div id="loading">正在铺开街景…</div>
+    <div id="offline" hidden>本地服务未连接 · 离线试走</div>
+    <output id="message" hidden></output>
+    <button id="use" hidden><kbd>E</kbd><span></span></button>
+    <aside id="keys">
+      <span><kbd>WASD</kbd> 移动</span><b></b
+      ><span
+        ><svg viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <rect x="3" y="1" width="14" height="22" rx="7" />
+          <path d="M10 1v8M3 10h14" />
+          <path d="M9 2Q4 3 4 9H9" fill="currentColor" /></svg
+        >点地寻路</span
+      ><b></b><span><kbd>E</kbd> 互动</span>
+    </aside>
+    <footer>
+      <button id="debug" hidden aria-pressed="false">F3　调试</button>
+    </footer>
+    <pre id="metrics" hidden></pre>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

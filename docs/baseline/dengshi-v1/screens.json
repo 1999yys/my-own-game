@@ -1,0 +1,142 @@
+[
+  {
+    "name": "01-street.png",
+    "sha256": "90f4eeb3b87c2d3ef24d3e692506c86e8cfc7b0fac77ef2dbd1e98e9f345b122",
+    "focus": [
+      752,
+      510,
+      96,
+      120
+    ]
+  },
+  {
+    "name": "02-inn.png",
+    "sha256": "5c67edb9bee2fd9d55f82fcbf29c2069ec0f140680616c3a62a5dcd9889b25f7",
+    "focus": [
+      658,
+      392,
+      116,
+      130
+    ]
+  },
+  {
+    "name": "03-tree.png",
+    "sha256": "bbf0448ca5e467bc36b42255311ac78237232439b9832b9e0c7bb0059c4273d4",
+    "focus": [
+      1097,
+      536,
+      94,
+      119
+    ]
+  },
+  {
+    "name": "04-eaves.png",
+    "sha256": "7819a92e682bfe16b0b8af4a158573d7b889175522da2c286529e78acb74a10d",
+    "focus": [
+      900,
+      316,
+      81,
+      96
+    ]
+  },
+  {
+    "name": "05-shop.png",
+    "sha256": "427578c5d7fd73f55df01cc776773ed106111e9861d5998f859db3e3d38f179b",
+    "focus": [
+      1312,
+      427,
+      95,
+      107
+    ]
+  },
+  {
+    "name": "06-stall.png",
+    "sha256": "801f3a4a607e360d4edbcd1e598a1049b6054c25de20f420fdf86542a79c6f55",
+    "focus": [
+      471,
+      590,
+      98,
+      114
+    ]
+  },
+  {
+    "name": "07-curtain.png",
+    "sha256": "34ec1d8bf90691b020a29ff1192d43e058633f9d9dc2b41b55120106394056fd",
+    "focus": [
+      161,
+      394,
+      96,
+      128
+    ]
+  },
+  {
+    "name": "08-alley.png",
+    "sha256": "d394851b0eb6f9af1fbcc418ce656bd6f7692d3e76cc8aeeb3b05b43eeb6adff",
+    "focus": [
+      969,
+      90,
+      100,
+      120
+    ]
+  },
+  {
+    "name": "09-npc.png",
+    "sha256": "6688e760acec8ec202d2d4c712b79837a493b2e69f8399a8c9465eb16846b3f7",
+    "focus": [
+      873,
+      517,
+      120,
+      116
+    ]
+  },
+  {
+    "name": "scale.png",
+    "sha256": "28e5c6d46730eea42e82aee88875518317fd249e17d4ab70e955a1d4c87c1065",
+    "focus": [
+      532,
+      364,
+      391,
+      163
+    ]
+  },
+  {
+    "name": "street-1366x768@1.png",
+    "sha256": "542857867755095c03acd3b88e9a8596ec9bd95ff5d568caa7515ca345fb27bf",
+    "focus": [
+      642,
+      438,
+      82,
+      100
+    ]
+  },
+  {
+    "name": "street-1366x768@2.png",
+    "sha256": "97f2e6c840ea90745825d72b25ca85fe92251d180ea6bc067bb1953a86cd476a",
+    "focus": [
+      1284,
+      876,
+      164,
+      200
+    ]
+  },
+  {
+    "name": "street-1920x1080@1.png",
+    "sha256": "066b61050ad59f1712df9ed2528f87d67153d6bd981276c03f16fd528aa7eb3b",
+    "focus": [
+      902,
+      616,
+      115,
+      140
+    ]
+  },
+  {
+    "name": "street-1920x1080@2.png",
+    "sha256": "735c2ca02ebe76c2dd54fd571ad9040ae294f3db199130e18130d1e14e162a00",
+    "focus": [
+      1805,
+      1231,
+      230,
+      281
+    ]
+  }
+]

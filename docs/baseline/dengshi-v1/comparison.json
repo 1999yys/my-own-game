@@ -1,0 +1,86 @@
+[
+  {
+    "name": "01-street.png",
+    "scenePct": 0,
+    "focusPct": 0,
+    "pass": true
+  },
+  {
+    "name": "02-inn.png",
+    "scenePct": 0,
+    "focusPct": 0,
+    "pass": true
+  },
+  {
+    "name": "03-tree.png",
+    "scenePct": 0,
+    "focusPct": 0,
+    "pass": true
+  },
+  {
+    "name": "04-eaves.png",
+    "scenePct": 0,
+    "focusPct": 0,
+    "pass": true
+  },
+  {
+    "name": "05-shop.png",
+    "scenePct": 0.0529,
+    "focusPct": 0,
+    "pass": true
+  },
+  {
+    "name": "06-stall.png",
+    "scenePct": 0.0044,
+    "focusPct": 0,
+    "pass": true
+  },
+  {
+    "name": "07-curtain.png",
+    "scenePct": 0.0001,
+    "focusPct": 0,
+    "pass": true
+  },
+  {
+    "name": "08-alley.png",
+    "scenePct": 0.0772,
+    "focusPct": 0,
+    "pass": true
+  },
+  {
+    "name": "09-npc.png",
+    "scenePct": 0,
+    "focusPct": 0,
+    "pass": true
+  },
+  {
+    "name": "scale.png",
+    "scenePct": 0.0083,
+    "focusPct": 0,
+    "pass": true
+  },
+  {
+    "name": "street-1366x768@1.png",
+    "scenePct": 0,
+    "focusPct": 0,
+    "pass": true
+  },
+  {
+    "name": "street-1366x768@2.png",
+    "scenePct": 0,
+    "focusPct": 0,
+    "pass": true
+  },
+  {
+    "name": "street-1920x1080@1.png",
+    "scenePct": 0,
+    "focusPct": 0,
+    "pass": true
+  },
+  {
+    "name": "street-1920x1080@2.png",
+    "scenePct": 0,
+    "focusPct": 0,
+    "pass": true
+  }
+]

@@ -1,0 +1,221 @@
+{
+  "version": "1.10",
+  "tiledversion": "1.11.2",
+  "type": "map",
+  "orientation": "orthogonal",
+  "renderorder": "right-down",
+  "infinite": false,
+  "width": 1774,
+  "height": 887,
+  "tilewidth": 1,
+  "tileheight": 1,
+  "tilesets": [],
+  "nextlayerid": 5,
+  "nextobjectid": 12,
+  "layers": [
+    {
+      "id": 1,
+      "type": "imagelayer",
+      "name": "测试底图",
+      "image": "../art/street.png",
+      "x": 0,
+      "y": 0,
+      "opacity": 1,
+      "visible": true
+    },
+    {
+      "id": 2,
+      "name": "通行面",
+      "objects": [
+        {
+          "id": 1,
+          "name": "石街",
+          "type": "floor",
+          "x": 40,
+          "y": 461,
+          "width": 1694,
+          "height": 235,
+          "rotation": 0,
+          "visible": true,
+          "properties": []
+        },
+        {
+          "id": 2,
+          "name": "台阶",
+          "type": "floor",
+          "x": 759,
+          "y": 411,
+          "width": 326,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": []
+        }
+      ],
+      "type": "objectgroup",
+      "x": 0,
+      "y": 0,
+      "opacity": 1,
+      "visible": true,
+      "draworder": "topdown"
+    },
+    {
+      "id": 3,
+      "name": "占地",
+      "objects": [
+        {
+          "id": 3,
+          "name": "灯座",
+          "type": "solid",
+          "x": 1126,
+          "y": 586,
+          "width": 50,
+          "height": 26,
+          "rotation": 0,
+          "visible": true,
+          "properties": []
+        },
+        {
+          "id": 4,
+          "name": "花树",
+          "type": "solid",
+          "x": 40,
+          "y": 461,
+          "width": 129,
+          "height": 31,
+          "rotation": 0,
+          "visible": true,
+          "properties": []
+        },
+        {
+          "id": 5,
+          "name": "竹丛",
+          "type": "solid",
+          "x": 1620,
+          "y": 461,
+          "width": 114,
+          "height": 30,
+          "rotation": 0,
+          "visible": true,
+          "properties": []
+        }
+      ],
+      "type": "objectgroup",
+      "x": 0,
+      "y": 0,
+      "opacity": 1,
+      "visible": true,
+      "draworder": "topdown"
+    },
+    {
+      "id": 4,
+      "name": "入口与物件",
+      "objects": [
+        {
+          "id": 6,
+          "name": "街面",
+          "type": "spawn",
+          "x": 853,
+          "y": 619,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": []
+        },
+        {
+          "id": 7,
+          "name": "店前",
+          "type": "anchor",
+          "x": 924,
+          "y": 465,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": []
+        },
+        {
+          "id": 8,
+          "name": "同福客栈",
+          "type": "door",
+          "x": 673,
+          "y": 64,
+          "width": 506,
+          "height": 411,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stand",
+              "type": "object",
+              "value": 7
+            },
+            {
+              "name": "to",
+              "type": "string",
+              "value": "room"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "name": "灯侧",
+          "type": "anchor",
+          "x": 1086,
+          "y": 617,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": []
+        },
+        {
+          "id": 10,
+          "name": "花灯",
+          "type": "lamp",
+          "x": 1108,
+          "y": 450,
+          "width": 86,
+          "height": 163,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stand",
+              "type": "object",
+              "value": 9
+            },
+            {
+              "name": "alternate",
+              "type": "object",
+              "value": 11
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "name": "灯右",
+          "type": "anchor",
+          "x": 1216,
+          "y": 617,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": []
+        }
+      ],
+      "type": "objectgroup",
+      "x": 0,
+      "y": 0,
+      "opacity": 1,
+      "visible": true,
+      "draworder": "topdown"
+    }
+  ]
+}

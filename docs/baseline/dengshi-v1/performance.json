@@ -1,0 +1,113 @@
+{
+  "time": "2026-12-20T04:50:52.709Z",
+  "chrome": "158.0.8127.89",
+  "node": "v22.22.2",
+  "cpu": "Intel(R) Core(TM) i5-8300H CPU @ 2.30GHz",
+  "results": [
+    {
+      "width": 1366,
+      "height": 768,
+      "dpr": 1,
+      "readyMs": 2853,
+      "buffer": [
+        1366,
+        768
+      ],
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C8D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "startX": 836,
+      "endX": 555.2,
+      "elapsedMs": 9097,
+      "intervals": 1310,
+      "rafPerSec": 144,
+      "p50Ms": 6.9,
+      "p95Ms": 7.3,
+      "p99Ms": 7.3,
+      "maxMs": 7.9,
+      "over33ms": 0
+    },
+    {
+      "width": 1600,
+      "height": 900,
+      "dpr": 1,
+      "readyMs": 2091,
+      "buffer": [
+        1600,
+        900
+      ],
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C8D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "startX": 836,
+      "endX": 559.1,
+      "elapsedMs": 9104,
+      "intervals": 1311,
+      "rafPerSec": 144,
+      "p50Ms": 6.9,
+      "p95Ms": 7.2,
+      "p99Ms": 7.3,
+      "maxMs": 7.4,
+      "over33ms": 0
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "readyMs": 1902,
+      "buffer": [
+        1920,
+        1080
+      ],
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C8D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "startX": 836,
+      "endX": 561,
+      "elapsedMs": 9070,
+      "intervals": 1300,
+      "rafPerSec": 143.3,
+      "p50Ms": 6.9,
+      "p95Ms": 7.3,
+      "p99Ms": 7.3,
+      "maxMs": 14.1,
+      "over33ms": 0
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "dpr": 2,
+      "readyMs": 1836,
+      "buffer": [
+        2732,
+        1536
+      ],
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C8D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "startX": 836,
+      "endX": 560.9,
+      "elapsedMs": 9063,
+      "intervals": 1302,
+      "rafPerSec": 143.7,
+      "p50Ms": 6.9,
+      "p95Ms": 7.2,
+      "p99Ms": 7.3,
+      "maxMs": 14.2,
+      "over33ms": 0
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 2,
+      "readyMs": 1811,
+      "buffer": [
+        3840,
+        2160
+      ],
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C8D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "startX": 836,
+      "endX": 559,
+      "elapsedMs": 9056,
+      "intervals": 1304,
+      "rafPerSec": 144,
+      "p50Ms": 6.9,
+      "p95Ms": 7.2,
+      "p99Ms": 7.3,
+      "maxMs": 7.4,
+      "over33ms": 0
+    }
+  ]
+}

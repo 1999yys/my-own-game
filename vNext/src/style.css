@@ -1,0 +1,208 @@
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  --edge: clamp(14px, 1.6vw, 32px);
+  --ink: #152e2df2;
+  --gold: #e1bd7d;
+  margin: 0;
+  overflow: hidden;
+  background: #292622;
+  color: #fff1d0;
+  font:
+    15px 'Microsoft YaHei',
+    sans-serif;
+  user-select: none;
+}
+#game {
+  position: fixed;
+  inset: 0;
+  touch-action: none;
+}
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+button {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+button:focus-visible {
+  outline: 2px solid #ffde90;
+}
+#location,
+#keys,
+#debug,
+#use,
+#message,
+#offline,
+#metrics,
+#loading {
+  position: fixed;
+  background: var(--ink);
+  border: 1px solid var(--gold);
+  box-shadow:
+    0 0 0 2px #172521db,
+    0 3px 12px #2c19154d;
+  border-radius: 4px;
+}
+#location {
+  top: var(--edge);
+  left: var(--edge);
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 5px 23px 5px 6px;
+  border-radius: 45px 5px 5px 45px;
+  pointer-events: none;
+}
+#location svg {
+  width: 64px;
+}
+strong,
+#use {
+  font:
+    700 24px KaiTi,
+    STKaiti,
+    serif;
+  letter-spacing: 3px;
+}
+i {
+  margin-left: 8px;
+  background: #a53e27;
+  border: 1px solid #d67e54;
+  font:
+    15px KaiTi,
+    serif;
+  vertical-align: 3px;
+  padding: 1px;
+  border-radius: 2px;
+}
+#place {
+  display: block;
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: #ead5ad;
+  margin-top: 4px;
+}
+#keys,
+footer {
+  bottom: var(--edge);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+#keys {
+  left: var(--edge);
+  padding: 10px 16px;
+  pointer-events: none;
+  font-size: 14px;
+}
+#keys span {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+#keys svg {
+  width: 16px;
+  color: var(--gold);
+}
+kbd {
+  font:
+    600 14px Georgia,
+    serif;
+  color: #ffda90;
+  letter-spacing: 1px;
+}
+b {
+  height: 14px;
+  border-left: 1px solid #ecd8a750;
+}
+footer {
+  position: fixed;
+  right: var(--edge);
+}
+#debug {
+  position: static;
+  padding: 9px 13px;
+}
+#debug {
+  font-size: 14px;
+}
+#debug:hover,
+#debug[aria-pressed='true'] {
+  background: #436659;
+}
+#use,
+#message,
+#offline,
+#loading {
+  left: 50%;
+  translate: -50% 0;
+  padding: 10px 20px;
+  text-align: center;
+}
+#message,
+#offline,
+#loading {
+  top: var(--edge);
+  pointer-events: none;
+}
+#offline {
+  top: 80px;
+}
+#use {
+  bottom: var(--edge);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 20px 8px 10px;
+  background: #883425;
+  font-size: 19px;
+  letter-spacing: 1px;
+}
+#use:hover {
+  background: #a0442a;
+}
+#use kbd {
+  background: #ffe8b0;
+  color: #6b2316;
+  font-size: 18px;
+  padding: 5px 9px;
+  border-radius: 3px;
+}
+#metrics {
+  top: var(--edge);
+  right: var(--edge);
+  padding: 12px;
+  color: #ffdda1;
+  font: 14px/1.65 monospace;
+  margin: 0;
+  pointer-events: none;
+}
+@media (max-width: 930px) {
+  #keys {
+    display: none;
+  }
+  #location {
+    transform: scale(0.85);
+    transform-origin: top left;
+  }
+  #use {
+    bottom: 74px;
+  }
+  #message {
+    top: 100px;
+  }
+}
+@media (max-width: 540px) {
+  #metrics {
+    top: 105px;
+    font-size: 12px;
+  }
+}

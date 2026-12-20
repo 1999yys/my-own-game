@@ -1,0 +1,66 @@
+import Phaser from 'phaser'
+import type { Point } from './MapLoader'
+
+export class Player {
+  private body: Phaser.GameObjects.Image
+  private glimpse: Phaser.GameObjects.Image
+  private shade: Phaser.GameObjects.Image
+  private stepLength: number
+  private dir: 'front' | 'side' | 'back' = 'front'
+  private stride = 0
+  constructor(scene: Phaser.Scene, p: Point, street: boolean) {
+    const scale = street ? 0.5 : 0.8
+    this.stepLength = street ? 81 : 112
+    this.shade = scene.add
+      .image(p.x, p.y, 'props', 'front0')
+      .setTintFill(0x321907)
+      .setOrigin(0.5, 1)
+      .setScale(scale * 0.92, scale * 0.35)
+      .setAlpha(0.4)
+      .setAngle(106)
+    this.shade.setVisible(scene.game.renderer.type !== Phaser.CANVAS)
+    this.body = scene.add.image(p.x, p.y, 'props', 'front0').setOrigin(0.5, 1).setScale(scale)
+    this.glimpse = scene.add.image(p.x, p.y, 'props', 'front0').setOrigin(0.5, 1).setScale(scale)
+    this.sync(p)
+  }
+  sync(p: Point, occluder = 0) {
+    const dx = p.x - this.shade.x,
+      dy = p.y - this.shade.y,
+      d = Math.hypot(dx, dy)
+    let frame = 0
+    if (d > 0.001) {
+      this.stride = (this.stride + d / this.stepLength) % 1
+      this.dir = Math.abs(dx) > Math.abs(dy) * 0.75 ? 'side' : dy < 0 ? 'back' : 'front'
+      const step = Math.floor(this.stride * 4)
+      frame = [2, 1, 2, 3][step]!
+      this.body.setFlipX(this.dir === 'side' ? dx < 0 : step >= 2)
+    } else {
+      this.stride = 0
+      if (this.dir !== 'side') this.body.setFlipX(false)
+    }
+    this.shade
+      .setFrame(this.dir + frame)
+      .setPosition(p.x, p.y)
+      .setDepth(p.y - 0.1)
+    // Match the camera's quantized translation. Keep physics, depth and
+    // distance-based stride in continuous world coordinates.
+    const { zoom, width, height } = this.body.scene.cameras.main
+    const bob = d ? Math.sin(this.stride * Math.PI * 2) ** 2 * 2 : 0
+    const x = (Math.round(p.x * zoom + width / 2) - width / 2) / zoom
+    const y = (Math.round((p.y - bob) * zoom + height / 2) - height / 2) / zoom
+    this.body
+      .setFrame(this.dir + frame)
+      .setPosition(x, y)
+      .setDepth(p.y)
+    // Repeat only the occluded walker faintly above the foreground. The street,
+    // tree and every other sprite remain fully opaque.
+    this.glimpse.setVisible(occluder > 0)
+    if (occluder)
+      this.glimpse
+        .setFrame(this.body.frame)
+        .setPosition(this.body.x, this.body.y)
+        .setFlipX(this.body.flipX)
+        .setAlpha(0.49)
+        .setDepth(occluder + 0.1)
+  }
+}
