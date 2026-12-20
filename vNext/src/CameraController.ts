@@ -1,12 +1,23 @@
+import { defaultCamera } from './scenes'
 import type Phaser from 'phaser'
 import type { Area, Point } from './MapLoader'
 
 // CSS pixels describe layout. Phaser uses physical buffer pixels. Tiled coordinates
 // are world units. Camera zoom is the only conversion between buffer and world.
-export function viewport(width: number, height: number, dpr: number, street = true) {
+export function viewport(width: number, height: number, dpr: number, spec = defaultCamera) {
   const w = Math.round(width * dpr),
     h = Math.round(height * dpr)
-  return { w, h, zoom: Math.max(w / (street ? 1600 : 1500), h / (street ? 900 : 824), dpr * 0.72) }
+  return {
+    w,
+    h,
+    zoom: Math.max(
+      w / spec.width,
+      h / spec.height,
+      dpr * 0.72,
+      spec.bounds ? w / spec.bounds.width : 0,
+      spec.bounds ? h / spec.bounds.height : 0,
+    ),
+  }
 }
 export class CameraController {
   private center: Point | undefined
@@ -27,12 +38,7 @@ export class CameraController {
     const el = this.scene.game.canvas.parentElement!
     if (!el.clientWidth || !el.clientHeight) return
     this.dpr = window.devicePixelRatio || 1
-    const { w, h, zoom } = viewport(
-      el.clientWidth,
-      el.clientHeight,
-      this.dpr,
-      this.area.key === 'street',
-    )
+    const { w, h, zoom } = viewport(el.clientWidth, el.clientHeight, this.dpr, this.area.camera)
     this.scene.scale.resize(w, h)
     this.camera.setSize(w, h).setZoom(zoom)
     this.center = undefined
@@ -46,11 +52,9 @@ export class CameraController {
     const c = this.camera,
       hw = c.width / (2 * c.zoom),
       hh = c.height / (2 * c.zoom)
-    const x = Math.max(hw, Math.min(this.area.width - hw, this.subject.x))
-    const y = Math.max(
-      hh,
-      Math.min(this.area.height - hh, this.subject.y - (this.area.key === 'street' ? 162 : 96)),
-    )
+    const { bounds, offsetY } = this.area.camera
+    const x = Math.max(bounds.x + hw, Math.min(bounds.x + bounds.width - hw, this.subject.x))
+    const y = Math.max(bounds.y + hh, Math.min(bounds.y + bounds.height - hh, this.subject.y - offsetY))
     const center = (this.center ??= { x, y })
     const alpha = 1 - Math.exp(-seconds * 11)
     center.x += (x - center.x) * alpha

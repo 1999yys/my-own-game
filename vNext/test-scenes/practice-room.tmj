@@ -1,0 +1,394 @@
+{
+  "version": "1.10",
+  "tiledversion": "1.11.2",
+  "type": "map",
+  "orientation": "orthogonal",
+  "renderorder": "right-down",
+  "infinite": false,
+  "width": 1774,
+  "height": 887,
+  "tilewidth": 1,
+  "tileheight": 1,
+  "tilesets": [],
+  "nextlayerid": 6,
+  "nextobjectid": 18,
+  "layers": [
+    {
+      "id": 1,
+      "type": "imagelayer",
+      "name": "测试底图",
+      "image": "../public/art/room.png",
+      "x": 0,
+      "y": 0,
+      "opacity": 1,
+      "visible": true
+    },
+    {
+      "id": 2,
+      "name": "通行面",
+      "objects": [
+        {
+          "id": 1,
+          "name": "前厅",
+          "type": "floor",
+          "x": 128,
+          "y": 378,
+          "width": 1518,
+          "height": 379,
+          "rotation": 0,
+          "visible": true,
+          "properties": []
+        },
+        {
+          "id": 2,
+          "name": "门槛",
+          "type": "floor",
+          "x": 677,
+          "y": 700,
+          "width": 411,
+          "height": 129,
+          "rotation": 0,
+          "visible": true,
+          "properties": []
+        }
+      ],
+      "type": "objectgroup",
+      "x": 0,
+      "y": 0,
+      "opacity": 1,
+      "visible": true,
+      "draworder": "topdown"
+    },
+    {
+      "id": 3,
+      "name": "占地",
+      "objects": [
+        {
+          "id": 3,
+          "name": "左侧桌凳",
+          "type": "solid",
+          "x": 128,
+          "y": 378,
+          "width": 77,
+          "height": 379,
+          "rotation": 0,
+          "visible": true,
+          "properties": []
+        },
+        {
+          "id": 4,
+          "name": "右侧桌凳",
+          "type": "solid",
+          "x": 1574,
+          "y": 378,
+          "width": 72,
+          "height": 379,
+          "rotation": 0,
+          "visible": true,
+          "properties": []
+        }
+      ],
+      "type": "objectgroup",
+      "x": 0,
+      "y": 0,
+      "opacity": 1,
+      "visible": true,
+      "draworder": "topdown"
+    },
+    {
+      "id": 4,
+      "name": "入口与物件",
+      "objects": [
+        {
+          "id": 5,
+          "name": "大堂",
+          "type": "spawn",
+          "x": 887,
+          "y": 612,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": []
+        },
+        {
+          "id": 6,
+          "name": "门前",
+          "type": "anchor",
+          "x": 887,
+          "y": 771,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": []
+        },
+        {
+          "id": 7,
+          "name": "返回街面",
+          "type": "door",
+          "x": 658,
+          "y": 743,
+          "width": 458,
+          "height": 144,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stand",
+              "type": "object",
+              "value": 6
+            },
+            {
+              "name": "to",
+              "type": "string",
+              "value": "street"
+            },
+            {
+              "name": "uid",
+              "type": "string",
+              "value": "street-door"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "返回灯市街"
+            },
+            {
+              "name": "entry",
+              "type": "string",
+              "value": "inn-out"
+            }
+          ]
+        }
+      ],
+      "type": "objectgroup",
+      "x": 0,
+      "y": 0,
+      "opacity": 1,
+      "visible": true,
+      "draworder": "topdown"
+    },
+    {
+      "type": "objectgroup",
+      "id": 5,
+      "name": "无灯台测试 · 前景与居民",
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "opacity": 1,
+      "objects": [
+        {
+          "id": 8,
+          "type": "art",
+          "name": "茶桌",
+          "x": 542,
+          "y": 451,
+          "width": 170,
+          "height": 128.444,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "bench",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 15,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": true,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "type": "solid",
+          "name": "茶桌与长凳占地",
+          "x": 554,
+          "y": 482,
+          "width": 146,
+          "height": 88,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "id": 10,
+          "type": "anchor",
+          "name": "查看茶桌",
+          "x": 627,
+          "y": 606,
+          "width": 0,
+          "height": 0,
+          "visible": true,
+          "rotation": 0,
+          "point": true,
+          "properties": []
+        },
+        {
+          "id": 11,
+          "type": "inspect",
+          "name": "茶桌",
+          "x": 545,
+          "y": 463,
+          "width": 166,
+          "height": 112,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "tea-table",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 10,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "场景测试 · 已到达茶桌。",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "type": "npcZone",
+          "name": "读书人活动区",
+          "x": 1070,
+          "y": 431,
+          "width": 248,
+          "height": 207,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "id": 13,
+          "type": "solid",
+          "name": "读书人占位",
+          "x": 1182,
+          "y": 554,
+          "width": 22,
+          "height": 13,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "id": 14,
+          "type": "npc",
+          "name": "读书人",
+          "x": 1166,
+          "y": 438.708,
+          "width": 54,
+          "height": 121.292,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "demo-reader",
+              "type": "string"
+            },
+            {
+              "name": "frame",
+              "value": "reader",
+              "type": "string"
+            },
+            {
+              "name": "zone",
+              "value": 12,
+              "type": "object"
+            },
+            {
+              "name": "body",
+              "value": 13,
+              "type": "object"
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "type": "entry",
+          "name": "东侧落脚点",
+          "x": 1324,
+          "y": 658,
+          "width": 0,
+          "height": 0,
+          "visible": true,
+          "rotation": 0,
+          "point": true,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "east",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "type": "door",
+          "name": "东侧门",
+          "x": 1482,
+          "y": 175,
+          "width": 207,
+          "height": 204,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "east-door",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "value": "测试东侧入口",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 17,
+              "type": "object"
+            },
+            {
+              "name": "to",
+              "value": "practice-room",
+              "type": "string"
+            },
+            {
+              "name": "entry",
+              "value": "east",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "type": "anchor",
+          "name": "东侧门前",
+          "x": 1520,
+          "y": 399,
+          "width": 0,
+          "height": 0,
+          "visible": true,
+          "rotation": 0,
+          "point": true,
+          "properties": []
+        }
+      ]
+    }
+  ]
+}

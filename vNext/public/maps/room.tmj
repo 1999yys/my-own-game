@@ -145,7 +145,10 @@
               "name": "to",
               "type": "string",
               "value": "street"
-            }
+            },
+            { "name": "uid", "type": "string", "value": "street-door" },
+            { "name": "label", "type": "string", "value": "返回灯市街" },
+            { "name": "entry", "type": "string", "value": "inn-out" }
           ]
         }
       ],

@@ -1,16 +1,17 @@
 import Phaser from 'phaser'
-import type { Point } from './MapLoader'
+import type { Point, Area } from './MapLoader'
 
 export class Player {
-  private body: Phaser.GameObjects.Image
-  private glimpse: Phaser.GameObjects.Image
-  private shade: Phaser.GameObjects.Image
-  private stepLength: number
+  private body!: Phaser.GameObjects.Image
+  private glimpse!: Phaser.GameObjects.Image
+  private shade!: Phaser.GameObjects.Image
+  private stepLength!: number
   private dir: 'front' | 'side' | 'back' = 'front'
   private stride = 0
-  constructor(scene: Phaser.Scene, p: Point, street: boolean) {
-    const scale = street ? 0.5 : 0.8
-    this.stepLength = street ? 81 : 112
+  attach(scene: Phaser.Scene, p: Point, { scale, stepLength }: Area['player']) {
+    this.dir = 'front'
+    this.stride = 0
+    this.stepLength = stepLength
     this.shade = scene.add
       .image(p.x, p.y, 'props', 'front0')
       .setTintFill(0x321907)

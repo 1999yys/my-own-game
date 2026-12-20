@@ -206,3 +206,10 @@ footer {
     font-size: 12px;
   }
 }
+#scene-picker {
+  color: #ffdda1;
+  background: var(--ink);
+  border: 1px solid var(--gold);
+  max-width: 40vw;
+  padding: 8px;
+}

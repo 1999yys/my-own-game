@@ -43,18 +43,20 @@ Git 检出标签后提示 detached HEAD 属正常现象。运行 `npm.cmd run te
 
 ## 已实现的链路
 
+以下记录固定在 `baseline/dengshi-v1`。当前工作区的配置、地图、资源缓存与切换流程见[场景制作指南](SCENE_CREATION.md)。
+
 | 环节 | 实际状态与入口 |
 | --- | --- |
 | 工程 | Node 22.22.2、SQLite（node:sqlite）、TypeScript 5.9.3、Vite 7.3.8、Phaser 3.90.0。ES Modules，目标 ES2022，strict、noUncheckedIndexedAccess、exactOptionalPropertyTypes。锁定依赖见 [package-lock](../vNext/package-lock.json) |
 | 入口与渲染 | [main.ts](../vNext/src/main.ts) 启用 Phaser.AUTO、Scale.NONE、抗锯齿、LINEAR_MIPMAP_LINEAR，roundPixels 和 autoRound 关闭。实测 WebGL。游戏使用单画布，HTML/CSS 覆盖 HUD。全屏 CSS 尺寸与实际缓冲区分算，摄像机和主角绘制进行最终像素对齐 |
 | 加载与切换 | [BootScene](../vNext/src/BootScene.ts) 预载街景和室内两张地图与 13 张 PNG，解析、打包、校验后把 Area 存入 registry。[TownScene](../vNext/src/TownScene.ts) 按 street/room 创建对象，进出通过场景重启切换。退出清理输入、更新回调、ResizeObserver 和提示。灯态跨重启，刷新清空 |
-| 数据与资源 | [MapLoader](../vNext/src/MapLoader.ts) 读取 Tiled 有限正交 JSON。街道以 19×10 个 88×94 地砖一次合成，独立图片集合以底中对齐，矩形图集物件按左上定位。室内沿用 1774×887 图像层。[StreetAtlas](../vNext/src/StreetAtlas.ts) 制作带边距的纹理页，释放原始纹理键。阴影按轮廓单独缓存。十张街景 PNG 共 23,935,590 字节，实际载入的 13 张 PNG 共 30,638,875 字节，均为文件体积 |
+| 数据与资源 | [MapLoader](../vNext/src/MapLoader.ts) 读取 Tiled 有限正交 JSON。街道以 19×10 个 88×94 地砖一次合成，独立图片集合以底中对齐，矩形图集物件按左上定位。室内沿用 1774×887 图像层。`StreetAtlas`（现已并入 [SceneAssets](../vNext/src/SceneAssets.ts)） 制作带边距的纹理页，释放原始纹理键。阴影按轮廓单独缓存。十张街景 PNG 共 23,935,590 字节，实际载入的 13 张 PNG 共 30,638,875 字节，均为文件体积 |
 | 人物与动画 | [Player](../vNext/src/Player.ts) 用前、侧、背三行与镜像表现四向，按位移推进步相。三名居民静态。吊灯、船和灯台微动。树、摊、檐、帘与角色有遮挡关系 |
 | 通行与动作 | [移动](../vNext/src/MovementSystem.ts) 共用 12 单位脚底余量、矩形通行面和障碍、直接视线及拐点图 A*。[交互](../vNext/src/InteractionSystem.ts) 区分入口、灯、近看，支持双站位。鼠标左键靠近、E 或底部按钮确认。键盘可中断寻路 |
 | 镜头 | [CameraController](../vNext/src/CameraController.ts) 街面以 1600×900 为基准，纵向偏移 162，大堂 1500×824、偏移 96，最低显示倍率 0.72，跟随衰减参数 11，边界夹紧。详见操作规范 |
 | 接口 | [Vite 配置](../vNext/vite.config.ts) 在 5174 旁启动 [同一服务端](../server/main.mjs) 的独立 3211 实例，开发库 `vNext/.local/dev.sqlite`。仅允许 GET /api/saves，[api.ts](../vNext/src/api.ts) 检查响应结构。接口失败时可离线试走。当前无新版位置、灯态或角色的存读档逻辑 |
 
-## 制作下一处场景前的差距
+## 基准建立时的差距
 
 | 制作环节 | 可直接沿用 | 下一处需要补齐的部分 |
 | --- | --- | --- |

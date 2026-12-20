@@ -1,7 +1,7 @@
 import Phaser from 'phaser'
 import { checkService } from './api'
 
-import { prepareStreet, sources } from './StreetAtlas'
+import { catalog, firstScene } from './scenes'
 import { MapLoader } from './MapLoader'
 
 export class BootScene extends Phaser.Scene {
@@ -9,10 +9,7 @@ export class BootScene extends Phaser.Scene {
     super('boot')
   }
   preload() {
-    this.load.json('street', '/maps/dengshi.tmj')
-    this.load.json('room', '/maps/room.tmj')
-    this.load.image('room', '/art/room.png')
-    for (const key of sources) this.load.image('ds-' + key, '/dengshi/' + key + '.png')
+    for (const { id, map } of catalog.values()) this.load.json(id, map)
     this.load.image('hero', '/art/hero.png')
     this.load.image('lamp', '/art/lamp.png')
     this.load.on('loaderror', (file: Phaser.Loader.File) => {
@@ -20,20 +17,26 @@ export class BootScene extends Phaser.Scene {
     })
   }
   create() {
-    for (const key of ['street', 'room'] as const) {
-      const area = MapLoader.parse(key, this.cache.json.get(key))
-      if (key === 'street') prepareStreet(this.textures, area)
-      const tex = this.textures.get(key).getSourceImage()
-      if (tex.width * area.height !== tex.height * area.width) throw new Error('底图比例与 Tiled 不符')
-      this.registry.set(key, area)
+    const maps = new Map<string, ReturnType<typeof MapLoader.parse>>()
+    try {
+      for (const id of catalog.keys()) {
+        const data = this.cache.json.get(id)
+        if (!data) throw new Error('地图未载入 ' + id)
+        maps.set(id, MapLoader.parse(id, data))
+        this.cache.json.remove(id)
+      }
+      MapLoader.validateLinks(maps)
+      this.registry.set('areas', maps)
+      prepareAtlas(this.textures)
+    } catch (error) {
+      document.getElementById('loading')!.textContent = '场景初始化失败 · ' + String(error)
+      throw error
     }
-    prepareAtlas(this.textures)
     void checkService().then((ok) => {
       this.registry.set('online', ok)
       document.getElementById('offline')!.hidden = ok
     })
-    document.getElementById('loading')!.hidden = true
-    this.scene.start('town', { key: 'street' })
+    this.scene.start('town', { key: firstScene })
   }
 }
 

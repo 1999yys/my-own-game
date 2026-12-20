@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.spec.ts",
     "test:street": "node tests/street.mjs",
+    "test:scenes": "node tests/scenes.mjs",
     "test:visual": "node tests/visual.mjs",
     "test:perf": "node tests/performance.mjs",
     "test:browser": "node tests/browser.mjs"

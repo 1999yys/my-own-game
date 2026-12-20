@@ -16,7 +16,11 @@ export class MovementSystem {
     spawn = area.spawn,
   ) {
     this.position = { x: spawn.x, y: spawn.y }
-    if (!this.free(spawn) || area.targets.some((t) => t.stands.some((p) => !this.free(p))))
+    if (
+      !this.free(spawn) ||
+      [...area.entries.values()].some((p) => !this.free(p)) ||
+      area.targets.some((t) => t.stands.some((p) => !this.free(p)))
+    )
       throw new Error('站位或出生点被遮挡')
     const xs: number[] = [],
       ys: number[] = []

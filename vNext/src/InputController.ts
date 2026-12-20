@@ -10,6 +10,8 @@ interface Actions {
 export class InputController {
   private keys = new Set<string>()
   private onKeyDown = (e: KeyboardEvent) => {
+    if (e.code === 'F3' && !import.meta.env.DEV) return
+    if (e.target instanceof HTMLSelectElement && e.code !== 'F3') return
     if (e.ctrlKey || e.metaKey || e.altKey) return
     if (['ArrowUp', 'ArrowLeft', 'ArrowRight', 'ArrowDown', 'F3'].includes(e.code)) e.preventDefault()
     this.keys.add(e.code)
