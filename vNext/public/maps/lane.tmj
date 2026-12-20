@@ -1,0 +1,224 @@
+{
+  "type": "map",
+  "version": "1.10",
+  "orientation": "orthogonal",
+  "renderorder": "right-down",
+  "width": 1672,
+  "height": 941,
+  "tilewidth": 1,
+  "tileheight": 1,
+  "infinite": false,
+  "nextobjectid": 9,
+  "nextlayerid": 3,
+  "tilesets": [],
+  "layers": [
+    {
+      "type": "imagelayer",
+      "name": "环境",
+      "id": 1,
+      "image": "../inn/lane.png"
+    },
+    {
+      "type": "objectgroup",
+      "id": 2,
+      "name": "活动与出入口",
+      "objects": [
+        {
+          "type": "spawn",
+          "name": "出生点",
+          "id": 1,
+          "x": 820,
+          "y": 603,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "floor",
+          "name": "通行",
+          "id": 2,
+          "x": 0,
+          "y": 508,
+          "width": 1672,
+          "height": 416,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "客栈后院",
+          "id": 3,
+          "x": 830,
+          "y": 558,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "door",
+          "name": "客栈后院",
+          "id": 4,
+          "x": 612,
+          "y": 150,
+          "width": 460,
+          "height": 359,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "connection",
+              "value": "C09",
+              "type": "string"
+            },
+            {
+              "name": "uid",
+              "value": "yard-door",
+              "type": "string"
+            },
+            {
+              "name": "to",
+              "value": "yard",
+              "type": "string"
+            },
+            {
+              "name": "entry",
+              "value": "lane",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 3,
+              "type": "object"
+            },
+            {
+              "name": "private",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "reserved",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "label",
+              "value": "前往客栈后院",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "entry",
+          "name": "yard",
+          "id": 5,
+          "x": 830,
+          "y": 558,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "yard",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "anchor",
+          "name": "灯市街",
+          "id": 6,
+          "x": 96,
+          "y": 702,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "door",
+          "name": "灯市街",
+          "id": 7,
+          "x": 0,
+          "y": 515,
+          "width": 210,
+          "height": 409,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "connection",
+              "value": "C10",
+              "type": "string"
+            },
+            {
+              "name": "uid",
+              "value": "street-door",
+              "type": "string"
+            },
+            {
+              "name": "to",
+              "value": "street",
+              "type": "string"
+            },
+            {
+              "name": "entry",
+              "value": "lane",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 6,
+              "type": "object"
+            },
+            {
+              "name": "private",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "reserved",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "label",
+              "value": "前往灯市街",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "entry",
+          "name": "street",
+          "id": 8,
+          "x": 170,
+          "y": 702,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "street",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -78,7 +78,7 @@ try {
       await at(716, 500)
       await press('e')
       await until('room   SQLite')
-      await at(887, 612)
+      await at(887, 698)
       await press('F3')
       if (width === 1920 && dpr === 1) await screenshot('hall')
       await click(0.5, 0.884)

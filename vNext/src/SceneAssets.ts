@@ -73,7 +73,12 @@ type Pack = {
   keys: Set<string>
   audio: string[]
 }
-const sources = (area: Area) => new Set([area.image, ...area.art.map((item) => item.source.file)])
+const sources = (area: Area) =>
+  new Set([
+    area.image,
+    ...Object.values(area.effects).map((f) => f.file),
+    ...area.art.map((item) => item.source.file),
+  ])
 const raw = (area: Area, path: string) => 'area:' + area.key + ':raw:' + path
 const soundKey = (area: Area, channel: string) => 'area:' + area.key + ':' + channel
 
@@ -109,7 +114,13 @@ function prepare(textures: Phaser.Textures.TextureManager, area: Area, pack: Pac
     })
     floor.refresh()
   }
-  if (!area.art.length) return
+  const effects = Object.entries(area.effects).map(([frame, source]) => ({
+    frame,
+    source,
+    height: 100,
+    width: frame === 'night' ? 300 : 84,
+  }))
+  if (!area.art.length && !effects.length) return
   for (const item of area.art) {
     const img = source(item.source.file)
     const [x, y, w, h] = item.source.crop ?? [0, 0, img.width, img.height]
@@ -126,7 +137,7 @@ function prepare(textures: Phaser.Textures.TextureManager, area: Area, pack: Pac
   }
   // Downsample once from the originals, with gutters for WebGL mipmaps.
   // Keep the largest instance of each frame at up to 2x world resolution.
-  const items = [...area.art].sort((a, b) => a.width - b.width)
+  const items = [...area.art, ...effects].sort((a, b) => a.width - b.width)
   const unique = [...new Map(items.map((a) => [a.frame, a])).values()].sort(
     (a, b) => b.height - a.height,
   )

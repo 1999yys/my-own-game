@@ -24,6 +24,13 @@ const objects = (data: Tiled) => data.layers.flatMap((l) => l.objects ?? [])
 
 test('every entry reaches every action anchor through the shared navigation graph', () => {
   MapLoader.validateLinks(areas)
+  assert.deepEqual(
+    areas
+      .get('room')!
+      .targets.filter((t) => t.kind === 'door' && t.reserved)
+      .map((t) => t.uid),
+    [],
+  )
   for (const area of areas.values())
     for (const [id, p] of area.entries) {
       const movement = new MovementSystem(area, p)

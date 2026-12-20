@@ -6,6 +6,7 @@ interface Actions {
   hover: (p: Point) => void
   use: () => void
   debug: () => void
+  interrupt: () => void
 }
 export class InputController {
   private keys = new Set<string>()
@@ -14,6 +15,7 @@ export class InputController {
     if (e.target instanceof HTMLSelectElement && e.code !== 'F3') return
     if (e.ctrlKey || e.metaKey || e.altKey) return
     if (['ArrowUp', 'ArrowLeft', 'ArrowRight', 'ArrowDown', 'F3'].includes(e.code)) e.preventDefault()
+    if (!e.repeat && /^(Key[WASD]|Arrow(Left|Right|Up|Down))$/.test(e.code)) this.actions.interrupt()
     this.keys.add(e.code)
     if (!e.repeat && e.code === 'KeyE') this.actions.use()
     if (!e.repeat && e.code === 'F3' && import.meta.env.DEV) this.actions.debug()

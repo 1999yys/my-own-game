@@ -1,0 +1,379 @@
+{
+  "type": "map",
+  "version": "1.10",
+  "orientation": "orthogonal",
+  "renderorder": "right-down",
+  "width": 1672,
+  "height": 941,
+  "tilewidth": 1,
+  "tileheight": 1,
+  "infinite": false,
+  "nextobjectid": 17,
+  "nextlayerid": 3,
+  "tilesets": [],
+  "layers": [
+    {
+      "type": "imagelayer",
+      "name": "环境",
+      "id": 1,
+      "image": "../inn/men.png"
+    },
+    {
+      "type": "objectgroup",
+      "id": 2,
+      "name": "活动与出入口",
+      "objects": [
+        {
+          "type": "spawn",
+          "name": "出生点",
+          "id": 1,
+          "x": 840,
+          "y": 749,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "floor",
+          "name": "通行",
+          "id": 2,
+          "x": 82,
+          "y": 490,
+          "width": 1500,
+          "height": 434,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "后院",
+          "id": 3,
+          "x": 840,
+          "y": 850,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "door",
+          "name": "后院",
+          "id": 4,
+          "x": 625,
+          "y": 838,
+          "width": 420,
+          "height": 103,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "connection",
+              "value": "C12",
+              "type": "string"
+            },
+            {
+              "name": "uid",
+              "value": "yard-door",
+              "type": "string"
+            },
+            {
+              "name": "to",
+              "value": "yard",
+              "type": "string"
+            },
+            {
+              "name": "entry",
+              "value": "men",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 3,
+              "type": "object"
+            },
+            {
+              "name": "private",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "reserved",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "label",
+              "value": "前往后院",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "entry",
+          "name": "yard",
+          "id": 5,
+          "x": 840,
+          "y": 850,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "yard",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "solid",
+          "name": "两床西",
+          "id": 6,
+          "x": 0,
+          "y": 390,
+          "width": 313,
+          "height": 242,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "solid",
+          "name": "东床",
+          "id": 7,
+          "x": 1360,
+          "y": 390,
+          "width": 320,
+          "height": 242,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "solid",
+          "name": "书案",
+          "id": 8,
+          "x": 351,
+          "y": 380,
+          "width": 349,
+          "height": 197,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "吕秀才的床",
+          "id": 9,
+          "x": 217,
+          "y": 680,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "吕秀才的床",
+          "id": 10,
+          "x": 0,
+          "y": 220,
+          "width": 325,
+          "height": 404,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "scholar",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 9,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "枕旁留着一卷翻到一半的书。",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "back",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "anchor",
+          "name": "李大嘴的床",
+          "id": 11,
+          "x": 1433,
+          "y": 682,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "李大嘴的床",
+          "id": 12,
+          "x": 1350,
+          "y": 200,
+          "width": 322,
+          "height": 430,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "cook",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 11,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "洗净的围裙挂在一旁。",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "back",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "anchor",
+          "name": "书案",
+          "id": 13,
+          "x": 512,
+          "y": 624,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "书案",
+          "id": 14,
+          "x": 330,
+          "y": 200,
+          "width": 394,
+          "height": 386,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "desk",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 13,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "纸上还有半行没写完的小楷。",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "back",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "anchor",
+          "name": "衣箱",
+          "id": 15,
+          "x": 1212,
+          "y": 540,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "衣箱",
+          "id": 16,
+          "x": 1150,
+          "y": 300,
+          "width": 207,
+          "height": 192,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "box",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 15,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "油灯放在箱盖的一角。",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "back",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

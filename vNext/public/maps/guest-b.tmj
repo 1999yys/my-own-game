@@ -1,0 +1,407 @@
+{
+  "type": "map",
+  "version": "1.10",
+  "orientation": "orthogonal",
+  "renderorder": "right-down",
+  "width": 1672,
+  "height": 941,
+  "tilewidth": 1,
+  "tileheight": 1,
+  "infinite": false,
+  "nextobjectid": 18,
+  "nextlayerid": 3,
+  "tilesets": [],
+  "layers": [
+    {
+      "type": "imagelayer",
+      "name": "环境",
+      "id": 1,
+      "image": "../inn/guest.png"
+    },
+    {
+      "type": "objectgroup",
+      "id": 2,
+      "name": "活动与出入口",
+      "objects": [
+        {
+          "type": "spawn",
+          "name": "出生点",
+          "id": 1,
+          "x": 840,
+          "y": 749,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "floor",
+          "name": "通行",
+          "id": 2,
+          "x": 82,
+          "y": 487,
+          "width": 1500,
+          "height": 437,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "回廊",
+          "id": 3,
+          "x": 840,
+          "y": 850,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "door",
+          "name": "回廊",
+          "id": 4,
+          "x": 625,
+          "y": 838,
+          "width": 420,
+          "height": 103,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "connection",
+              "value": "C06",
+              "type": "string"
+            },
+            {
+              "name": "uid",
+              "value": "gallery-door",
+              "type": "string"
+            },
+            {
+              "name": "to",
+              "value": "gallery",
+              "type": "string"
+            },
+            {
+              "name": "entry",
+              "value": "guest-b",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 3,
+              "type": "object"
+            },
+            {
+              "name": "private",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "reserved",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "label",
+              "value": "前往回廊",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "entry",
+          "name": "gallery",
+          "id": 5,
+          "x": 840,
+          "y": 850,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "gallery",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "solid",
+          "name": "床脚",
+          "id": 6,
+          "x": 0,
+          "y": 361,
+          "width": 504,
+          "height": 217,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "solid",
+          "name": "立柜",
+          "id": 7,
+          "x": 1100,
+          "y": 342,
+          "width": 573,
+          "height": 190,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "客床",
+          "id": 8,
+          "x": 321,
+          "y": 622,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "客床",
+          "id": 9,
+          "x": 30,
+          "y": 244,
+          "width": 475,
+          "height": 326,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "bed",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 8,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "床头放着一只干净的布枕。",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "back",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "anchor",
+          "name": "衣柜",
+          "id": 10,
+          "x": 1234,
+          "y": 576,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "衣柜",
+          "id": 11,
+          "x": 1090,
+          "y": 90,
+          "width": 288,
+          "height": 450,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "chest",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 10,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "柜里留着放行李的空格。",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "back",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "anchor",
+          "name": "面盆",
+          "id": 12,
+          "x": 1498,
+          "y": 566,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "面盆",
+          "id": 13,
+          "x": 1380,
+          "y": 207,
+          "width": 282,
+          "height": 325,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "wash",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 12,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "架上搭着一条净巾。",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "back",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "art",
+          "name": "tea",
+          "id": 14,
+          "x": 1091.5,
+          "y": 615.2428571428571,
+          "width": 197,
+          "height": 109.75714285714287,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "tea",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 10,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": true,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "type": "solid",
+          "name": "茶案",
+          "id": 15,
+          "x": 1096,
+          "y": 657,
+          "width": 188,
+          "height": 65,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "茶案",
+          "id": 16,
+          "x": 1190,
+          "y": 770,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "茶案",
+          "id": 17,
+          "x": 1091,
+          "y": 615,
+          "width": 198,
+          "height": 112,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "table",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 16,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "壶里温着茶。",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "back",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

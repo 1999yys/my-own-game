@@ -1,0 +1,498 @@
+{
+  "type": "map",
+  "version": "1.10",
+  "orientation": "orthogonal",
+  "renderorder": "right-down",
+  "width": 1672,
+  "height": 941,
+  "tilewidth": 1,
+  "tileheight": 1,
+  "infinite": false,
+  "nextobjectid": 19,
+  "nextlayerid": 3,
+  "tilesets": [],
+  "layers": [
+    {
+      "type": "imagelayer",
+      "name": "环境",
+      "id": 1,
+      "image": "../inn/gallery.png"
+    },
+    {
+      "type": "objectgroup",
+      "id": 2,
+      "name": "活动与出入口",
+      "objects": [
+        {
+          "type": "spawn",
+          "name": "出生点",
+          "id": 1,
+          "x": 158,
+          "y": 661,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "floor",
+          "name": "通行",
+          "id": 2,
+          "x": 53,
+          "y": 459,
+          "width": 1578,
+          "height": 284,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "entry",
+          "name": "hall",
+          "id": 3,
+          "x": 160,
+          "y": 670,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "hall",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "anchor",
+          "name": "下楼回大堂",
+          "id": 4,
+          "x": 167,
+          "y": 678,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "door",
+          "name": "下楼回大堂",
+          "id": 5,
+          "x": 0,
+          "y": 672,
+          "width": 231,
+          "height": 265,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "connection",
+              "value": "C05",
+              "type": "string"
+            },
+            {
+              "name": "uid",
+              "value": "room-door",
+              "type": "string"
+            },
+            {
+              "name": "to",
+              "value": "room",
+              "type": "string"
+            },
+            {
+              "name": "entry",
+              "value": "stairs-return",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 4,
+              "type": "object"
+            },
+            {
+              "name": "private",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "reserved",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "label",
+              "value": "前往下楼回大堂",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "entry",
+          "name": "room",
+          "id": 6,
+          "x": 167,
+          "y": 678,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "room",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "anchor",
+          "name": "东客房",
+          "id": 7,
+          "x": 270,
+          "y": 508,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "door",
+          "name": "东客房",
+          "id": 8,
+          "x": 159,
+          "y": 68,
+          "width": 215,
+          "height": 389,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "connection",
+              "value": "C06",
+              "type": "string"
+            },
+            {
+              "name": "uid",
+              "value": "guest-a-door",
+              "type": "string"
+            },
+            {
+              "name": "to",
+              "value": "guest-a",
+              "type": "string"
+            },
+            {
+              "name": "entry",
+              "value": "spawn",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 7,
+              "type": "object"
+            },
+            {
+              "name": "private",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "reserved",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "label",
+              "value": "前往东客房",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "entry",
+          "name": "guest-a",
+          "id": 9,
+          "x": 270,
+          "y": 535,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "guest-a",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "anchor",
+          "name": "西客房",
+          "id": 10,
+          "x": 717,
+          "y": 508,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "door",
+          "name": "西客房",
+          "id": 11,
+          "x": 606,
+          "y": 68,
+          "width": 215,
+          "height": 389,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "connection",
+              "value": "C06",
+              "type": "string"
+            },
+            {
+              "name": "uid",
+              "value": "guest-b-door",
+              "type": "string"
+            },
+            {
+              "name": "to",
+              "value": "guest-b",
+              "type": "string"
+            },
+            {
+              "name": "entry",
+              "value": "spawn",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 10,
+              "type": "object"
+            },
+            {
+              "name": "private",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "reserved",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "label",
+              "value": "前往西客房",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "entry",
+          "name": "guest-b",
+          "id": 12,
+          "x": 717,
+          "y": 535,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "guest-b",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "anchor",
+          "name": "掌柜卧室",
+          "id": 13,
+          "x": 1170,
+          "y": 508,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "door",
+          "name": "掌柜卧室",
+          "id": 14,
+          "x": 1059,
+          "y": 68,
+          "width": 215,
+          "height": 389,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "connection",
+              "value": "C07",
+              "type": "string"
+            },
+            {
+              "name": "uid",
+              "value": "keeper-door",
+              "type": "string"
+            },
+            {
+              "name": "to",
+              "value": "keeper",
+              "type": "string"
+            },
+            {
+              "name": "entry",
+              "value": "spawn",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 13,
+              "type": "object"
+            },
+            {
+              "name": "private",
+              "value": true,
+              "type": "bool"
+            },
+            {
+              "name": "reserved",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "label",
+              "value": "敲门 · 掌柜卧室",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "entry",
+          "name": "keeper",
+          "id": 15,
+          "x": 1170,
+          "y": 535,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "keeper",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "anchor",
+          "name": "临屋脊的窗",
+          "id": 16,
+          "x": 1544,
+          "y": 508,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "door",
+          "name": "临屋脊的窗",
+          "id": 17,
+          "x": 1450,
+          "y": 58,
+          "width": 214,
+          "height": 381,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "connection",
+              "value": "C08",
+              "type": "string"
+            },
+            {
+              "name": "uid",
+              "value": "roof-door",
+              "type": "string"
+            },
+            {
+              "name": "to",
+              "value": "roof",
+              "type": "string"
+            },
+            {
+              "name": "entry",
+              "value": "spawn",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 16,
+              "type": "object"
+            },
+            {
+              "name": "private",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "reserved",
+              "value": true,
+              "type": "bool"
+            },
+            {
+              "name": "label",
+              "value": "房顶 · 暂未开放",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "entry",
+          "name": "roof",
+          "id": 18,
+          "x": 1544,
+          "y": 508,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "roof",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

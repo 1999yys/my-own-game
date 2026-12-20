@@ -74,8 +74,11 @@ test('direct movement takes over, stops at lamp, slides off wall and stops at ri
   run(m, { x: 0, y: -1 })
   assert.ok(m.position.y >= 158 && m.position.y < 160)
 })
-test('stock room table edge and door gap have distinct collision', () => {
+test('hall pillar, side tables and door gap have distinct collision', () => {
   const m = new MovementSystem(MapLoader.parse('room', load('room')))
+  run(m, { x: -1, y: 0 })
+  assert.ok(m.position.x > 637 && m.position.x < 640)
+  run(m, { x: 0, y: 1 }, 7)
   run(m, { x: -1, y: 0 })
   assert.ok(m.position.x > 217 && m.position.x < 220)
   run(m, { x: 0, y: 1 })

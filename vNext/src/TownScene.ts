@@ -1,3 +1,4 @@
+import { Life } from './Life'
 import Phaser from 'phaser'
 import type { Area } from './MapLoader'
 import { MovementSystem } from './MovementSystem'
@@ -43,10 +44,13 @@ export class TownScene extends Phaser.Scene {
     if (!spawn) throw new Error('缺少入口 ' + area.key + '/' + entry)
     const movement = new MovementSystem(area, spawn)
     const interaction = new InteractionSystem(area, movement)
-    const world = scenery(this, area, movement.position, this.assets.enter(this, area))
+    const pack = this.assets.enter(this, area)
+    const world = scenery(this, area, movement.position, pack)
     const camera = new CameraController(this, area, movement.position)
     this.player.attach(this, movement.position, area.player)
 
+    let seated = false
+    let approachingSeat = false
     let leaving = false
     const change = (key: string, entry = 'spawn') => {
       if (leaving) return
@@ -56,9 +60,31 @@ export class TownScene extends Phaser.Scene {
     const use = () => {
       const target = interaction.nearby()
       if (leaving || !target) return
+      if (life.active) {
+        life.cancel()
+        return
+      }
+      if (target.action) {
+        if (movement.go(target.stand)) life.request(target)
+        return
+      }
       movement.cancel()
-      if (target.kind === 'door') change(target.to, target.entry)
-      else if (target.kind === 'inspect') hud.notice(target.detail)
+      if (target.kind === 'seat') {
+        if (life.sleeping) return hud.notice('桌上已经铺好被褥。')
+        if (
+          !seated &&
+          Math.hypot(target.stand.x - movement.position.x, target.stand.y - movement.position.y) > 2
+        ) {
+          approachingSeat = movement.go(target.stand)
+          return
+        }
+        seated = !seated
+      } else if (target.kind === 'door') {
+        if (target.private && !(import.meta.env.DEV && this.registry.get('debug')))
+          hud.notice('轻叩门扉，屋内无人应答。')
+        else if (target.reserved) hud.notice(target.label)
+        else change(target.to, target.entry)
+      } else if (target.kind === 'inspect') hud.notice(target.detail)
       else {
         const key = lampKey(area, target.uid)
         const lit = !this.registry.get(key)
@@ -68,26 +94,50 @@ export class TownScene extends Phaser.Scene {
       }
     }
     const hud = new Hud(this, area, movement, use, change, this.assets.size)
+    const life = new Life(this, area, movement.position, pack, (s) => hud.notice(s))
     const controls = new InputController(this, {
       click: (p) => {
-        if (!interaction.click(p)) hud.notice('请点选街面或入口')
+        if (life.occupied(interaction.hit(p))) return hud.notice('这个位置已经有人了')
+        if (interaction.click(p)) {
+          seated = approachingSeat = false
+          life.cancel()
+          const hit = interaction.hit(p)
+          if (hit?.action) life.request(hit)
+        } else hud.notice('请点选街面或入口')
       },
       hover: (p) => this.input.setDefaultCursor(interaction.hit(p) ? 'pointer' : 'default'),
       use,
       debug: () => hud.debug(),
+      interrupt: () => {
+        life.cancel()
+        movement.cancel()
+        interaction.release()
+        seated = approachingSeat = false
+      },
     })
     const tick = (_time: number, delta: number) => {
       const dt = Math.min(0.05, delta / 1000)
       const axis = controls.axis()
-      if (axis.x || axis.y) interaction.release()
+      if (axis.x || axis.y) {
+        seated = approachingSeat = false
+        life.cancel()
+        interaction.release()
+      }
       movement.update(dt, axis)
-      this.player.sync(movement.position, world.occluder())
+      if (approachingSeat && !movement.path.length) {
+        approachingSeat = false
+        seated = interaction.nearby()?.kind === 'seat'
+      }
+      const pose = life.update(dt, !!movement.path.length)
+      if (life.sleeping) seated = approachingSeat = false
+      this.player.sync(movement.position, world.occluder(), seated, pose)
       camera.update(dt)
-      hud.update(interaction.nearby())
+      hud.update(interaction.nearby(), seated, life.active, life.sleeping, life.cleanPreview)
     }
     this.events.on(Phaser.Scenes.Events.UPDATE, tick)
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.events.off(Phaser.Scenes.Events.UPDATE, tick)
+      life.cancel()
       controls.destroy()
       camera.destroy()
       hud.destroy()

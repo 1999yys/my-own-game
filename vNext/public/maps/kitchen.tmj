@@ -1,0 +1,605 @@
+{
+  "type": "map",
+  "version": "1.10",
+  "orientation": "orthogonal",
+  "renderorder": "right-down",
+  "width": 1672,
+  "height": 941,
+  "tilewidth": 1,
+  "tileheight": 1,
+  "infinite": false,
+  "nextobjectid": 25,
+  "nextlayerid": 3,
+  "tilesets": [],
+  "layers": [
+    {
+      "type": "imagelayer",
+      "name": "环境",
+      "id": 1,
+      "image": "../inn/kitchen.png"
+    },
+    {
+      "type": "objectgroup",
+      "id": 2,
+      "name": "活动与出入口",
+      "objects": [
+        {
+          "type": "spawn",
+          "name": "出生点",
+          "id": 1,
+          "x": 813,
+          "y": 690,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "floor",
+          "name": "通行",
+          "id": 2,
+          "x": 18,
+          "y": 409,
+          "width": 1632,
+          "height": 497,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "solid",
+          "name": "灶与橱柜",
+          "id": 3,
+          "x": 224,
+          "y": 230,
+          "width": 1251,
+          "height": 213,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "solid",
+          "name": "出菜台",
+          "id": 4,
+          "x": 0,
+          "y": 657,
+          "width": 249,
+          "height": 274,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "传菜通道",
+          "id": 5,
+          "x": 133,
+          "y": 455,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "door",
+          "name": "传菜通道",
+          "id": 6,
+          "x": 20,
+          "y": 71,
+          "width": 197,
+          "height": 343,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "connection",
+              "value": "C14",
+              "type": "string"
+            },
+            {
+              "name": "uid",
+              "value": "room-door",
+              "type": "string"
+            },
+            {
+              "name": "to",
+              "value": "room",
+              "type": "string"
+            },
+            {
+              "name": "entry",
+              "value": "kitchen",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 5,
+              "type": "object"
+            },
+            {
+              "name": "private",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "reserved",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "label",
+              "value": "前往传菜通道",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "entry",
+          "name": "room",
+          "id": 7,
+          "x": 133,
+          "y": 455,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "room",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "anchor",
+          "name": "后院",
+          "id": 8,
+          "x": 1552,
+          "y": 464,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "door",
+          "name": "后院",
+          "id": 9,
+          "x": 1480,
+          "y": 64,
+          "width": 192,
+          "height": 349,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "connection",
+              "value": "C04",
+              "type": "string"
+            },
+            {
+              "name": "uid",
+              "value": "yard-door",
+              "type": "string"
+            },
+            {
+              "name": "to",
+              "value": "yard",
+              "type": "string"
+            },
+            {
+              "name": "entry",
+              "value": "kitchen",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 8,
+              "type": "object"
+            },
+            {
+              "name": "private",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "reserved",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "label",
+              "value": "前往后院",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "entry",
+          "name": "yard",
+          "id": 10,
+          "x": 1552,
+          "y": 464,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "yard",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "anchor",
+          "name": "水缸",
+          "id": 11,
+          "x": 281.5,
+          "y": 493,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "水缸",
+          "id": 12,
+          "x": 222,
+          "y": 108,
+          "width": 119,
+          "height": 337,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "water",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 11,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "缸边搭着一只竹勺。",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "back",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "anchor",
+          "name": "洗菜池",
+          "id": 13,
+          "x": 406.5,
+          "y": 493,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "洗菜池",
+          "id": 14,
+          "x": 341,
+          "y": 108,
+          "width": 131,
+          "height": 337,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "wash",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 13,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "清水沿着石槽流下。",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "back",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "anchor",
+          "name": "案板",
+          "id": 15,
+          "x": 600.5,
+          "y": 493,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "案板",
+          "id": 16,
+          "x": 475,
+          "y": 108,
+          "width": 251,
+          "height": 337,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "cut",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 15,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "刀背沾了几粒葱花。",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "back",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "anchor",
+          "name": "灶台",
+          "id": 17,
+          "x": 897,
+          "y": 493,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "灶台",
+          "id": 18,
+          "x": 733,
+          "y": 108,
+          "width": 328,
+          "height": 337,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "fire",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 17,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "锅里的热气扑面而来。",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "back",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "anchor",
+          "name": "米缸与调料",
+          "id": 19,
+          "x": 1164.5,
+          "y": 493,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "米缸与调料",
+          "id": 20,
+          "x": 1066,
+          "y": 108,
+          "width": 197,
+          "height": 337,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "rice",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 19,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "米斗架在缸沿上。",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "back",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "anchor",
+          "name": "碗柜",
+          "id": 21,
+          "x": 1371,
+          "y": 493,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "碗柜",
+          "id": 22,
+          "x": 1272,
+          "y": 108,
+          "width": 198,
+          "height": 337,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "bowl",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 21,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "青花碗按大小码成一摞。",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "back",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "anchor",
+          "name": "出菜台",
+          "id": 23,
+          "x": 308,
+          "y": 700,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "出菜台",
+          "id": 24,
+          "x": 0,
+          "y": 613,
+          "width": 248,
+          "height": 303,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "serve",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 23,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "托盘正对着传菜通道。",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "back",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

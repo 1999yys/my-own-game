@@ -63,20 +63,39 @@ export class Hud {
     clearTimeout(this.timer)
     this.timer = window.setTimeout(() => (this.msg.hidden = true), 2400)
   }
-  update(target: Target | undefined) {
+  update(
+    target: Target | undefined,
+    seated: boolean,
+    active: string | undefined,
+    sleeping: boolean,
+    clean: boolean,
+  ) {
     this.use.hidden = !target
     if (target) {
-      const label =
-        target.kind === 'lamp'
-          ? this.scene.registry.get(lampKey(this.area, target.uid))
-            ? '熄灭花灯'
-            : '点亮花灯'
-          : target.kind === 'inspect'
-            ? '查看' + target.name
-            : target.label
+      const label = active
+        ? target.action === 'sit'
+          ? '起身'
+          : '结束' + target.name
+        : sleeping && target.kind === 'seat'
+          ? '夜铺 · 休息中'
+          : target.kind === 'seat'
+            ? seated
+              ? '起身'
+              : '在长桌坐下'
+            : target.kind === 'lamp'
+              ? this.scene.registry.get(lampKey(this.area, target.uid))
+                ? '熄灭花灯'
+                : '点亮花灯'
+              : target.kind === 'inspect'
+                ? target.action
+                  ? target.name
+                  : '查看' + target.name
+                : target.label
       if (this.action.textContent !== label) this.action.textContent = label
     }
     if (!import.meta.env.DEV || this.metrics.hidden) return
+    this.metrics.style.visibility = clean ? 'hidden' : ''
+    this.shapes.setVisible(!clean)
     const pen = this.shapes.clear(),
       p = this.movement.position,
       c = this.scene.cameras.main
@@ -163,7 +182,7 @@ export class Hud {
     )
     if (item) lines.push(item.npcId + '  ' + item.x.toFixed(1) + ' / ' + item.y.toFixed(1))
     else lines.push('鼠标 ' + cursor.x.toFixed(1) + ' / ' + cursor.y.toFixed(1))
-    const message = lines.join('\n')
+    const message = lines.join('\n') + (this.metrics.dataset.extra ?? '')
     if (this.metrics.textContent !== message) this.metrics.textContent = message
   }
   destroy() {

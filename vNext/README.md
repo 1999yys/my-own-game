@@ -1,5 +1,7 @@
 # 七侠镇 vNext · 灯市街品质基准
 
+03 与 04 已接入客栈九张地图和生活设施演示。参见 [进度、场景连接、操作与验收记录](../docs/INN_21.md)。运行 npm run test:journey 复查路线。
+
 本目录与上级原型并行。只复用上级的 server/main.mjs。旧版继续从上级 start.cmd 启动，端口 3210。请保留父目录结构。
 
 2026-12-20 已确认灯市街品质基准。参见 [恢复与工程边界](../docs/BASELINE.md)、[美术规范](../docs/ART_DIRECTION.md)、[操作规范](../docs/INTERACTION_GUIDELINES.md)、[验收流程](../docs/REGRESSION.md)。参考图保存在 docs/baseline/dengshi-v1，测试只往 artifacts 写入候选图或测量结果。
@@ -28,6 +30,7 @@ npm.cmd run dev
 | npm test | tsx 调用 Node 测试，仅运行 tests/*.spec.ts，避免旧版默认测试发现规则 |
 | npm run test:browser | 需运行开发服务及本机 Chrome，使用 Playwright Core，实机截图写到 artifacts/ |
 | npm run test:street | 需运行开发服务及本机 Chrome，实走生成 1600 × 900 的九张游戏图与一张带标尺的参照图，写入 artifacts/dengshi/ |
+| npm run test:inn | [大堂和柜台](../docs/INN_BATCH_1.md) 实走，验证 C01、C02、C03、C05 与灯光状态 |
 | npm run test:scenes | Chrome 实走门口和 F3 反复换图，记录对象、监听、纹理、音轨、JS 堆和截图到 artifacts/scenes/ |
 | npm run test:visual | 运行街面与多窗口检查，对照 14 张正式参考图。结果位于 artifacts/regression/ |
 | npm run test:perf | 单独运行五组浏览器帧间隔测量，结果位于 artifacts/performance.json |
@@ -67,7 +70,7 @@ Vite 启动独立的旧服务端进程，指定 GAME_PORT=3211、GAME_DB=vNext/.
 
 街景默认镜头 1600 × 900，世界宽高 1672 × 940。独立景物按原图比例缩放，地表用原图的前 940 行。CSS 控制容器尺寸，缓冲区按 CSS 尺寸乘 DPR 取整。镜头以统一缩放把世界投影到缓冲区，Phaser 把指针映射到缓冲像素，再用相机反算世界位置。只对最终镜头偏移取整。
 
-当前限制包括三名居民仅有静态姿势、主角沿用三行行走测试图并左右镜像、客栈内景仍为上轮测试底图。商铺与果摊只支持近看，月洞门是本段终点。未新增交易、对话、剧情或存档。高 DPR 能改善渲染采样，地面原画的细节仍以源文件为限。
+当前限制包括三名居民仅有静态姿势、主角沿用三行行走测试图并左右镜像、客栈沿用室内建筑底图，已叠加独立家具和柱子，主座使用正面帧遮挡模拟坐姿。商铺与果摊只支持近看，月洞门是本段终点。未新增交易、对话、剧情或存档。高 DPR 能改善渲染采样，地面原画的细节仍以源文件为限。
 
 ## 实测记录
 

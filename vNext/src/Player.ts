@@ -24,7 +24,7 @@ export class Player {
     this.glimpse = scene.add.image(p.x, p.y, 'props', 'front0').setOrigin(0.5, 1).setScale(scale)
     this.sync(p)
   }
-  sync(p: Point, occluder = 0) {
+  sync(p: Point, occluder = 0, seated = false, pose?: { face: string; motion: number; sit: boolean }) {
     const dx = p.x - this.shade.x,
       dy = p.y - this.shade.y,
       d = Math.hypot(dx, dy)
@@ -39,6 +39,18 @@ export class Player {
       this.stride = 0
       if (this.dir !== 'side') this.body.setFlipX(false)
     }
+    if (seated) {
+      this.dir = 'front'
+      this.body.setFlipX(false)
+      occluder = 0
+    }
+    if (pose) {
+      this.dir = pose.face === 'front' ? 'front' : pose.face === 'back' ? 'back' : 'side'
+      this.body.setFlipX(pose.face === 'left')
+      frame = pose.motion > 0.45 ? 1 : 0
+      this.body.setAngle((pose.face === 'left' ? -1 : 1) * pose.motion * 9)
+    } else this.body.setAngle(0)
+    this.shade.setVisible(!pose?.sit && !seated && this.body.scene.game.renderer.type !== Phaser.CANVAS)
     this.shade
       .setFrame(this.dir + frame)
       .setPosition(p.x, p.y)
@@ -48,11 +60,18 @@ export class Player {
     const { zoom, width, height } = this.body.scene.cameras.main
     const bob = d ? Math.sin(this.stride * Math.PI * 2) ** 2 * 2 : 0
     const x = (Math.round(p.x * zoom + width / 2) - width / 2) / zoom
-    const y = (Math.round((p.y - bob) * zoom + height / 2) - height / 2) / zoom
+    const y =
+      (Math.round(
+        (p.y - bob + (seated ? 38 : pose?.sit ? 43 : (pose?.motion ?? 0) * 6)) * zoom + height / 2,
+      ) -
+        height / 2) /
+      zoom
     this.body
       .setFrame(this.dir + frame)
       .setPosition(x, y)
       .setDepth(p.y)
+    if (pose?.sit) this.body.setCrop(0, 0, 92, 125)
+    else this.body.setCrop()
     // Repeat only the occluded walker faintly above the foreground. The street,
     // tree and every other sprite remain fully opaque.
     this.glimpse.setVisible(occluder > 0)

@@ -10,8 +10,15 @@
   "tilewidth": 1,
   "tileheight": 1,
   "tilesets": [],
-  "nextlayerid": 5,
-  "nextobjectid": 8,
+  "properties": [
+    {
+      "name": "region",
+      "type": "string",
+      "value": "INN-01"
+    }
+  ],
+  "nextlayerid": 7,
+  "nextobjectid": 47,
   "layers": [
     {
       "id": 1,
@@ -104,7 +111,7 @@
           "name": "大堂",
           "type": "spawn",
           "x": 887,
-          "y": 612,
+          "y": 698,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -146,9 +153,26 @@
               "type": "string",
               "value": "street"
             },
-            { "name": "uid", "type": "string", "value": "street-door" },
-            { "name": "label", "type": "string", "value": "返回灯市街" },
-            { "name": "entry", "type": "string", "value": "inn-out" }
+            {
+              "name": "uid",
+              "type": "string",
+              "value": "street-door"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "返回灯市街"
+            },
+            {
+              "name": "entry",
+              "type": "string",
+              "value": "inn-out"
+            },
+            {
+              "name": "connection",
+              "type": "string",
+              "value": "C01"
+            }
           ]
         }
       ],
@@ -158,6 +182,854 @@
       "opacity": 1,
       "visible": true,
       "draworder": "topdown"
+    },
+    {
+      "id": 5,
+      "type": "objectgroup",
+      "name": "INN-01 大堂 · INN-02 柜台",
+      "objects": [
+        {
+          "id": 8,
+          "type": "art",
+          "name": "中央长桌",
+          "x": 746,
+          "y": 424,
+          "width": 282,
+          "height": 182,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "feast",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 12,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": true,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "type": "solid",
+          "name": "长桌与前后条凳",
+          "x": 754,
+          "y": 466,
+          "width": 266,
+          "height": 130,
+          "rotation": 0,
+          "visible": true,
+          "properties": []
+        },
+        {
+          "id": 10,
+          "type": "art",
+          "name": "散桌与凳",
+          "x": 298,
+          "y": 572,
+          "width": 194,
+          "height": 108,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "tea",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 10,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": true,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "type": "solid",
+          "name": "散桌脚",
+          "x": 303,
+          "y": 605,
+          "width": 184,
+          "height": 70,
+          "rotation": 0,
+          "visible": true,
+          "properties": []
+        },
+        {
+          "id": 12,
+          "type": "anchor",
+          "name": "桌旁",
+          "x": 395,
+          "y": 714,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": []
+        },
+        {
+          "id": 13,
+          "type": "anchor",
+          "name": "桌后",
+          "x": 395,
+          "y": 570,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": []
+        },
+        {
+          "id": 14,
+          "type": "inspect",
+          "name": "茶具",
+          "x": 300,
+          "y": 569,
+          "width": 190,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "tea-395",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 12,
+              "type": "object"
+            },
+            {
+              "name": "alternate",
+              "value": 13,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "青花瓷壶配着两只小盏。",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "type": "art",
+          "name": "散桌与凳",
+          "x": 1285,
+          "y": 544,
+          "width": 194,
+          "height": 108,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "tea",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 10,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": true,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "type": "solid",
+          "name": "散桌脚",
+          "x": 1290,
+          "y": 577,
+          "width": 184,
+          "height": 70,
+          "rotation": 0,
+          "visible": true,
+          "properties": []
+        },
+        {
+          "id": 17,
+          "type": "anchor",
+          "name": "桌旁",
+          "x": 1382,
+          "y": 686,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": []
+        },
+        {
+          "id": 18,
+          "type": "anchor",
+          "name": "桌后",
+          "x": 1382,
+          "y": 542,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": []
+        },
+        {
+          "id": 19,
+          "type": "inspect",
+          "name": "茶具",
+          "x": 1287,
+          "y": 541,
+          "width": 190,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "tea-1382",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 17,
+              "type": "object"
+            },
+            {
+              "name": "alternate",
+              "value": 18,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "青花瓷壶配着两只小盏。",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "type": "art",
+          "name": "承重柱",
+          "x": 566.5,
+          "y": 371,
+          "width": 75,
+          "height": 330,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "post",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 12,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": true,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "id": 21,
+          "type": "solid",
+          "name": "柱础",
+          "x": 583,
+          "y": 672,
+          "width": 42,
+          "height": 27,
+          "rotation": 0,
+          "visible": true,
+          "properties": []
+        },
+        {
+          "id": 22,
+          "type": "art",
+          "name": "承重柱",
+          "x": 1132.5,
+          "y": 371,
+          "width": 75,
+          "height": 330,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "post",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 12,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": true,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "id": 23,
+          "type": "solid",
+          "name": "柱础",
+          "x": 1149,
+          "y": 672,
+          "width": 42,
+          "height": 27,
+          "rotation": 0,
+          "visible": true,
+          "properties": []
+        },
+        {
+          "id": 24,
+          "type": "solid",
+          "name": "柜台",
+          "x": 167,
+          "y": 271,
+          "width": 524,
+          "height": 107,
+          "rotation": 0,
+          "visible": true,
+          "properties": []
+        },
+        {
+          "id": 25,
+          "type": "solid",
+          "name": "楼梯",
+          "x": 1190,
+          "y": 216,
+          "width": 319,
+          "height": 174,
+          "rotation": 0,
+          "visible": true,
+          "properties": []
+        },
+        {
+          "id": 26,
+          "type": "solid",
+          "name": "后院门槛",
+          "x": 1510,
+          "y": 315,
+          "width": 188,
+          "height": 63,
+          "rotation": 0,
+          "visible": true,
+          "properties": []
+        },
+        {
+          "id": 27,
+          "type": "anchor",
+          "name": "柜台前",
+          "x": 496,
+          "y": 424,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": []
+        },
+        {
+          "id": 28,
+          "type": "anchor",
+          "name": "柜台西",
+          "x": 304,
+          "y": 424,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": []
+        },
+        {
+          "id": 29,
+          "type": "inspect",
+          "name": "柜台",
+          "x": 165,
+          "y": 87,
+          "width": 530,
+          "height": 291,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "counter",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 27,
+              "type": "object"
+            },
+            {
+              "name": "alternate",
+              "value": 28,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "柜上摆着茶碗和蒸笼，背后整架都是封好的酒坛。",
+              "type": "string"
+            },
+            {
+              "name": "connection",
+              "value": "C02",
+              "type": "string"
+            },
+            {
+              "name": "region",
+              "value": "INN-02",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": 30,
+          "type": "anchor",
+          "name": "后院入口",
+          "x": 1540,
+          "y": 427,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": []
+        },
+        {
+          "id": 31,
+          "type": "door",
+          "name": "后院",
+          "x": 1512,
+          "y": 134,
+          "width": 196,
+          "height": 229,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "yard",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 30,
+              "type": "object"
+            },
+            {
+              "name": "to",
+              "value": "yard",
+              "type": "string"
+            },
+            {
+              "name": "entry",
+              "value": "hall",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "value": "进入后院",
+              "type": "string"
+            },
+            {
+              "name": "reserved",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "connection",
+              "value": "C03",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": 32,
+          "type": "entry",
+          "name": "后院返回",
+          "x": 1540,
+          "y": 445,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "yard-return",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": 33,
+          "type": "anchor",
+          "name": "二楼回廊入口",
+          "x": 1242,
+          "y": 433,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": []
+        },
+        {
+          "id": 34,
+          "type": "door",
+          "name": "二楼回廊",
+          "x": 1196,
+          "y": 16,
+          "width": 316,
+          "height": 356,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "stairs",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 33,
+              "type": "object"
+            },
+            {
+              "name": "to",
+              "value": "gallery",
+              "type": "string"
+            },
+            {
+              "name": "entry",
+              "value": "hall",
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "value": "上二楼",
+              "type": "string"
+            },
+            {
+              "name": "reserved",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "connection",
+              "value": "C05",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": 35,
+          "type": "entry",
+          "name": "二楼回廊返回",
+          "x": 1242,
+          "y": 451,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "stairs-return",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": 36,
+          "type": "anchor",
+          "name": "长桌北侧",
+          "x": 887,
+          "y": 434,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": []
+        },
+        {
+          "id": 37,
+          "type": "seat",
+          "name": "长桌",
+          "x": 747,
+          "y": 427,
+          "width": 280,
+          "height": 181,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "long-table",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 36,
+              "type": "object"
+            }
+          ]
+        },
+        {
+          "id": 38,
+          "type": "anchor",
+          "name": "酒坛前",
+          "x": 879,
+          "y": 401,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": []
+        },
+        {
+          "id": 39,
+          "type": "inspect",
+          "name": "酒坛",
+          "x": 784,
+          "y": 179,
+          "width": 193,
+          "height": 153,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "jar",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 38,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "木架上摆着一大一小两只陶壶。",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": 40,
+          "type": "npcZone",
+          "name": "候茶",
+          "x": 1040,
+          "y": 396,
+          "width": 90,
+          "height": 120,
+          "rotation": 0,
+          "visible": true,
+          "properties": []
+        },
+        {
+          "id": 41,
+          "type": "solid",
+          "name": "茶客",
+          "x": 1071,
+          "y": 454,
+          "width": 24,
+          "height": 14,
+          "rotation": 0,
+          "visible": true,
+          "properties": []
+        },
+        {
+          "id": 42,
+          "type": "npc",
+          "name": "茶客",
+          "x": 1060,
+          "y": 360,
+          "width": 46,
+          "height": 103.323,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "guest",
+              "type": "string"
+            },
+            {
+              "name": "frame",
+              "value": "reader",
+              "type": "string"
+            },
+            {
+              "name": "zone",
+              "value": 40,
+              "type": "object"
+            },
+            {
+              "name": "body",
+              "value": 41,
+              "type": "object"
+            }
+          ]
+        }
+      ],
+      "x": 0,
+      "y": 0,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "type": "objectgroup",
+      "name": "客栈扩建",
+      "id": 6,
+      "objects": [
+        {
+          "type": "anchor",
+          "name": "厨房传菜口",
+          "id": 43,
+          "x": 1012,
+          "y": 415,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "door",
+          "name": "厨房传菜口",
+          "id": 44,
+          "x": 1004,
+          "y": 141,
+          "width": 121,
+          "height": 193,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "connection",
+              "value": "C14",
+              "type": "string"
+            },
+            {
+              "name": "uid",
+              "value": "kitchen-door",
+              "type": "string"
+            },
+            {
+              "name": "to",
+              "value": "kitchen",
+              "type": "string"
+            },
+            {
+              "name": "entry",
+              "value": "room",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 43,
+              "type": "object"
+            },
+            {
+              "name": "private",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "reserved",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "label",
+              "value": "前往厨房传菜口",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "entry",
+          "name": "kitchen",
+          "id": 45,
+          "x": 1012,
+          "y": 430,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "kitchen",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "art",
+          "name": "传菜口",
+          "id": 46,
+          "x": 1004,
+          "y": 141,
+          "width": 121,
+          "height": 199.7686274509804,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "curtain",
+              "type": "string"
+            },
+            {
+              "name": "depth",
+              "value": 7,
+              "type": "float"
+            },
+            {
+              "name": "shadow",
+              "value": "none",
+              "type": "string"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -12,8 +12,18 @@ import {
 export type Point = { x: number; y: number }
 export type Rect = Box
 export type MapKey = string
-export type Target = Rect & { uid: string; name: string; stand: Point; stands: Point[] } & (
-    | { kind: 'door'; to: string; entry: string; label: string }
+export type Target = Rect & {
+  action: string
+  face: string
+  private: boolean
+  connection: string
+  uid: string
+  name: string
+  stand: Point
+  stands: Point[]
+} & (
+    | { kind: 'door'; reserved: boolean; to: string; entry: string; label: string }
+    | { kind: 'seat' }
     | { kind: 'lamp' }
     | { kind: 'inspect'; detail: string }
   )
@@ -45,6 +55,7 @@ export interface Area {
   entries: Map<string, Point>
   floors: Rect[]
   walls: Rect[]
+  effects: Record<string, FrameSpec>
   art: Art[]
   npcs: Resident[]
   targets: Target[]
@@ -249,6 +260,7 @@ export class MapLoader {
           'spawn',
           'entry',
           'door',
+          'seat',
           'lamp',
           'inspect',
           'art',
@@ -275,6 +287,7 @@ export class MapLoader {
       entries: new Map([['spawn', spawn]]),
       floors: find('floor'),
       walls: find('solid'),
+      effects: spec.effects ?? {},
       art: [],
       npcs: [],
       targets: [],
@@ -313,24 +326,36 @@ export class MapLoader {
           area.npcs.push({ uid: item.npcId, spawn: { x: item.x, y: item.y }, zone, body })
         }
       }
-      if (o.type !== 'lamp' && o.type !== 'door' && o.type !== 'inspect') continue
+      if (o.type !== 'seat' && o.type !== 'lamp' && o.type !== 'door' && o.type !== 'inspect') continue
       const stand = ref(o, 'stand', 'anchor')
       const stands = [stand]
       if (prop(o, 'alternate') !== undefined) stands.push(ref(o, 'alternate', 'anchor'))
-      const base = { ...o, uid: unique(o), stand, stands }
+      const base = {
+        ...o,
+        action: String(prop(o, 'action') ?? ''),
+        face: String(prop(o, 'face') ?? 'back'),
+        private: prop(o, 'private') === true,
+        connection: String(prop(o, 'connection') ?? ''),
+        uid: unique(o),
+        stand,
+        stands,
+      }
+      if (o.type === 'seat') area.targets.push({ ...base, kind: 'seat' })
       if (o.type === 'lamp') area.targets.push({ ...base, kind: 'lamp' })
       if (o.type === 'inspect')
         area.targets.push({ ...base, kind: 'inspect', detail: text(o, 'detail') })
       if (o.type === 'door') {
         const to = text(o, 'to'),
           destination = scenes.get(to)
-        if (!destination) throw new Error('未注册的目标场景 ' + to)
+        const reserved = prop(o, 'reserved') === true
+        if (!destination && !reserved) throw new Error('未注册的目标场景 ' + to)
         area.targets.push({
           ...base,
           kind: 'door',
+          reserved,
           to,
           entry: text(o, 'entry', 'spawn'),
-          label: text(o, 'label', '前往' + destination.name),
+          label: text(o, 'label', reserved ? '暂未开放' : '前往' + destination?.name),
         })
       }
     }
@@ -340,7 +365,7 @@ export class MapLoader {
   static validateLinks(areas: ReadonlyMap<string, Area>) {
     for (const area of areas.values())
       for (const t of area.targets) {
-        if (t.kind === 'door' && !areas.get(t.to)?.entries.has(t.entry))
+        if (t.kind === 'door' && !t.reserved && !areas.get(t.to)?.entries.has(t.entry))
           throw new Error(area.key + '/' + t.uid + ' 找不到落点 ' + t.to + '/' + t.entry)
       }
   }

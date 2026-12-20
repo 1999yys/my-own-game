@@ -91,6 +91,7 @@ export function scenery(
   for (const item of area.art) {
     const { x, y, width, frame, depth } = item
     const sprite = scene.add.image(x, y, pack.pages.get(frame)!, frame).setOrigin(0.5, 1).setDepth(depth)
+    sprite.setName(frame)
     if (item.npcId) sprite.setName('npc:' + item.npcId)
     sprite.setScale(width / sprite.width)
     if (item.bob && animate)

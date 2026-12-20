@@ -40,7 +40,7 @@ const read = async (area) => {
   assert.equal(await page.locator('#scene-picker').count(), 1)
   assert.equal(stats.pointers, 1)
   assert.ok(stats.cached <= 2)
-  assert.equal(stats.npcs, { street: 3, room: 0, 'practice-room': 1 }[area])
+  assert.equal(stats.npcs, { street: 3, room: 1, 'practice-room': 1 }[area])
   assert.equal(stats.sounds, area === 'practice-room' ? 2 : 0)
   assert.equal(stats.playing, stats.sounds)
   return stats
@@ -66,7 +66,7 @@ async function repeat(phase, rooms, times, change) {
       area = rooms[index]
     await change(area)
     const stats = await read(area)
-    if (phase === 'doors') await at(...(area === 'room' ? [887, 612] : [716, 548]))
+    if (phase === 'doors') await at(...(area === 'room' ? [887, 698] : [716, 548]))
     if (phase === 'eviction') assert.equal(stats.audio, area === 'street' ? 0 : 2)
     assert.equal(stats.cached, 2)
     if (!initial[index]) initial[index] = stats

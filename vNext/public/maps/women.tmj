@@ -1,0 +1,379 @@
+{
+  "type": "map",
+  "version": "1.10",
+  "orientation": "orthogonal",
+  "renderorder": "right-down",
+  "width": 1672,
+  "height": 941,
+  "tilewidth": 1,
+  "tileheight": 1,
+  "infinite": false,
+  "nextobjectid": 17,
+  "nextlayerid": 3,
+  "tilesets": [],
+  "layers": [
+    {
+      "type": "imagelayer",
+      "name": "环境",
+      "id": 1,
+      "image": "../inn/women.png"
+    },
+    {
+      "type": "objectgroup",
+      "id": 2,
+      "name": "活动与出入口",
+      "objects": [
+        {
+          "type": "spawn",
+          "name": "出生点",
+          "id": 1,
+          "x": 840,
+          "y": 749,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "floor",
+          "name": "通行",
+          "id": 2,
+          "x": 82,
+          "y": 505,
+          "width": 1500,
+          "height": 419,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "后院",
+          "id": 3,
+          "x": 840,
+          "y": 850,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "door",
+          "name": "后院",
+          "id": 4,
+          "x": 625,
+          "y": 838,
+          "width": 420,
+          "height": 103,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "connection",
+              "value": "C13",
+              "type": "string"
+            },
+            {
+              "name": "uid",
+              "value": "yard-door",
+              "type": "string"
+            },
+            {
+              "name": "to",
+              "value": "yard",
+              "type": "string"
+            },
+            {
+              "name": "entry",
+              "value": "women",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 3,
+              "type": "object"
+            },
+            {
+              "name": "private",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "reserved",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "label",
+              "value": "前往后院",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "entry",
+          "name": "yard",
+          "id": 5,
+          "x": 840,
+          "y": 850,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "yard",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "solid",
+          "name": "西床",
+          "id": 6,
+          "x": 0,
+          "y": 375,
+          "width": 343,
+          "height": 231,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "solid",
+          "name": "东床",
+          "id": 7,
+          "x": 1380,
+          "y": 375,
+          "width": 300,
+          "height": 231,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "solid",
+          "name": "书凳",
+          "id": 8,
+          "x": 893,
+          "y": 380,
+          "width": 174,
+          "height": 162,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "郭芙蓉的床",
+          "id": 9,
+          "x": 222,
+          "y": 655,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "郭芙蓉的床",
+          "id": 10,
+          "x": 0,
+          "y": 90,
+          "width": 354,
+          "height": 512,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "west",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 9,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "靛蓝花被下收着一只小衣箱。",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "back",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "anchor",
+          "name": "莫小贝的床",
+          "id": 11,
+          "x": 1449,
+          "y": 662,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "莫小贝的床",
+          "id": 12,
+          "x": 1370,
+          "y": 90,
+          "width": 296,
+          "height": 511,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "east",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 11,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "粉花被叠在床上，玩具还搁在书桌边。",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "back",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "anchor",
+          "name": "课本",
+          "id": 13,
+          "x": 951,
+          "y": 582,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "课本",
+          "id": 14,
+          "x": 765,
+          "y": 191,
+          "width": 571,
+          "height": 329,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "desk",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 13,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "练习纸铺在课本边，书包还没收好。",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "back",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "anchor",
+          "name": "梳洗台",
+          "id": 15,
+          "x": 561,
+          "y": 564,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "梳洗台",
+          "id": 16,
+          "x": 398,
+          "y": 113,
+          "width": 329,
+          "height": 371,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "comb",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 15,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "铜镜下面摆着一把木梳。",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "back",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
