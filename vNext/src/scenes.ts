@@ -96,6 +96,7 @@ for (const [id, name, scale] of [
   ['yard', '后院', 0.68],
   ['lane', '客栈侧巷', 0.86],
   ['kitchen', '厨房', 0.95],
+  ['roof', '房顶', 1],
   ['gallery', '二楼回廊', 0.96],
   ['guest-a', '东客房', 1.1],
   ['guest-b', '西客房', 1.1],
@@ -110,7 +111,19 @@ for (const [id, name, scale] of [
     camera: { width: 1672, height: 941, offsetY: 115 },
     player: { scale, stepLength: scale * 156 },
     effects: id === 'yard' ? props : {},
-    frames: { ...props, tea: { file: furniture, crop: [110, 641, 560, 312] } },
+    frames: {
+      ...props,
+      fireGlow: { file: '/inn/kitchen.png', crop: [833, 350, 57, 44] },
+      steam: { file: '/inn/kitchen.png', crop: [790, 123, 43, 77] },
+      wing: { file: '/inn/structure/wing.png', crop: [0, 0, 413, 1903] },
+      paving: { file: '/inn/ground/yard-paving.png' },
+      'chicken-front': { file: '/inn/props/chicken-pen.png', crop: [0, 326, 736, 94] },
+      'rabbit-front': { file: '/inn/props/rabbit-pen.png', crop: [0, 313, 729, 88] },
+      chicken: { file: '/inn/props/chicken-pen.png' },
+      rabbit: { file: '/inn/props/rabbit-pen.png' },
+      sideDoor: { file: '/inn/structure/passage.png' },
+      tea: { file: furniture, crop: [110, 641, 560, 312] },
+    },
   })
 }
 // This room is deliberately outside public/. Neither its files nor the test shortcut ship.

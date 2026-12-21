@@ -15,6 +15,38 @@ export class Hud {
   private picker?: HTMLSelectElement
   private stats = ''
   private nextStats = 0
+  private labels: Phaser.GameObjects.Text[] = []
+  private layer = 0
+  private readonly cycle = (e: KeyboardEvent) => {
+    if (this.metrics.hidden || e.repeat || e.code !== 'KeyP' || e.ctrlKey || e.altKey || e.metaKey)
+      return
+    this.layer = (this.layer + 1) % 3
+    this.refreshLabels()
+  }
+  private refreshLabels() {
+    for (const text of this.labels) text.destroy()
+    this.labels = []
+    if (!this.layer || this.metrics.hidden) return
+    const mark = (p: { x: number; y: number }, text: string) => {
+      this.labels.push(
+        this.scene.add
+          .text(p.x, p.y, text, {
+            fontSize: '15px',
+            color: '#f9e1a5',
+            backgroundColor: '#152628df',
+            padding: { x: 3, y: 2 },
+          })
+          .setDepth(2800),
+      )
+    }
+    if (this.layer === 1) {
+      for (const t of this.area.targets) mark(t, [t.connection, t.uid].filter(Boolean).join(' '))
+      for (const [id, p] of this.area.entries) mark(p, '→ ' + id)
+    } else {
+      for (const [uid, p] of this.area.life.groups) mark(p, uid)
+      for (const { role, point } of this.area.life.points) mark(point, role)
+    }
+  }
   constructor(
     private scene: Phaser.Scene,
     private area: Area,
@@ -27,10 +59,12 @@ export class Hud {
     document.querySelector('#location strong')!.textContent = area.region
     document.querySelector('#place')!.textContent = area.name
     if (import.meta.env.DEV) {
+      window.addEventListener('keydown', this.cycle)
       const picker = (this.picker = document.createElement('select'))
       picker.id = 'scene-picker'
       picker.setAttribute('aria-label', '调试切换场景')
-      for (const spec of catalog.values()) picker.add(new Option(spec.name, spec.id))
+      for (const spec of catalog.values())
+        if (spec.id !== 'roof') picker.add(new Option(spec.name, spec.id))
       picker.value = area.key
       picker.onchange = () => {
         picker.blur()
@@ -50,6 +84,7 @@ export class Hud {
     if (this.picker) this.picker.hidden = !active
     if (!active) delete this.metrics.dataset.stats
     this.nextStats = 0
+    this.refreshLabels()
     this.shapes.clear()
   }
   debug() {
@@ -96,6 +131,7 @@ export class Hud {
     if (!import.meta.env.DEV || this.metrics.hidden) return
     this.metrics.style.visibility = clean ? 'hidden' : ''
     this.shapes.setVisible(!clean)
+    for (const label of this.labels) label.setVisible(!clean)
     const pen = this.shapes.clear(),
       p = this.movement.position,
       c = this.scene.cameras.main
@@ -120,6 +156,18 @@ export class Hud {
       pen.lineStyle(2, t.kind === 'door' ? 0xff994d : 0xffdc72)
       pen.strokeRect(t.x, t.y, t.width, t.height)
       for (const stand of t.stands) pen.strokeCircle(stand.x, stand.y, 7)
+    }
+    if (this.layer === 2) {
+      pen.fillStyle(0xb172fc, 0.4)
+      for (const r of this.area.life.walls) pen.fillRect(r.x, r.y, r.width, r.height)
+      pen.lineStyle(2, 0x62fbd8)
+      for (const { point } of this.area.life.points) pen.strokeCircle(point.x, point.y, 5)
+      for (const [uid, root] of this.area.life.groups) {
+        pen.strokeCircle(root.x, root.y, 9)
+        for (const a of this.area.life.points)
+          if (a.uid === uid) pen.lineBetween(root.x, root.y, a.point.x, a.point.y)
+      }
+      for (const { box } of this.area.life.pens) pen.strokeRect(box.x, box.y, box.width, box.height)
     }
     pen.lineStyle(3, 0x00ffe6).strokeCircle(p.x, p.y, 12)
     if (this.movement.path.length) pen.strokePoints([p, ...this.movement.path])
@@ -186,6 +234,7 @@ export class Hud {
     if (this.metrics.textContent !== message) this.metrics.textContent = message
   }
   destroy() {
+    window.removeEventListener('keydown', this.cycle)
     clearTimeout(this.timer)
     this.picker?.remove()
     delete this.metrics.dataset.stats

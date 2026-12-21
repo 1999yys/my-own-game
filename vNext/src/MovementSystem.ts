@@ -16,12 +16,11 @@ export class MovementSystem {
     spawn = area.spawn,
   ) {
     this.position = { x: spawn.x, y: spawn.y }
-    if (
-      !this.free(spawn) ||
-      [...area.entries.values()].some((p) => !this.free(p)) ||
-      area.targets.some((t) => t.stands.some((p) => !this.free(p)))
-    )
-      throw new Error('站位或出生点被遮挡')
+    if (!this.free(spawn)) throw new Error(area.key + ' spawn 被遮挡')
+    for (const [id, p] of area.entries)
+      if (!this.free(p)) throw new Error(area.key + '/' + id + ' 入口被遮挡')
+    for (const t of area.targets)
+      if (t.stands.some((p) => !this.free(p))) throw new Error(area.key + '/' + t.uid + ' 站位被遮挡')
     const xs: number[] = [],
       ys: number[] = []
     for (const r of [...area.floors, ...area.walls]) {

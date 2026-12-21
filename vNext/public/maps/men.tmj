@@ -8,7 +8,7 @@
   "tilewidth": 1,
   "tileheight": 1,
   "infinite": false,
-  "nextobjectid": 17,
+  "nextobjectid": 22,
   "nextlayerid": 3,
   "tilesets": [],
   "layers": [
@@ -119,7 +119,7 @@
           "name": "yard",
           "id": 5,
           "x": 840,
-          "y": 850,
+          "y": 808,
           "width": 0,
           "height": 0,
           "point": true,
@@ -129,6 +129,11 @@
             {
               "name": "uid",
               "value": "yard",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "back",
               "type": "string"
             }
           ]
@@ -372,6 +377,141 @@
               "type": "string"
             }
           ]
+        },
+        {
+          "type": "anchor",
+          "name": "厨房侧门",
+          "id": 17,
+          "x": 204,
+          "y": 855,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "door",
+          "name": "厨房侧门",
+          "id": 18,
+          "x": 0,
+          "y": 636,
+          "width": 173,
+          "height": 295,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "connection",
+              "value": "C15",
+              "type": "string"
+            },
+            {
+              "name": "uid",
+              "value": "kitchen-door",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 17,
+              "type": "object"
+            },
+            {
+              "name": "to",
+              "value": "kitchen",
+              "type": "string"
+            },
+            {
+              "name": "entry",
+              "value": "men",
+              "type": "string"
+            },
+            {
+              "name": "private",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "label",
+              "value": "侧门返回厨房",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "entry",
+          "name": "kitchen",
+          "id": 19,
+          "x": 228,
+          "y": 855,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "kitchen",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "right",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "art",
+          "name": "sideDoor",
+          "id": 20,
+          "x": -62,
+          "y": 559,
+          "width": 264,
+          "height": 396,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "sideDoor",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 9,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": true,
+              "type": "bool"
+            },
+            {
+              "name": "shadow",
+              "value": "facade",
+              "type": "string"
+            },
+            {
+              "name": "flipX",
+              "value": true,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "type": "solid",
+          "name": "厨房门框",
+          "id": 21,
+          "x": 0,
+          "y": 698,
+          "width": 151,
+          "height": 192,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
         }
       ]
     }

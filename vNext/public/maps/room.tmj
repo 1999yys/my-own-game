@@ -688,6 +688,11 @@
               "name": "uid",
               "value": "yard-return",
               "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "left",
+              "type": "string"
             }
           ]
         },

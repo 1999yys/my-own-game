@@ -11,6 +11,7 @@
     "build": "npm run typecheck && vite build",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.spec.ts",
+    "test:roof": "node tests/roof-normal.mjs && node tests/roof.mjs && node tests/roof-walk.mjs && node tests/roof-perf.mjs",
     "test:street": "node tests/street.mjs",
     "test:journey": "node tests/journey.mjs",
     "test:inn": "node tests/inn.mjs",

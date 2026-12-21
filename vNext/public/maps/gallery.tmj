@@ -8,7 +8,7 @@
   "tilewidth": 1,
   "tileheight": 1,
   "infinite": false,
-  "nextobjectid": 19,
+  "nextobjectid": 22,
   "nextlayerid": 3,
   "tilesets": [],
   "layers": [
@@ -421,7 +421,7 @@
           "properties": []
         },
         {
-          "type": "door",
+          "type": "inspect",
           "name": "临屋脊的窗",
           "id": 17,
           "x": 1450,
@@ -432,13 +432,78 @@
           "rotation": 0,
           "properties": [
             {
-              "name": "connection",
-              "value": "C08",
+              "name": "uid",
+              "value": "window",
               "type": "string"
             },
             {
+              "name": "stand",
+              "value": 16,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "隔着窗格，能望见院里的青瓦。",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "anchor",
+          "name": "木门",
+          "id": 19,
+          "x": 483,
+          "y": 508,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "entry",
+          "name": "下屋脊",
+          "id": 20,
+          "x": 483,
+          "y": 535,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
               "name": "uid",
-              "value": "roof-door",
+              "value": "ridge-return",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "front",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "door",
+          "name": "登顶木门",
+          "id": 21,
+          "x": 389,
+          "y": 30,
+          "width": 188,
+          "height": 427,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "ridge-door",
+              "type": "string"
+            },
+            {
+              "name": "connection",
+              "value": "C08",
               "type": "string"
             },
             {
@@ -453,8 +518,13 @@
             },
             {
               "name": "stand",
-              "value": 16,
+              "value": 19,
               "type": "object"
+            },
+            {
+              "name": "label",
+              "value": "屋脊木门",
+              "type": "string"
             },
             {
               "name": "private",
@@ -463,32 +533,8 @@
             },
             {
               "name": "reserved",
-              "value": true,
+              "value": false,
               "type": "bool"
-            },
-            {
-              "name": "label",
-              "value": "房顶 · 暂未开放",
-              "type": "string"
-            }
-          ]
-        },
-        {
-          "type": "entry",
-          "name": "roof",
-          "id": 18,
-          "x": 1544,
-          "y": 508,
-          "width": 0,
-          "height": 0,
-          "point": true,
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "uid",
-              "value": "roof",
-              "type": "string"
             }
           ]
         }

@@ -1,0 +1,76 @@
+body.ridge :is(#location, #use, #offline, #metrics, #keys, footer, #message) {
+  display: none !important;
+}
+#night {
+  font:
+    17px KaiTi,
+    serif;
+  color: #f6e7c9;
+}
+#night :is(button, details, .night-card:not(:empty)) {
+  background: #11232bee;
+  color: inherit;
+  border: 1px solid #bb9865;
+  border-radius: 5px;
+  padding: 0.55em 0.9em;
+  font: inherit;
+}
+#night button {
+  margin: 4px;
+  cursor: pointer;
+}
+#night button:hover {
+  background: #385154;
+}
+#night .night-bar,
+#night details,
+#night .night-card {
+  position: fixed;
+  z-index: 12;
+}
+.night-bar {
+  right: 2%;
+  bottom: 10%;
+}
+.ridge .night-bar {
+  bottom: 3%;
+  opacity: 0.76;
+}
+.ridge .night-bar:hover {
+  opacity: 1;
+}
+.night-card {
+  bottom: 16%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 92vw;
+  text-align: center;
+}
+.night-card p {
+  margin: 0.3em auto 0.65em;
+}
+#night details {
+  top: 12%;
+  left: 1%;
+  max-width: min(360px, 85vw);
+  max-height: 55vh;
+  overflow: auto;
+  font-size: 14px;
+}
+#night summary {
+  cursor: pointer;
+}
+#night input {
+  width: 70px;
+  accent-color: #c6aa78;
+}
+
+#night .speaker:not(:empty)::before {
+  content: '';
+  display: inline-block;
+  background: url('/inn/roof/poses.png') -10px -146px / 430px 287px no-repeat;
+  width: 85px;
+  height: 68px;
+  vertical-align: middle;
+}

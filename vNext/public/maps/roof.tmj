@@ -1,0 +1,120 @@
+{
+  "type": "map",
+  "version": "1.10",
+  "orientation": "orthogonal",
+  "renderorder": "right-down",
+  "width": 1672,
+  "height": 941,
+  "tilewidth": 1,
+  "tileheight": 1,
+  "infinite": false,
+  "nextobjectid": 23,
+  "nextlayerid": 3,
+  "tilesets": [],
+  "layers": [
+    {
+      "type": "imagelayer",
+      "name": "环境",
+      "id": 1,
+      "image": "../inn/roof/sky.png"
+    },
+    {
+      "type": "objectgroup",
+      "id": 2,
+      "name": "活动与出入口",
+      "objects": [
+        {
+          "type": "spawn",
+          "name": "屋脊",
+          "id": 19,
+          "x": 836,
+          "y": 517,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "floor",
+          "name": "坐席",
+          "id": 20,
+          "x": 300,
+          "y": 446,
+          "width": 1072,
+          "height": 136,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "背面",
+          "id": 21,
+          "x": 836,
+          "y": 517,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "door",
+          "name": "返回二楼",
+          "id": 22,
+          "x": 804,
+          "y": 470,
+          "width": 64,
+          "height": 58,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "return",
+              "type": "string"
+            },
+            {
+              "name": "connection",
+              "value": "C08",
+              "type": "string"
+            },
+            {
+              "name": "to",
+              "value": "gallery",
+              "type": "string"
+            },
+            {
+              "name": "entry",
+              "value": "ridge-return",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 21,
+              "type": "object"
+            },
+            {
+              "name": "label",
+              "value": "返回二楼",
+              "type": "string"
+            },
+            {
+              "name": "private",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "reserved",
+              "value": false,
+              "type": "bool"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

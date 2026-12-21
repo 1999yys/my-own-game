@@ -8,8 +8,8 @@
   "tilewidth": 1,
   "tileheight": 1,
   "infinite": false,
-  "nextobjectid": 71,
-  "nextlayerid": 3,
+  "nextobjectid": 111,
+  "nextlayerid": 9,
   "tilesets": [],
   "layers": [
     {
@@ -50,12 +50,12 @@
         },
         {
           "type": "solid",
-          "name": "鸡舍及兔笼",
+          "name": "大堂外墙",
           "id": 3,
-          "x": 40,
-          "y": 285,
-          "width": 189,
-          "height": 367,
+          "x": 0,
+          "y": 276,
+          "width": 148,
+          "height": 320,
           "visible": true,
           "rotation": 0,
           "properties": []
@@ -88,8 +88,8 @@
           "type": "anchor",
           "name": "大堂",
           "id": 6,
-          "x": 166,
-          "y": 802,
+          "x": 210,
+          "y": 486,
           "width": 0,
           "height": 0,
           "point": true,
@@ -101,10 +101,10 @@
           "type": "door",
           "name": "大堂",
           "id": 7,
-          "x": 55,
-          "y": 781,
-          "width": 200,
-          "height": 155,
+          "x": 28,
+          "y": 320,
+          "width": 174,
+          "height": 225,
           "visible": true,
           "rotation": 0,
           "properties": [
@@ -154,8 +154,8 @@
           "type": "entry",
           "name": "room",
           "id": 8,
-          "x": 160,
-          "y": 760,
+          "x": 237,
+          "y": 487,
           "width": 0,
           "height": 0,
           "point": true,
@@ -166,6 +166,11 @@
               "name": "uid",
               "value": "room",
               "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "right",
+              "type": "string"
             }
           ]
         },
@@ -173,8 +178,8 @@
           "type": "entry",
           "name": "hall",
           "id": 9,
-          "x": 160,
-          "y": 760,
+          "x": 237,
+          "y": 487,
           "width": 0,
           "height": 0,
           "point": true,
@@ -184,6 +189,11 @@
             {
               "name": "uid",
               "value": "hall",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "right",
               "type": "string"
             }
           ]
@@ -313,11 +323,6 @@
               "type": "string"
             },
             {
-              "name": "entry",
-              "value": "spawn",
-              "type": "string"
-            },
-            {
               "name": "stand",
               "value": 13,
               "type": "object"
@@ -335,6 +340,11 @@
             {
               "name": "label",
               "value": "敲门 · 男寝",
+              "type": "string"
+            },
+            {
+              "name": "entry",
+              "value": "yard",
               "type": "string"
             }
           ]
@@ -542,7 +552,7 @@
           "properties": []
         },
         {
-          "type": "door",
+          "type": "inspect",
           "name": "木梯",
           "id": 23,
           "x": 1295,
@@ -553,23 +563,8 @@
           "rotation": 0,
           "properties": [
             {
-              "name": "connection",
-              "value": "C11",
-              "type": "string"
-            },
-            {
               "name": "uid",
-              "value": "roof-door",
-              "type": "string"
-            },
-            {
-              "name": "to",
-              "value": "roof",
-              "type": "string"
-            },
-            {
-              "name": "entry",
-              "value": "spawn",
+              "value": "ladder",
               "type": "string"
             },
             {
@@ -578,674 +573,8 @@
               "type": "object"
             },
             {
-              "name": "private",
-              "value": false,
-              "type": "bool"
-            },
-            {
-              "name": "reserved",
-              "value": true,
-              "type": "bool"
-            },
-            {
-              "name": "label",
-              "value": "房顶 · 暂未开放",
-              "type": "string"
-            }
-          ]
-        },
-        {
-          "type": "entry",
-          "name": "roof",
-          "id": 24,
-          "x": 1322,
-          "y": 351,
-          "width": 0,
-          "height": 0,
-          "point": true,
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "uid",
-              "value": "roof",
-              "type": "string"
-            }
-          ]
-        },
-        {
-          "type": "art",
-          "name": "well",
-          "id": 25,
-          "x": 740.5,
-          "y": 451.49753694581284,
-          "width": 163,
-          "height": 136.5024630541872,
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "frame",
-              "value": "well",
-              "type": "string"
-            },
-            {
-              "name": "footOffset",
-              "value": 10,
-              "type": "float"
-            },
-            {
-              "name": "occludes",
-              "value": true,
-              "type": "bool"
-            }
-          ]
-        },
-        {
-          "type": "solid",
-          "name": "井台",
-          "id": 26,
-          "x": 757,
-          "y": 525,
-          "width": 132,
-          "height": 55,
-          "visible": true,
-          "rotation": 0,
-          "properties": []
-        },
-        {
-          "type": "anchor",
-          "name": "打水",
-          "id": 27,
-          "x": 822,
-          "y": 614,
-          "width": 0,
-          "height": 0,
-          "point": true,
-          "visible": true,
-          "rotation": 0,
-          "properties": []
-        },
-        {
-          "type": "inspect",
-          "name": "打水",
-          "id": 28,
-          "x": 744,
-          "y": 450,
-          "width": 158,
-          "height": 139,
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "uid",
-              "value": "well",
-              "type": "string"
-            },
-            {
-              "name": "stand",
-              "value": 27,
-              "type": "object"
-            },
-            {
               "name": "detail",
-              "value": "井水微凉",
-              "type": "string"
-            },
-            {
-              "name": "action",
-              "value": "water",
-              "type": "string"
-            },
-            {
-              "name": "face",
-              "value": "back",
-              "type": "string"
-            }
-          ]
-        },
-        {
-          "type": "art",
-          "name": "mill",
-          "id": 29,
-          "x": 408.5,
-          "y": 441.02,
-          "width": 143,
-          "height": 122.98,
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "frame",
-              "value": "mill",
-              "type": "string"
-            },
-            {
-              "name": "footOffset",
-              "value": 10,
-              "type": "float"
-            },
-            {
-              "name": "occludes",
-              "value": true,
-              "type": "bool"
-            }
-          ]
-        },
-        {
-          "type": "solid",
-          "name": "磨盘",
-          "id": 30,
-          "x": 421,
-          "y": 510,
-          "width": 122,
-          "height": 48,
-          "visible": true,
-          "rotation": 0,
-          "properties": []
-        },
-        {
-          "type": "anchor",
-          "name": "推磨",
-          "id": 31,
-          "x": 570,
-          "y": 531,
-          "width": 0,
-          "height": 0,
-          "point": true,
-          "visible": true,
-          "rotation": 0,
-          "properties": []
-        },
-        {
-          "type": "inspect",
-          "name": "推磨",
-          "id": 32,
-          "x": 410,
-          "y": 436,
-          "width": 142,
-          "height": 124,
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "uid",
-              "value": "mill",
-              "type": "string"
-            },
-            {
-              "name": "stand",
-              "value": 31,
-              "type": "object"
-            },
-            {
-              "name": "detail",
-              "value": "磨盘慢慢停下",
-              "type": "string"
-            },
-            {
-              "name": "action",
-              "value": "grind",
-              "type": "string"
-            },
-            {
-              "name": "face",
-              "value": "left",
-              "type": "string"
-            }
-          ]
-        },
-        {
-          "type": "art",
-          "name": "stool",
-          "id": 33,
-          "x": 333.5,
-          "y": 481.0625,
-          "width": 43,
-          "height": 34.9375,
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "frame",
-              "value": "stool",
-              "type": "string"
-            },
-            {
-              "name": "footOffset",
-              "value": 10,
-              "type": "float"
-            },
-            {
-              "name": "occludes",
-              "value": true,
-              "type": "bool"
-            }
-          ]
-        },
-        {
-          "type": "solid",
-          "name": "凳脚",
-          "id": 34,
-          "x": 341,
-          "y": 504,
-          "width": 28,
-          "height": 10,
-          "visible": true,
-          "rotation": 0,
-          "properties": []
-        },
-        {
-          "type": "anchor",
-          "name": "坐下",
-          "id": 35,
-          "x": 355,
-          "y": 489,
-          "width": 0,
-          "height": 0,
-          "point": true,
-          "visible": true,
-          "rotation": 0,
-          "properties": []
-        },
-        {
-          "type": "inspect",
-          "name": "坐下",
-          "id": 36,
-          "x": 330,
-          "y": 478,
-          "width": 50,
-          "height": 42,
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "uid",
-              "value": "stool-0",
-              "type": "string"
-            },
-            {
-              "name": "stand",
-              "value": 35,
-              "type": "object"
-            },
-            {
-              "name": "detail",
-              "value": "坐下",
-              "type": "string"
-            },
-            {
-              "name": "action",
-              "value": "sit",
-              "type": "string"
-            },
-            {
-              "name": "face",
-              "value": "right",
-              "type": "string"
-            }
-          ]
-        },
-        {
-          "type": "art",
-          "name": "stool",
-          "id": 37,
-          "x": 367.5,
-          "y": 567.0625,
-          "width": 43,
-          "height": 34.9375,
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "frame",
-              "value": "stool",
-              "type": "string"
-            },
-            {
-              "name": "footOffset",
-              "value": 10,
-              "type": "float"
-            },
-            {
-              "name": "occludes",
-              "value": true,
-              "type": "bool"
-            }
-          ]
-        },
-        {
-          "type": "solid",
-          "name": "凳脚",
-          "id": 38,
-          "x": 375,
-          "y": 590,
-          "width": 28,
-          "height": 10,
-          "visible": true,
-          "rotation": 0,
-          "properties": []
-        },
-        {
-          "type": "anchor",
-          "name": "坐下",
-          "id": 39,
-          "x": 389,
-          "y": 575,
-          "width": 0,
-          "height": 0,
-          "point": true,
-          "visible": true,
-          "rotation": 0,
-          "properties": []
-        },
-        {
-          "type": "inspect",
-          "name": "坐下",
-          "id": 40,
-          "x": 364,
-          "y": 564,
-          "width": 50,
-          "height": 42,
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "uid",
-              "value": "stool-1",
-              "type": "string"
-            },
-            {
-              "name": "stand",
-              "value": 39,
-              "type": "object"
-            },
-            {
-              "name": "detail",
-              "value": "坐下",
-              "type": "string"
-            },
-            {
-              "name": "action",
-              "value": "sit",
-              "type": "string"
-            },
-            {
-              "name": "face",
-              "value": "right",
-              "type": "string"
-            }
-          ]
-        },
-        {
-          "type": "art",
-          "name": "stool",
-          "id": 41,
-          "x": 482.5,
-          "y": 600.0625,
-          "width": 43,
-          "height": 34.9375,
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "frame",
-              "value": "stool",
-              "type": "string"
-            },
-            {
-              "name": "footOffset",
-              "value": 10,
-              "type": "float"
-            },
-            {
-              "name": "occludes",
-              "value": true,
-              "type": "bool"
-            }
-          ]
-        },
-        {
-          "type": "solid",
-          "name": "凳脚",
-          "id": 42,
-          "x": 490,
-          "y": 623,
-          "width": 28,
-          "height": 10,
-          "visible": true,
-          "rotation": 0,
-          "properties": []
-        },
-        {
-          "type": "anchor",
-          "name": "坐下",
-          "id": 43,
-          "x": 504,
-          "y": 608,
-          "width": 0,
-          "height": 0,
-          "point": true,
-          "visible": true,
-          "rotation": 0,
-          "properties": []
-        },
-        {
-          "type": "inspect",
-          "name": "坐下",
-          "id": 44,
-          "x": 479,
-          "y": 597,
-          "width": 50,
-          "height": 42,
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "uid",
-              "value": "stool-2",
-              "type": "string"
-            },
-            {
-              "name": "stand",
-              "value": 43,
-              "type": "object"
-            },
-            {
-              "name": "detail",
-              "value": "坐下",
-              "type": "string"
-            },
-            {
-              "name": "action",
-              "value": "sit",
-              "type": "string"
-            },
-            {
-              "name": "face",
-              "value": "back",
-              "type": "string"
-            }
-          ]
-        },
-        {
-          "type": "art",
-          "name": "stool",
-          "id": 45,
-          "x": 586.5,
-          "y": 580.0625,
-          "width": 43,
-          "height": 34.9375,
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "frame",
-              "value": "stool",
-              "type": "string"
-            },
-            {
-              "name": "footOffset",
-              "value": 10,
-              "type": "float"
-            },
-            {
-              "name": "occludes",
-              "value": true,
-              "type": "bool"
-            }
-          ]
-        },
-        {
-          "type": "solid",
-          "name": "凳脚",
-          "id": 46,
-          "x": 594,
-          "y": 603,
-          "width": 28,
-          "height": 10,
-          "visible": true,
-          "rotation": 0,
-          "properties": []
-        },
-        {
-          "type": "anchor",
-          "name": "坐下",
-          "id": 47,
-          "x": 608,
-          "y": 588,
-          "width": 0,
-          "height": 0,
-          "point": true,
-          "visible": true,
-          "rotation": 0,
-          "properties": []
-        },
-        {
-          "type": "inspect",
-          "name": "坐下",
-          "id": 48,
-          "x": 583,
-          "y": 577,
-          "width": 50,
-          "height": 42,
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "uid",
-              "value": "stool-3",
-              "type": "string"
-            },
-            {
-              "name": "stand",
-              "value": 47,
-              "type": "object"
-            },
-            {
-              "name": "detail",
-              "value": "坐下",
-              "type": "string"
-            },
-            {
-              "name": "action",
-              "value": "sit",
-              "type": "string"
-            },
-            {
-              "name": "face",
-              "value": "left",
-              "type": "string"
-            }
-          ]
-        },
-        {
-          "type": "art",
-          "name": "log",
-          "id": 49,
-          "x": 1348,
-          "y": 372.1578947368421,
-          "width": 100,
-          "height": 61.8421052631579,
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "frame",
-              "value": "log",
-              "type": "string"
-            },
-            {
-              "name": "footOffset",
-              "value": 10,
-              "type": "float"
-            },
-            {
-              "name": "occludes",
-              "value": true,
-              "type": "bool"
-            }
-          ]
-        },
-        {
-          "type": "solid",
-          "name": "木桩",
-          "id": 50,
-          "x": 1355,
-          "y": 402,
-          "width": 86,
-          "height": 27,
-          "visible": true,
-          "rotation": 0,
-          "properties": []
-        },
-        {
-          "type": "anchor",
-          "name": "劈柴",
-          "id": 51,
-          "x": 1396,
-          "y": 457,
-          "width": 0,
-          "height": 0,
-          "point": true,
-          "visible": true,
-          "rotation": 0,
-          "properties": []
-        },
-        {
-          "type": "inspect",
-          "name": "劈柴",
-          "id": 52,
-          "x": 1345,
-          "y": 361,
-          "width": 108,
-          "height": 77,
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "uid",
-              "value": "wood",
-              "type": "string"
-            },
-            {
-              "name": "stand",
-              "value": 51,
-              "type": "object"
-            },
-            {
-              "name": "detail",
-              "value": "木柴裂成两半",
-              "type": "string"
-            },
-            {
-              "name": "action",
-              "value": "chop",
-              "type": "string"
-            },
-            {
-              "name": "face",
-              "value": "back",
+              "value": "木梯靠墙收着，平日用来修补屋檐。",
               "type": "string"
             }
           ]
@@ -1303,108 +632,6 @@
         },
         {
           "type": "anchor",
-          "name": "喂鸡",
-          "id": 55,
-          "x": 260,
-          "y": 468,
-          "width": 0,
-          "height": 0,
-          "point": true,
-          "visible": true,
-          "rotation": 0,
-          "properties": []
-        },
-        {
-          "type": "inspect",
-          "name": "喂鸡",
-          "id": 56,
-          "x": 12,
-          "y": 285,
-          "width": 221,
-          "height": 218,
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "uid",
-              "value": "hens",
-              "type": "string"
-            },
-            {
-              "name": "stand",
-              "value": 55,
-              "type": "object"
-            },
-            {
-              "name": "detail",
-              "value": "母鸡围到了谷槽边",
-              "type": "string"
-            },
-            {
-              "name": "action",
-              "value": "feed",
-              "type": "string"
-            },
-            {
-              "name": "face",
-              "value": "back",
-              "type": "string"
-            }
-          ]
-        },
-        {
-          "type": "anchor",
-          "name": "喂兔",
-          "id": 57,
-          "x": 260,
-          "y": 587,
-          "width": 0,
-          "height": 0,
-          "point": true,
-          "visible": true,
-          "rotation": 0,
-          "properties": []
-        },
-        {
-          "type": "inspect",
-          "name": "喂兔",
-          "id": 58,
-          "x": 10,
-          "y": 504,
-          "width": 210,
-          "height": 154,
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "uid",
-              "value": "rabbits",
-              "type": "string"
-            },
-            {
-              "name": "stand",
-              "value": 57,
-              "type": "object"
-            },
-            {
-              "name": "detail",
-              "value": "兔子凑过来吃菜叶",
-              "type": "string"
-            },
-            {
-              "name": "action",
-              "value": "feed",
-              "type": "string"
-            },
-            {
-              "name": "face",
-              "value": "back",
-              "type": "string"
-            }
-          ]
-        },
-        {
-          "type": "anchor",
           "name": "晾衣架",
           "id": 59,
           "x": 1452,
@@ -1450,57 +677,6 @@
             {
               "name": "face",
               "value": "back",
-              "type": "string"
-            }
-          ]
-        },
-        {
-          "type": "anchor",
-          "name": "站桩",
-          "id": 61,
-          "x": 1110,
-          "y": 599,
-          "width": 0,
-          "height": 0,
-          "point": true,
-          "visible": true,
-          "rotation": 0,
-          "properties": []
-        },
-        {
-          "type": "inspect",
-          "name": "站桩",
-          "id": 62,
-          "x": 984,
-          "y": 498,
-          "width": 270,
-          "height": 172,
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "uid",
-              "value": "practice",
-              "type": "string"
-            },
-            {
-              "name": "stand",
-              "value": 61,
-              "type": "object"
-            },
-            {
-              "name": "detail",
-              "value": "站桩",
-              "type": "string"
-            },
-            {
-              "name": "action",
-              "value": "train",
-              "type": "string"
-            },
-            {
-              "name": "face",
-              "value": "front",
               "type": "string"
             }
           ]
@@ -1705,6 +881,1671 @@
             {
               "name": "face",
               "value": "back",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "sight",
+          "name": "北墙",
+          "id": 71,
+          "x": 0,
+          "y": 273,
+          "width": 1672,
+          "height": 29,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "sight",
+          "name": "晾架",
+          "id": 72,
+          "x": 1460,
+          "y": 398,
+          "width": 22,
+          "height": 75,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "sight",
+          "name": "西墙",
+          "id": 98,
+          "x": 0,
+          "y": 287,
+          "width": 180,
+          "height": 385,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "art",
+          "name": "院墙",
+          "id": 105,
+          "x": 0,
+          "y": -362,
+          "width": 266,
+          "height": 1225.6610169491526,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "wing",
+              "type": "string"
+            },
+            {
+              "name": "depth",
+              "value": 990,
+              "type": "float"
+            },
+            {
+              "name": "shadow",
+              "value": "none",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "art",
+          "name": "旧畜栏地面修补",
+          "id": 106,
+          "x": 0,
+          "y": 284,
+          "width": 330,
+          "height": 447,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "paving",
+              "type": "string"
+            },
+            {
+              "name": "depth",
+              "value": 0,
+              "type": "float"
+            },
+            {
+              "name": "shadow",
+              "value": "none",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "solid",
+          "name": "沿墙",
+          "id": 107,
+          "x": 0,
+          "y": 596,
+          "width": 80,
+          "height": 260,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "solid",
+          "name": "门阶",
+          "id": 108,
+          "x": 104,
+          "y": 481,
+          "width": 82,
+          "height": 64,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        }
+      ]
+    },
+    {
+      "type": "objectgroup",
+      "id": 3,
+      "name": "打水",
+      "offsetx": 822,
+      "offsety": 588,
+      "properties": [
+        {
+          "name": "owner",
+          "value": 28,
+          "type": "object"
+        }
+      ],
+      "objects": [
+        {
+          "type": "art",
+          "name": "well",
+          "id": 25,
+          "x": -81.5,
+          "y": -136.50246305418716,
+          "width": 163,
+          "height": 136.5024630541872,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "well",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 10,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": true,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "type": "solid",
+          "name": "井台",
+          "id": 26,
+          "x": -65,
+          "y": -63,
+          "width": 132,
+          "height": 55,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "打水",
+          "id": 27,
+          "x": 0,
+          "y": 26,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "打水",
+          "id": 28,
+          "x": -78,
+          "y": -138,
+          "width": 158,
+          "height": 139,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "well",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 27,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "井水微凉",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "water",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "back",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "rest",
+          "id": 73,
+          "x": 77,
+          "y": -4,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "bucket",
+              "type": "string"
+            },
+            {
+              "name": "size",
+              "value": 34,
+              "type": "float"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "work",
+          "id": 74,
+          "x": 0,
+          "y": -39,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "sight",
+          "name": "井架",
+          "id": 75,
+          "x": -62,
+          "y": -104,
+          "width": 125,
+          "height": 92,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        }
+      ]
+    },
+    {
+      "type": "objectgroup",
+      "id": 4,
+      "name": "劈柴",
+      "offsetx": 1398,
+      "offsety": 434,
+      "properties": [
+        {
+          "name": "owner",
+          "value": 52,
+          "type": "object"
+        }
+      ],
+      "objects": [
+        {
+          "type": "art",
+          "name": "log",
+          "id": 49,
+          "x": -50,
+          "y": -61.84210526315792,
+          "width": 100,
+          "height": 61.8421052631579,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "log",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 10,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": true,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "type": "solid",
+          "name": "木桩",
+          "id": 50,
+          "x": -43,
+          "y": -32,
+          "width": 86,
+          "height": 27,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "劈柴",
+          "id": 51,
+          "x": -2,
+          "y": 23,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "劈柴",
+          "id": 52,
+          "x": -53,
+          "y": -73,
+          "width": 108,
+          "height": 77,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "wood",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 51,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "木柴裂成两半",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "chop",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "back",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "rest",
+          "id": 76,
+          "x": 35,
+          "y": -59,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "axe",
+              "type": "string"
+            },
+            {
+              "name": "size",
+              "value": 62,
+              "type": "float"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "work",
+          "id": 77,
+          "x": 19,
+          "y": -48,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        }
+      ]
+    },
+    {
+      "type": "objectgroup",
+      "id": 5,
+      "name": "推磨",
+      "offsetx": 480,
+      "offsety": 564,
+      "properties": [
+        {
+          "name": "owner",
+          "value": 32,
+          "type": "object"
+        }
+      ],
+      "objects": [
+        {
+          "type": "art",
+          "name": "mill",
+          "id": 29,
+          "x": -71.5,
+          "y": -122.98000000000002,
+          "width": 143,
+          "height": 122.98,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "mill",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 10,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": true,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "type": "solid",
+          "name": "磨盘",
+          "id": 30,
+          "x": -59,
+          "y": -54,
+          "width": 122,
+          "height": 48,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "推磨",
+          "id": 31,
+          "x": 90,
+          "y": -33,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "推磨",
+          "id": 32,
+          "x": -70,
+          "y": -128,
+          "width": 142,
+          "height": 124,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "mill",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 31,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "磨盘慢慢停下",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "grind",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "left",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "art",
+          "name": "stool",
+          "id": 33,
+          "x": -146.5,
+          "y": -82.9375,
+          "width": 43,
+          "height": 34.9375,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "stool",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 10,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": true,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "type": "solid",
+          "name": "凳脚",
+          "id": 34,
+          "x": -139,
+          "y": -60,
+          "width": 28,
+          "height": 10,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "坐下",
+          "id": 35,
+          "x": -125,
+          "y": -75,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "坐下",
+          "id": 36,
+          "x": -150,
+          "y": -86,
+          "width": 50,
+          "height": 42,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "stool-0",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 35,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "坐下",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "sit",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "right",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "art",
+          "name": "stool",
+          "id": 37,
+          "x": -112.5,
+          "y": 3.0625,
+          "width": 43,
+          "height": 34.9375,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "stool",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 10,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": true,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "type": "solid",
+          "name": "凳脚",
+          "id": 38,
+          "x": -105,
+          "y": 26,
+          "width": 28,
+          "height": 10,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "坐下",
+          "id": 39,
+          "x": -91,
+          "y": 11,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "坐下",
+          "id": 40,
+          "x": -116,
+          "y": 0,
+          "width": 50,
+          "height": 42,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "stool-1",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 39,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "坐下",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "sit",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "right",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "art",
+          "name": "stool",
+          "id": 41,
+          "x": 2.5,
+          "y": 36.0625,
+          "width": 43,
+          "height": 34.9375,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "stool",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 10,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": true,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "type": "solid",
+          "name": "凳脚",
+          "id": 42,
+          "x": 10,
+          "y": 59,
+          "width": 28,
+          "height": 10,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "坐下",
+          "id": 43,
+          "x": 24,
+          "y": 44,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "坐下",
+          "id": 44,
+          "x": -1,
+          "y": 33,
+          "width": 50,
+          "height": 42,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "stool-2",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 43,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "坐下",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "sit",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "back",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "art",
+          "name": "stool",
+          "id": 45,
+          "x": 106.5,
+          "y": 16.0625,
+          "width": 43,
+          "height": 34.9375,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "stool",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 10,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": true,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "type": "solid",
+          "name": "凳脚",
+          "id": 46,
+          "x": 114,
+          "y": 39,
+          "width": 28,
+          "height": 10,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "坐下",
+          "id": 47,
+          "x": 128,
+          "y": 24,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "坐下",
+          "id": 48,
+          "x": 103,
+          "y": 13,
+          "width": 50,
+          "height": 42,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "stool-3",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 47,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "坐下",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "sit",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "left",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "rest",
+          "id": 78,
+          "x": 17,
+          "y": -83,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "lever",
+              "type": "string"
+            },
+            {
+              "name": "size",
+              "value": 30,
+              "type": "float"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "work",
+          "id": 79,
+          "x": 17,
+          "y": -83,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "mark",
+          "name": "circle-0",
+          "id": 80,
+          "x": -125,
+          "y": -48,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "flip",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "reserve",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "seat",
+              "value": 36,
+              "type": "object"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "circle-1",
+          "id": 81,
+          "x": -91,
+          "y": 38,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "flip",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "reserve",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "seat",
+              "value": 40,
+              "type": "object"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "circle-2",
+          "id": 82,
+          "x": 24,
+          "y": 71,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "flip",
+              "value": true,
+              "type": "bool"
+            },
+            {
+              "name": "reserve",
+              "value": true,
+              "type": "bool"
+            },
+            {
+              "name": "seat",
+              "value": 44,
+              "type": "object"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "circle-3",
+          "id": 83,
+          "x": 128,
+          "y": 51,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "flip",
+              "value": true,
+              "type": "bool"
+            },
+            {
+              "name": "reserve",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "seat",
+              "value": 48,
+              "type": "object"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "circle-4",
+          "id": 84,
+          "x": -62,
+          "y": -151,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "flip",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "reserve",
+              "value": false,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "circle-5",
+          "id": 85,
+          "x": 116,
+          "y": -118,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "flip",
+              "value": true,
+              "type": "bool"
+            },
+            {
+              "name": "reserve",
+              "value": false,
+              "type": "bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "objectgroup",
+      "id": 6,
+      "name": "站桩",
+      "offsetx": 981,
+      "offsety": 489,
+      "properties": [
+        {
+          "name": "owner",
+          "value": 62,
+          "type": "object"
+        }
+      ],
+      "objects": [
+        {
+          "type": "anchor",
+          "name": "站桩",
+          "id": 61,
+          "x": 129,
+          "y": 110,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "站桩",
+          "id": 62,
+          "x": 3,
+          "y": 9,
+          "width": 270,
+          "height": 172,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "practice",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 61,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "站桩",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "train",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "front",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "zone",
+          "name": "ring",
+          "id": 86,
+          "x": -13,
+          "y": -19,
+          "width": 297,
+          "height": 244,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "range",
+              "value": 420,
+              "type": "float"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "focus",
+          "id": 87,
+          "x": 184,
+          "y": 21,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "mark",
+          "name": "spot-0",
+          "id": 88,
+          "x": 69,
+          "y": 33,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "mark",
+          "name": "spot-1",
+          "id": 89,
+          "x": 269,
+          "y": 33,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "mark",
+          "name": "spot-2",
+          "id": 90,
+          "x": 63,
+          "y": 143,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "mark",
+          "name": "spot-3",
+          "id": 91,
+          "x": 221,
+          "y": 149,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "mark",
+          "name": "spot-4",
+          "id": 92,
+          "x": -5,
+          "y": -12,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "mark",
+          "name": "spot-5",
+          "id": 93,
+          "x": 131,
+          "y": 215,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        }
+      ]
+    },
+    {
+      "type": "objectgroup",
+      "id": 7,
+      "name": "喂鸡",
+      "offsetx": 875,
+      "offsety": 316,
+      "properties": [
+        {
+          "name": "owner",
+          "value": 56,
+          "type": "object"
+        }
+      ],
+      "objects": [
+        {
+          "type": "anchor",
+          "name": "喂鸡",
+          "id": 55,
+          "x": 221,
+          "y": 127,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "喂鸡",
+          "id": 56,
+          "x": 0,
+          "y": 0,
+          "width": 206,
+          "height": 117.55434782608695,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "hens",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 55,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "母鸡围到了谷槽边",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "feed",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "left",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "zone",
+          "name": "run",
+          "id": 94,
+          "x": 74.16,
+          "y": 71.70815217391304,
+          "width": 100.94,
+          "height": 22.33532608695652,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frames",
+              "value": "hen,hen,hen",
+              "type": "string"
+            },
+            {
+              "name": "size",
+              "value": 33,
+              "type": "float"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "feed",
+          "id": 95,
+          "x": 140.08,
+          "y": 81.70027173913043,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "art",
+          "name": "chicken",
+          "id": 99,
+          "x": 0,
+          "y": 0,
+          "width": 206,
+          "height": 117.55434782608695,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "chicken",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 9,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "depth",
+              "value": 5,
+              "type": "float"
+            }
+          ]
+        },
+        {
+          "type": "solid",
+          "name": "围栏",
+          "id": 100,
+          "x": 4,
+          "y": 34.090760869565216,
+          "width": 196,
+          "height": 83.46358695652174,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "sight",
+          "name": "棚屋",
+          "id": 101,
+          "x": 4,
+          "y": 23.51086956521739,
+          "width": 82.4,
+          "height": 63.47934782608696,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "art",
+          "name": "chicken-front",
+          "id": 109,
+          "x": 0,
+          "y": 91.2445652173913,
+          "width": 206,
+          "height": 26.309782608695652,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "footOffset",
+              "value": 9,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "frame",
+              "value": "chicken-front",
+              "type": "string"
+            },
+            {
+              "name": "depth",
+              "value": 117.55434782608695,
+              "type": "float"
+            },
+            {
+              "name": "shadow",
+              "value": "none",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "objectgroup",
+      "id": 8,
+      "name": "喂兔",
+      "offsetx": 1179,
+      "offsety": 357,
+      "properties": [
+        {
+          "name": "owner",
+          "value": 58,
+          "type": "object"
+        }
+      ],
+      "objects": [
+        {
+          "type": "anchor",
+          "name": "喂兔",
+          "id": 57,
+          "x": 142,
+          "y": 124,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "喂兔",
+          "id": 58,
+          "x": 0,
+          "y": 0,
+          "width": 168,
+          "height": 92.41152263374485,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "rabbits",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 57,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "兔子凑过来吃菜叶",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "feed",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "left",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "zone",
+          "name": "run",
+          "id": 96,
+          "x": 60.48,
+          "y": 56.371028806584356,
+          "width": 82.32,
+          "height": 17.558189300411524,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frames",
+              "value": "white,tan",
+              "type": "string"
+            },
+            {
+              "name": "hops",
+              "value": true,
+              "type": "bool"
+            },
+            {
+              "name": "size",
+              "value": 30,
+              "type": "float"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "feed",
+          "id": 97,
+          "x": 114.24000000000001,
+          "y": 64.22600823045266,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "art",
+          "name": "rabbit",
+          "id": 102,
+          "x": 0,
+          "y": 0,
+          "width": 168,
+          "height": 92.41152263374485,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "rabbit",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 9,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "depth",
+              "value": 5,
+              "type": "float"
+            }
+          ]
+        },
+        {
+          "type": "solid",
+          "name": "围栏",
+          "id": 103,
+          "x": 4,
+          "y": 26.799341563786005,
+          "width": 158,
+          "height": 65.61218106995884,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "sight",
+          "name": "棚屋",
+          "id": 104,
+          "x": 4,
+          "y": 18.482304526748973,
+          "width": 67.2,
+          "height": 49.90222222222222,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "art",
+          "name": "rabbit-front",
+          "id": 110,
+          "x": 0,
+          "y": 72.13168724279835,
+          "width": 168,
+          "height": 20.2798353909465,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "footOffset",
+              "value": 9,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "frame",
+              "value": "rabbit-front",
+              "type": "string"
+            },
+            {
+              "name": "depth",
+              "value": 92.41152263374485,
+              "type": "float"
+            },
+            {
+              "name": "shadow",
+              "value": "none",
               "type": "string"
             }
           ]

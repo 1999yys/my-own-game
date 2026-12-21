@@ -1,3 +1,4 @@
+import { mountRoof, preloadRoof, corridor } from './roof/View'
 import { Life } from './Life'
 import Phaser from 'phaser'
 import type { Area } from './MapLoader'
@@ -27,6 +28,7 @@ export class TownScene extends Phaser.Scene {
   }
   preload() {
     this.assets.preload(this, this.area)
+    preloadRoof(this, this.area.key)
   }
   create({ entry = 'spawn' }: Arrival) {
     const loading = document.getElementById('loading')!
@@ -42,12 +44,13 @@ export class TownScene extends Phaser.Scene {
   private mount(area: Area, entry: string) {
     const spawn = area.entries.get(entry)
     if (!spawn) throw new Error('缺少入口 ' + area.key + '/' + entry)
+    if (area.key === 'roof') return mountRoof(this, area, this.assets.enter(this, area).ground)
     const movement = new MovementSystem(area, spawn)
     const interaction = new InteractionSystem(area, movement)
     const pack = this.assets.enter(this, area)
     const world = scenery(this, area, movement.position, pack)
     const camera = new CameraController(this, area, movement.position)
-    this.player.attach(this, movement.position, area.player)
+    this.player.attach(this, movement.position, area.player, spawn.face)
 
     let seated = false
     let approachingSeat = false
@@ -57,6 +60,7 @@ export class TownScene extends Phaser.Scene {
       leaving = true
       this.scene.restart({ key, entry })
     }
+    const night = corridor(this, area)
     const use = () => {
       const target = interaction.nearby()
       if (leaving || !target) return
@@ -80,6 +84,7 @@ export class TownScene extends Phaser.Scene {
         }
         seated = !seated
       } else if (target.kind === 'door') {
+        if (target.connection === 'C08' && !night?.gate()) return
         if (target.private && !(import.meta.env.DEV && this.registry.get('debug')))
           hud.notice('轻叩门扉，屋内无人应答。')
         else if (target.reserved) hud.notice(target.label)
@@ -132,6 +137,7 @@ export class TownScene extends Phaser.Scene {
       if (life.sleeping) seated = approachingSeat = false
       this.player.sync(movement.position, world.occluder(), seated, pose)
       camera.update(dt)
+      night?.update(interaction.nearby()?.uid)
       hud.update(interaction.nearby(), seated, life.active, life.sleeping, life.cleanPreview)
     }
     this.events.on(Phaser.Scenes.Events.UPDATE, tick)

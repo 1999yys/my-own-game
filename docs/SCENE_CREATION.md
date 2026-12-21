@@ -42,7 +42,7 @@
 
 ## 2　制作地图与通行区域
 
-导出有限、正交的 Tiled JSON 地图 `.tmj`。使用单个地面层和若干对象层，图层位置、偏移和对象旋转保持为零。按对象的类型字段 `type` 识别用途，图层名和对象名用于阅读。当前支持点和轴对齐矩形，不支持无限图、组图层、斜多边形、外部图块集和翻转位。编辑器隐藏图层不能代替删除碰撞数据。
+导出有限、正交的 Tiled JSON 地图 `.tmj`。使用单个地面层和若干对象层，普通层位置、偏移和对象旋转保持为零，设施对象层允许使用像素偏移。按对象的类型字段 `type` 识别用途，普通图层名和对象名用于阅读，设施内的 mark、zone 名称参与解析。当前支持点和轴对齐矩形，不支持无限图、组图层、斜多边形、外部图块集和翻转位。编辑器隐藏图层不能代替删除碰撞数据。
 
 - **室内底图**用一个 `imagelayer`。必须与世界同宽同高。人物要走到后面的部分拆成独立透明景物。
 - **可编辑地面**用一个满铺的 `tilelayer`。嵌入图块集，`firstgid=1`，无边距和间隔。图块宽高与地图一致，使用未压缩 JSON 数组，长度为列数乘行数，格号在 1 到 `tilecount` 之间。源图按整列整行切分，底部不足一行的像素忽略。灯市街仅是 19×10、88×94 的一个实例。
@@ -114,3 +114,33 @@ npm.cmd run test:visual
 - [地图单测](../vNext/tests/scenes.spec.ts) 自动遍历开发目录，检查每个入口到所有站位的路径、链接及错误数据。图片尺寸、裁框和实际效果还要进场景检查。
 - [切换测试](../vNext/tests/scenes.mjs) 按 E 实际进出大堂 15 个来回，再在灯市街和开发测试室间连续切换 30 次。额外检查茶桌、长凳、东门落点及第三场景引起的资源淘汰。结果位于 `artifacts/scenes/report.json`，同目录有测试室截图。每组比较相同场景的对象、监听、声音和纹理数量，并在垃圾回收后采样 JS 堆。堆增长 5 MiB 或监听增长超过 3 会触发复核。此项不能替代显存和长时测试。
 - 新场景还要至少亲自走一遍两个方向，检查角色与家具比例、遮挡、每个门和物件的点击意图。修改公共渲染后按[回归流程](REGRESSION.md) 对照 14 张灯市街参考图，不覆盖通过验收的图片。
+
+
+## 7　后院设施范例
+
+先读 [场景开发与美术资源制作规范](standards/场景开发与美术资源制作规范.md)。以下文件路径相对于 vNext。地图是唯一运行数据源，`tools/inn.mjs` 从现有地图导出候选，不再内置另一套布局。
+
+### 移动或新增
+
+1. 打开 `public/maps/yard.tmj`。每个可移动设施占用一个 Tiled 对象层。层的 `owner` 为 object 类型，指向同层主交互对象的数字 ID。主对象 `uid` 是场景内稳定标识。用层的 `offsetx/offsety` 改整体位置。对象的局部坐标与偏移相加得到世界坐标，显式 depth 也随纵向偏移移动。只拖动热区只会改变命中范围。例子 `node tools/inn.mjs yard hens 10 -4` 导出候选到 `artifacts/maps/yard.tmj`，不会修改运行地图。候选相对图片路径以正式地图目录为准。
+2. 新增独立物件先在 `scenes.ts` 登记 frame 和原图裁框，再建 art、solid、anchor、inspect。用 stand 引用站位，face 取 front、back、left、right。图像保持原比例，solid 只圈脚底占地。按需设 occludes、footOffset、flipX 和投影。普通静态景物可只放 art。Tiled 矩形可以编辑空间范围，实际贴图与动画在游戏内查看。
+3. 复制设施层时重新分配 Tiled 编号及所有 uid，检查 owner、stand、seat 引用。`mark` 是命名点，`zone` 是命名矩形，`sight` 单独参与视线检查。只在本设施内解析 mark 和 zone 的名字。`Facilities.ts` 组织设施数据，`Life.ts` 处理申请、到位、占用和中断。增加同类设施可直接复用 action 和对应配置。
+4. 新场景在 `scenes.ts` 注册唯一 ID、地图、镜头和所需素材。复用动物或工具时把相应帧注册在 effects。按本文第 1 至 6 节添加地面、通行面和出生点，检查缩放及遮挡。无需给每间房自建场景类。
+
+|行为|配置|
+|---|---|
+|water、grind、chop|rest 点配置 frame 与 size，work 点控制动作位置。已有 bucket、lever、axe 动画按设施 uid 独立触发|
+|sit 与围坐|磨盘层的 circle-* 点可通过 seat 引用同层坐席对象，flip 控制朝向，reserve 为玩家留位。站立点省略 seat|
+|feed|run 区配置 frames 逗号分隔的动物帧，每项一只。size 为显示宽度，hops 控制跳动。feed 点须在区内。生成、移动、觅食由 Animals.ts 处理。前围栏复用原图下沿裁框，depth 高于动物脚底|
+|train、watch|每景当前支持一组 ring 范围，range 为视距，内含 focus 与 spot-* 点。观察位保持相对建筑的独立位置，改动后检查视线|
+|厨房氛围|炉光和蒸汽以 art 的 motion=fire 或 steam 配置，按需设置 duration。帧从原厨房图片裁切，关闭动态偏好时保持静态|
+
+### 门和出生点
+
+在两端分别建 door 与 anchor，设置独立 uid、stand、相同 connection、对端 to 和 entry。落点用 entry 类型并设置对应 uid 和进入后的 face。门前站位与落点可以不同。C15 可对照 kitchen 和 men。进入同一私室的所有门都应 private=true，退出门保持开放。普通模式测试敲门，F3 进入后关闭调试再测试离开。历史 C11 已废弃，C08 仅为后续特殊木门保留编号。
+
+### 资源与检查
+
+`public/inn/structure` 放侧楼与双向共用门框，`props` 放分离畜栏，`ground` 放取自原院地面的局部修补层。整张底图保持不变。图集裁框在 scenes.ts，既有资源按需加载并沿用两场景缓存。
+
+F3 后按 P 循环切换基础、对象与入口 ID、设施锚点与视线墙。H 隐藏辅助图形，G 测试围坐和练功，V 改变朝向。普通模式关闭辅助显示。`npm test` 检查全部登记场景的落点、站位与双向门，设施测试用内存副本移动后院各层，另测错误引用、区域与权限。开发服务启动后运行 `npm run test:journey`、`npm run test:inn`、`npm run test:scenes`、`node tests/house-stress.mjs` 和 `npm run test:visual`。最后核对 1366、1920、2560 三种宽度与真实交互。

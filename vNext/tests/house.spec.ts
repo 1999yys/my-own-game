@@ -11,13 +11,14 @@ const maps = new Map(
     .filter((s) => s.map.startsWith('/maps/'))
     .map((s) => [s.id, MapLoader.parse(s.id, JSON.parse(readFileSync('public' + s.map, 'utf8')))]),
 )
-test('C01–C14: reciprocal and registered links, with only two rooftop reservations', () => {
+test('C01–C15: reciprocal doors, retired ladder and window', () => {
   const links = new Set<string>()
   for (const a of maps.values())
     for (const t of a.targets) {
       if (t.connection) links.add(t.connection)
       if (t.kind !== 'door') continue
-      assert.equal(t.reserved, ['C08', 'C11'].includes(t.connection))
+      assert.equal(t.reserved, false)
+      if (t.to === 'roof') assert.deepEqual([a.key, t.connection], ['gallery', 'C08'])
       if (t.reserved) continue
       assert.ok(
         maps
@@ -29,7 +30,12 @@ test('C01–C14: reciprocal and registered links, with only two rooftop reservat
       )
       assert.equal(t.private, ['men', 'women', 'keeper'].includes(t.to))
     }
-  assert.equal(links.size, 14)
+  assert.deepEqual(
+    [...links].sort(),
+    Array.from({ length: 15 }, (_, i) => 'C' + String(i + 1).padStart(2, '0')).filter(
+      (k) => k !== 'C11',
+    ),
+  )
 })
 test('sight checks front, back, distance and closed walls independently of movement', () => {
   const a = { x: 100, y: 160 },

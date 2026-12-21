@@ -1,3 +1,4 @@
+import { facilities, type Facilities } from './Facilities'
 import {
   catalog,
   defaultCamera,
@@ -28,6 +29,8 @@ export type Target = Rect & {
     | { kind: 'inspect'; detail: string }
   )
 export type Art = Rect & {
+  motion: 'fire' | 'steam' | 'none'
+  flipX: boolean
   npcId?: string
   frame: string
   source: FrameSpec
@@ -52,7 +55,8 @@ export interface Area {
   tracks: { channel: 'music' | 'ambience'; track: Track }[]
   ground?: { data: number[]; columns: number; w: number; h: number; tileCount: number }
   spawn: Point
-  entries: Map<string, Point>
+  life: Facilities
+  entries: Map<string, Point & { face?: string }>
   floors: Rect[]
   walls: Rect[]
   effects: Record<string, FrameSpec>
@@ -64,7 +68,7 @@ export const contains = (r: Rect, p: Point, pad = 0) =>
   p.x >= r.x - pad && p.x <= r.x + r.width + pad && p.y >= r.y - pad && p.y <= r.y + r.height + pad
 export const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y)
 
-type Feature = Rect & {
+export type Feature = Rect & {
   id: number
   type: string
   name: string
@@ -96,6 +100,7 @@ type Tiled = {
     type: string
     data?: number[]
     image?: string
+    properties?: Feature['properties']
     objects?: Feature[]
     x?: number
     y?: number
@@ -167,6 +172,8 @@ function artwork(o: Feature, spec: SceneSpec, tiles: Map<number, FrameSpec>): Ar
   const cut = number(o, 'cut', 0),
     bob = number(o, 'bob', 0),
     duration = number(o, 'duration', 0)
+  const motion = text(o, 'motion', 'none')
+  if (motion !== 'fire' && motion !== 'steam' && motion !== 'none') throw new Error(o.name + ' motion')
   const shadow = text(o, 'shadow', o.type === 'npc' ? 'actor' : 'prop')
   if (
     shadow !== 'none' &&
@@ -184,6 +191,8 @@ function artwork(o: Feature, spec: SceneSpec, tiles: Map<number, FrameSpec>): Ar
     height: o.height,
     source,
     frame,
+    motion,
+    flipX: prop(o, 'flipX') === true,
     cut,
     bob,
     duration,
@@ -197,6 +206,13 @@ function artwork(o: Feature, spec: SceneSpec, tiles: Map<number, FrameSpec>): Ar
 // One orthogonal finite ground, plus Tiled object layers. All positions are world units.
 export class MapLoader {
   static parse(key: string, data: Tiled, scenes: ReadonlyMap<string, SceneSpec> = catalog): Area {
+    try {
+      return this.read(key, data, scenes)
+    } catch (e) {
+      throw new Error(key + ' / ' + (e instanceof Error ? e.message : String(e)))
+    }
+  }
+  private static read(key: string, data: Tiled, scenes: ReadonlyMap<string, SceneSpec>): Area {
     const spec = scenes.get(key)
     if (!spec) throw new Error('未注册场景 ' + key)
     const width = data.width * data.tilewidth,
@@ -211,8 +227,7 @@ export class MapLoader {
         (l) =>
           l.x ||
           l.y ||
-          l.offsetx ||
-          l.offsety ||
+          ((l.offsetx || l.offsety) && l.type !== 'objectgroup') ||
           !['tilelayer', 'imagelayer', 'objectgroup'].includes(l.type),
       )
     )
@@ -240,9 +255,37 @@ export class MapLoader {
           file: imagePath(spec, t.image),
         })
     }
-    const objects = data.layers.flatMap((l) => l.objects ?? [])
+    const groups = new Map<string, Point>(),
+      owners = new Map<number, string>()
+    const objects = data.layers.flatMap((l) => {
+      const root = l.properties?.find((p) => p.name === 'owner')?.value
+      const x = l.offsetx ?? 0,
+        y = l.offsety ?? 0
+      if (root === undefined) {
+        if (x || y) throw new Error('对象层偏移需要 owner')
+        return l.objects ?? []
+      }
+      const item = l.objects?.find((o) => o.id === root)
+      if (!item || !['inspect', 'door', 'seat', 'lamp'].includes(item.type))
+        throw new Error('无效物件引用 owner ' + String(root))
+      const uid = text(item, 'uid')
+      if (groups.has(uid)) throw new Error('重复的对象 ID ' + uid)
+      groups.set(uid, { x, y })
+      return l.objects!.map((o) => {
+        owners.set(o.id, uid)
+        return {
+          ...o,
+          x: o.x + x,
+          y: o.y + y,
+          properties: (o.properties ?? []).map((p) =>
+            p.name === 'depth' && typeof p.value === 'number' ? { ...p, value: p.value + y } : p,
+          ),
+        }
+      })
+    })
     const ids = new Map(objects.map((o) => [o.id, o]))
-    if (ids.size !== objects.length) throw new Error('重复的 Tiled 对象编号')
+    if (ids.size !== objects.length)
+      throw new Error('重复的 Tiled 对象编号 ' + objects.find((o) => ids.get(o.id) !== o)?.id)
     const find = (type: string) => objects.filter((o) => o.type === type)
     for (const o of objects) {
       if (o.type === 'floor' && (o.x < 0 || o.y < 0 || o.x + o.width > width || o.y + o.height > height))
@@ -266,15 +309,18 @@ export class MapLoader {
           'art',
           'npc',
           'npcZone',
+          'mark',
+          'zone',
+          'sight',
         ].includes(o.type) ||
-        (!['anchor', 'spawn', 'entry'].includes(o.type) && !(o.width > 0 && o.height > 0))
+        (!['anchor', 'spawn', 'entry', 'mark'].includes(o.type) && !(o.width > 0 && o.height > 0))
       )
-        throw new Error('地图对象无效 ' + o.name)
+        throw new Error('地图对象无效 ' + (owners.get(o.id) ?? o.id) + '/' + o.name)
     }
     const spawn = find('spawn')[0]
     if (!spawn || find('spawn').length !== 1 || !find('floor').length)
       throw new Error('需要唯一出生点和可通行区域')
-    const area: Area = {
+    const area: Omit<Area, 'life'> = {
       key,
       name: spec.name,
       region: spec.region ?? '七侠镇',
@@ -307,12 +353,18 @@ export class MapLoader {
     function ref(o: Feature, field: string, type: string) {
       const id = prop(o, field)
       const v = typeof id === 'number' ? ids.get(id) : undefined
-      if (!v || v.type !== type)
-        throw new Error(o.name + ' 引用无效 ' + (type === 'anchor' ? '站位 ' : '') + field)
+      if (!v || v.type !== type || owners.get(o.id) !== owners.get(v.id))
+        throw new Error(
+          (prop(o, 'uid') ?? o.name) + ' 引用无效 ' + (type === 'anchor' ? '站位 ' : '') + field,
+        )
       return v
     }
     for (const o of objects) {
-      if (o.type === 'entry') area.entries.set(unique(o), o)
+      if (o.type === 'entry') {
+        const face = text(o, 'face', 'front')
+        if (!['front', 'back', 'left', 'right'].includes(face)) throw new Error(o.name + ' face')
+        area.entries.set(unique(o), { ...o, face })
+      }
       if (o.type === 'art' || o.type === 'npc') {
         if (o.visible === false && o.type === 'art') continue
         const item = artwork(o, spec, tiles)
@@ -340,6 +392,9 @@ export class MapLoader {
         stand,
         stands,
       }
+      if (!['left', 'right', 'front', 'back'].includes(base.face)) throw new Error(base.uid + ' face')
+      if (!['', 'water', 'grind', 'sit', 'chop', 'feed', 'train', 'watch'].includes(base.action))
+        throw new Error(base.uid + ' action ' + base.action)
       if (o.type === 'seat') area.targets.push({ ...base, kind: 'seat' })
       if (o.type === 'lamp') area.targets.push({ ...base, kind: 'lamp' })
       if (o.type === 'inspect')
@@ -359,7 +414,7 @@ export class MapLoader {
         })
       }
     }
-    return area
+    return { ...area, life: facilities(area, objects, groups, owners) }
   }
 
   static validateLinks(areas: ReadonlyMap<string, Area>) {
@@ -367,6 +422,38 @@ export class MapLoader {
       for (const t of area.targets) {
         if (t.kind === 'door' && !t.reserved && !areas.get(t.to)?.entries.has(t.entry))
           throw new Error(area.key + '/' + t.uid + ' 找不到落点 ' + t.to + '/' + t.entry)
+        if (t.kind !== 'door' || t.reserved) continue
+        const label = area.key + '/' + t.uid + ' ' + t.connection
+        if (
+          t.connection &&
+          !areas
+            .get(t.to)!
+            .targets.some(
+              (d) =>
+                d.kind === 'door' && !d.reserved && d.to === area.key && d.connection === t.connection,
+            )
+        )
+          throw new Error(label + ' 无反向门')
+        if (
+          area.targets.some(
+            (d) =>
+              d.kind === 'door' &&
+              d !== t &&
+              d.x < t.x + t.width &&
+              t.x < d.x + d.width &&
+              d.y < t.y + t.height &&
+              t.y < d.y + d.height,
+          )
+        )
+          throw new Error(label + ' 门重叠')
       }
+    const permissions = new Map<string, boolean>()
+    for (const a of areas.values())
+      for (const d of a.targets)
+        if (d.kind === 'door' && !d.reserved) {
+          if (permissions.has(d.to) && permissions.get(d.to) !== d.private)
+            throw new Error(a.key + '/' + d.uid + ' private 不一致')
+          permissions.set(d.to, d.private)
+        }
   }
 }

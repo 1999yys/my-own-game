@@ -8,8 +8,8 @@
   "tilewidth": 1,
   "tileheight": 1,
   "infinite": false,
-  "nextobjectid": 25,
-  "nextlayerid": 3,
+  "nextobjectid": 34,
+  "nextlayerid": 4,
   "tilesets": [],
   "layers": [
     {
@@ -397,57 +397,6 @@
         },
         {
           "type": "anchor",
-          "name": "灶台",
-          "id": 17,
-          "x": 897,
-          "y": 493,
-          "width": 0,
-          "height": 0,
-          "point": true,
-          "visible": true,
-          "rotation": 0,
-          "properties": []
-        },
-        {
-          "type": "inspect",
-          "name": "灶台",
-          "id": 18,
-          "x": 733,
-          "y": 108,
-          "width": 328,
-          "height": 337,
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "uid",
-              "value": "fire",
-              "type": "string"
-            },
-            {
-              "name": "stand",
-              "value": 17,
-              "type": "object"
-            },
-            {
-              "name": "detail",
-              "value": "锅里的热气扑面而来。",
-              "type": "string"
-            },
-            {
-              "name": "action",
-              "value": "",
-              "type": "string"
-            },
-            {
-              "name": "face",
-              "value": "back",
-              "type": "string"
-            }
-          ]
-        },
-        {
-          "type": "anchor",
           "name": "米缸与调料",
           "id": 19,
           "x": 1164.5,
@@ -596,6 +545,335 @@
               "name": "face",
               "value": "back",
               "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "anchor",
+          "name": "男寝侧门",
+          "id": 25,
+          "x": 1463,
+          "y": 739,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "door",
+          "name": "男寝侧门",
+          "id": 26,
+          "x": 1496,
+          "y": 535,
+          "width": 176,
+          "height": 295,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "connection",
+              "value": "C15",
+              "type": "string"
+            },
+            {
+              "name": "uid",
+              "value": "men-door",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 25,
+              "type": "object"
+            },
+            {
+              "name": "to",
+              "value": "men",
+              "type": "string"
+            },
+            {
+              "name": "entry",
+              "value": "kitchen",
+              "type": "string"
+            },
+            {
+              "name": "private",
+              "value": true,
+              "type": "bool"
+            },
+            {
+              "name": "label",
+              "value": "敲门 · 男寝侧门",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "entry",
+          "name": "men",
+          "id": 27,
+          "x": 1442,
+          "y": 739,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "men",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "left",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "art",
+          "name": "sideDoor",
+          "id": 28,
+          "x": 1452,
+          "y": 469,
+          "width": 282,
+          "height": 423,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "sideDoor",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 9,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": true,
+              "type": "bool"
+            },
+            {
+              "name": "shadow",
+              "value": "facade",
+              "type": "string"
+            },
+            {
+              "name": "flipX",
+              "value": false,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "type": "solid",
+          "name": "男寝门框",
+          "id": 29,
+          "x": 1510,
+          "y": 603,
+          "width": 162,
+          "height": 192,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        }
+      ]
+    },
+    {
+      "type": "objectgroup",
+      "id": 3,
+      "name": "灶台",
+      "offsetx": 733,
+      "offsety": 108,
+      "properties": [
+        {
+          "name": "owner",
+          "value": 18,
+          "type": "object"
+        }
+      ],
+      "objects": [
+        {
+          "type": "anchor",
+          "name": "灶台",
+          "id": 17,
+          "x": 164,
+          "y": 385,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "灶台",
+          "id": 18,
+          "x": 0,
+          "y": 0,
+          "width": 328,
+          "height": 337,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "fire",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 17,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "锅里的热气扑面而来。",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "back",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "art",
+          "name": "炉光",
+          "id": 30,
+          "x": 100,
+          "y": 242,
+          "width": 57,
+          "height": 44,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "motion",
+              "value": "fire",
+              "type": "string"
+            },
+            {
+              "name": "frame",
+              "value": "fireGlow",
+              "type": "string"
+            },
+            {
+              "name": "shadow",
+              "value": "none",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "art",
+          "name": "蒸汽",
+          "id": 31,
+          "x": 44,
+          "y": 33,
+          "width": 43,
+          "height": 77,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "motion",
+              "value": "steam",
+              "type": "string"
+            },
+            {
+              "name": "frame",
+              "value": "steam",
+              "type": "string"
+            },
+            {
+              "name": "shadow",
+              "value": "none",
+              "type": "string"
+            },
+            {
+              "name": "duration",
+              "value": 2598,
+              "type": "float"
+            }
+          ]
+        },
+        {
+          "type": "art",
+          "name": "蒸汽",
+          "id": 32,
+          "x": 130,
+          "y": 81,
+          "width": 43,
+          "height": 77,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "motion",
+              "value": "steam",
+              "type": "string"
+            },
+            {
+              "name": "frame",
+              "value": "steam",
+              "type": "string"
+            },
+            {
+              "name": "shadow",
+              "value": "none",
+              "type": "string"
+            },
+            {
+              "name": "duration",
+              "value": 2684,
+              "type": "float"
+            }
+          ]
+        },
+        {
+          "type": "art",
+          "name": "蒸汽",
+          "id": 33,
+          "x": 230,
+          "y": 98,
+          "width": 43,
+          "height": 77,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "motion",
+              "value": "steam",
+              "type": "string"
+            },
+            {
+              "name": "frame",
+              "value": "steam",
+              "type": "string"
+            },
+            {
+              "name": "shadow",
+              "value": "none",
+              "type": "string"
+            },
+            {
+              "name": "duration",
+              "value": 2784,
+              "type": "float"
             }
           ]
         }

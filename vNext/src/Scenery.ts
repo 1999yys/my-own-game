@@ -91,9 +91,33 @@ export function scenery(
   for (const item of area.art) {
     const { x, y, width, frame, depth } = item
     const sprite = scene.add.image(x, y, pack.pages.get(frame)!, frame).setOrigin(0.5, 1).setDepth(depth)
-    sprite.setName(frame)
+    sprite.setName(frame).setFlipX(item.flipX)
     if (item.npcId) sprite.setName('npc:' + item.npcId)
     sprite.setScale(width / sprite.width)
+    if (item.motion === 'fire') {
+      sprite.setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.11)
+      if (animate)
+        scene.tweens.add({
+          targets: sprite,
+          alpha: 0.31,
+          yoyo: true,
+          duration: 225,
+          repeat: -1,
+          ease: 'Sine.easeInOut',
+        })
+    }
+    if (item.motion === 'steam') {
+      sprite.setBlendMode(Phaser.BlendModes.SCREEN).setAlpha(0.17)
+      if (animate)
+        scene.tweens.add({
+          targets: sprite,
+          y: y - 54,
+          x: x + 10,
+          alpha: 0,
+          duration: item.duration || 2600,
+          repeat: -1,
+        })
+    }
     if (item.bob && animate)
       scene.tweens.add({
         targets: sprite,
