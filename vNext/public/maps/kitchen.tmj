@@ -8,7 +8,7 @@
   "tilewidth": 1,
   "tileheight": 1,
   "infinite": false,
-  "nextobjectid": 34,
+  "nextobjectid": 43,
   "nextlayerid": 4,
   "tilesets": [],
   "layers": [
@@ -161,8 +161,8 @@
           "type": "anchor",
           "name": "后院",
           "id": 8,
-          "x": 1552,
-          "y": 464,
+          "x": 1516,
+          "y": 467,
           "width": 0,
           "height": 0,
           "point": true,
@@ -227,8 +227,8 @@
           "type": "entry",
           "name": "yard",
           "id": 10,
-          "x": 1552,
-          "y": 464,
+          "x": 1516,
+          "y": 467,
           "width": 0,
           "height": 0,
           "point": true,
@@ -552,8 +552,8 @@
           "type": "anchor",
           "name": "男寝侧门",
           "id": 25,
-          "x": 1463,
-          "y": 739,
+          "x": 1400,
+          "y": 790,
           "width": 0,
           "height": 0,
           "point": true,
@@ -565,10 +565,10 @@
           "type": "door",
           "name": "男寝侧门",
           "id": 26,
-          "x": 1496,
-          "y": 535,
-          "width": 176,
-          "height": 295,
+          "x": 1531,
+          "y": 528,
+          "width": 107,
+          "height": 382,
           "visible": true,
           "rotation": 0,
           "properties": [
@@ -613,8 +613,8 @@
           "type": "entry",
           "name": "men",
           "id": 27,
-          "x": 1442,
-          "y": 739,
+          "x": 1382,
+          "y": 790,
           "width": 0,
           "height": 0,
           "point": true,
@@ -635,37 +635,42 @@
         },
         {
           "type": "art",
-          "name": "sideDoor",
+          "name": "东侧隔墙",
           "id": 28,
-          "x": 1452,
-          "y": 469,
-          "width": 282,
-          "height": 423,
+          "x": 1434,
+          "y": 260,
+          "width": 266,
+          "height": 780.9207650273224,
           "visible": true,
           "rotation": 0,
           "properties": [
-            {
-              "name": "frame",
-              "value": "sideDoor",
-              "type": "string"
-            },
             {
               "name": "footOffset",
               "value": 9,
               "type": "float"
             },
             {
-              "name": "occludes",
-              "value": true,
+              "name": "flipX",
+              "value": false,
               "type": "bool"
             },
             {
-              "name": "shadow",
-              "value": "facade",
+              "name": "frame",
+              "value": "eastWall",
               "type": "string"
             },
             {
-              "name": "flipX",
+              "name": "depth",
+              "value": 980,
+              "type": "float"
+            },
+            {
+              "name": "shadow",
+              "value": "none",
+              "type": "string"
+            },
+            {
+              "name": "occludes",
               "value": false,
               "type": "bool"
             }
@@ -675,13 +680,137 @@
           "type": "solid",
           "name": "男寝门框",
           "id": 29,
-          "x": 1510,
-          "y": 603,
-          "width": 162,
-          "height": 192,
+          "x": 1642,
+          "y": 383,
+          "width": 30,
+          "height": 558,
           "visible": true,
           "rotation": 0,
           "properties": []
+        },
+        {
+          "id": 34,
+          "type": "solid",
+          "name": "东墙基",
+          "x": 1608,
+          "y": 449,
+          "width": 46,
+          "height": 492,
+          "properties": [],
+          "visible": true,
+          "rotation": 0
+        },
+        {
+          "id": 35,
+          "type": "solid",
+          "name": "东墙基",
+          "x": 1575,
+          "y": 504,
+          "width": 46,
+          "height": 437,
+          "properties": [],
+          "visible": true,
+          "rotation": 0
+        },
+        {
+          "id": 36,
+          "type": "solid",
+          "name": "东墙基",
+          "x": 1543,
+          "y": 561,
+          "width": 46,
+          "height": 380,
+          "properties": [],
+          "visible": true,
+          "rotation": 0
+        },
+        {
+          "id": 37,
+          "type": "solid",
+          "name": "东墙基",
+          "x": 1510,
+          "y": 618,
+          "width": 46,
+          "height": 323,
+          "properties": [],
+          "visible": true,
+          "rotation": 0
+        },
+        {
+          "id": 38,
+          "type": "solid",
+          "name": "东墙基",
+          "x": 1477,
+          "y": 675,
+          "width": 46,
+          "height": 266,
+          "properties": [],
+          "visible": true,
+          "rotation": 0
+        },
+        {
+          "id": 39,
+          "type": "solid",
+          "name": "东墙基",
+          "x": 1443,
+          "y": 732,
+          "width": 46,
+          "height": 209,
+          "properties": [],
+          "visible": true,
+          "rotation": 0
+        },
+        {
+          "id": 40,
+          "type": "solid",
+          "name": "东墙基",
+          "x": 1434,
+          "y": 788,
+          "width": 46,
+          "height": 153,
+          "properties": [],
+          "visible": true,
+          "rotation": 0
+        },
+        {
+          "id": 41,
+          "type": "sight",
+          "name": "侧门隔墙",
+          "x": 1540,
+          "y": 451,
+          "width": 132,
+          "height": 460,
+          "properties": [],
+          "visible": true,
+          "rotation": 0
+        },
+        {
+          "id": 42,
+          "type": "art",
+          "name": "隔墙内侧木地板",
+          "x": 1510,
+          "y": 680,
+          "width": 162,
+          "height": 262.95652173913044,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "woodFloor",
+              "type": "string"
+            },
+            {
+              "name": "depth",
+              "value": 4,
+              "type": "float"
+            },
+            {
+              "name": "shadow",
+              "value": "none",
+              "type": "string"
+            }
+          ],
+          "visible": true,
+          "rotation": 0
         }
       ]
     },

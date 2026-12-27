@@ -49,6 +49,23 @@ export class TownScene extends Phaser.Scene {
     const interaction = new InteractionSystem(area, movement)
     const pack = this.assets.enter(this, area)
     const world = scenery(this, area, movement.position, pack)
+    if (import.meta.env.DEV && area.key.startsWith('r02-')) {
+      const images = this.children.list.filter((s): s is Phaser.GameObjects.Image =>
+        s instanceof Phaser.GameObjects.Image)
+      const apply = (on: boolean) => {
+        for (const sprite of images) {
+          if (sprite.name.startsWith('sun-') || sprite.name.endsWith('-lit')) sprite.setVisible(on)
+          if (sprite.name.endsWith('-base')) sprite.setVisible(!on)
+        }
+      }
+      let lit = true
+      apply(lit)
+      const toggle = (e: KeyboardEvent) => {
+        if (e.code === 'KeyL' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) apply(lit = !lit)
+      }
+      window.addEventListener('keydown', toggle)
+      this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => window.removeEventListener('keydown', toggle))
+    }
     const camera = new CameraController(this, area, movement.position)
     this.player.attach(this, movement.position, area.player, spawn.face)
 

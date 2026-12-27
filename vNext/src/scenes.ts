@@ -117,10 +117,14 @@ for (const [id, name, scale] of [
       steam: { file: '/inn/kitchen.png', crop: [790, 123, 43, 77] },
       wing: { file: '/inn/structure/wing.png', crop: [0, 0, 413, 1903] },
       paving: { file: '/inn/ground/yard-paving.png' },
-      'chicken-front': { file: '/inn/props/chicken-pen.png', crop: [0, 326, 736, 94] },
-      'rabbit-front': { file: '/inn/props/rabbit-pen.png', crop: [0, 313, 729, 88] },
-      chicken: { file: '/inn/props/chicken-pen.png' },
-      rabbit: { file: '/inn/props/rabbit-pen.png' },
+      leanTo: { file: '/inn/structure/lean-to.png' },
+      penRail: { file: '/inn/structure/lean-to.png', crop: [0, 817, 1562, 190] },
+      joint: { file: '/inn/yard.png', crop: [165, 84, 28, 222] },
+      backPaving: { file: '/inn/yard.png', crop: [1200, 310, 232, 90] },
+      apron: { file: '/inn/yard.png', crop: [1194, 399, 232, 160] },
+      laundry: { file: '/inn/structure/wash-line.png', crop: [145, 120, 960, 1000] },
+      woodFloor: { file: '/inn/men.png', crop: [1120, 530, 162, 263] },
+      eastWall: { file: '/inn/structure/east-wall.png' },
       sideDoor: { file: '/inn/structure/passage.png' },
       tea: { file: furniture, crop: [110, 641, 560, 312] },
     },
@@ -129,6 +133,24 @@ for (const [id, name, scale] of [
 // This room is deliberately outside public/. Neither its files nor the test shortcut ship.
 // Node tests have no Vite environment and check the full development catalog.
 if (import.meta.env?.DEV ?? true) {
+  for (const k of ['a', 'b']) {
+    const root = '/test-scenes/r02/'
+    const frames = ['bed-' + k, 'sun-' + k, 'rail', 'chest', 'table', 'stool',
+      'bed-shade', 'chest-shade', 'table-shade', 'stool-shade', k === 'a' ? 'sew' : 'tea']
+    definitions.push({
+      id: 'r02-' + k,
+      name: k === 'a' ? '住宅 A · 窗下做活' : '住宅 B · 中央待客',
+      map: root + k + '.tmj',
+      camera: { width: 1672, height: 941, offsetY: 115 },
+      player: { scale: 1, stepLength: 156 },
+
+      frames: Object.fromEntries(frames.flatMap(n => {
+        const names = k === 'a' && ['table', 'sew', 'stool'].includes(n)
+          ? [n, n + '-base', n + '-lit'] : [n]
+        return names.map(name => [name, { file: root + name.replace(/-base$/, '') + '.png' }])
+      })),
+    })
+  }
   definitions.push({
     id: 'practice-room',
     name: '场景测试 · 室内',

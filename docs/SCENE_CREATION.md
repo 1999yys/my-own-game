@@ -137,10 +137,18 @@ npm.cmd run test:visual
 
 ### 门和出生点
 
-在两端分别建 door 与 anchor，设置独立 uid、stand、相同 connection、对端 to 和 entry。落点用 entry 类型并设置对应 uid 和进入后的 face。门前站位与落点可以不同。C15 可对照 kitchen 和 men。进入同一私室的所有门都应 private=true，退出门保持开放。普通模式测试敲门，F3 进入后关闭调试再测试离开。历史 C11 已废弃，C08 仅为后续特殊木门保留编号。
+在两端分别建 door 与 anchor，设置独立 uid、stand、相同 connection、对端 to 和 entry。落点用 entry 类型并设置对应 uid 和进入后的 face。门前站位与落点可以不同。C15 可对照 kitchen 和 men。进入同一私室的所有门都应 private=true，退出门保持开放。普通模式测试敲门，F3 进入后关闭调试再测试离开。历史 C11 已废弃，C08 仅走二楼特殊木门。
 
 ### 资源与检查
 
-`public/inn/structure` 放侧楼与双向共用门框，`props` 放分离畜栏，`ground` 放取自原院地面的局部修补层。整张底图保持不变。图集裁框在 scenes.ts，既有资源按需加载并沿用两场景缓存。
+`public/inn/structure` 放西翼、厨房东墙、组合棚和晾洗架，`props` 保留旧畜栏原图，`ground` 放取自原院地面的局部修补层。整张底图保持不变。图集裁框在 scenes.ts，既有资源按需加载并沿用两场景缓存。
 
 F3 后按 P 循环切换基础、对象与入口 ID、设施锚点与视线墙。H 隐藏辅助图形，G 测试围坐和练功，V 改变朝向。普通模式关闭辅助显示。`npm test` 检查全部登记场景的落点、站位与双向门，设施测试用内存副本移动后院各层，另测错误引用、区域与权限。开发服务启动后运行 `npm run test:journey`、`npm run test:inn`、`npm run test:scenes`、`node tests/house-stress.mjs` 和 `npm run test:visual`。最后核对 1366、1920、2560 三种宽度与真实交互。
+
+### 组合设施与建筑验收
+
+遵守[场景规范 v1.1 第十四至十六章](standards/场景开发与美术资源制作规范.md)。先画布局、定尺度和活动路线，检查墙角封闭、门的承重和家具方向。按房间用途选中央、侧向、前景和分区布局。复用素材时保留使用习惯差异。
+
+yard.tmj 的「东墙饲养棚」共用一组 offsetx / offsety。移动整层会同步棚顶、围栏、碰撞、视线、动物和喂食点。主设施沿用层 owner 指向 hens。第二个 inspect（rabbits）用 Tiled 对象属性 owner 指向自身，它的站位、活动区、喂食点及附属碰撞也引用同一对象。两个 run、feed 因归属不同可同名。改子栏时只移动对应局部坐标，保持脚底在前栏内、人物站在对应栏前。旧地面修补固定在基础层。晾洗区独立成层。厨房 eastWall 使用侧向剖面，门内地板取自男寝原图。
+
+启动后执行 node tests/structure.mjs 检查 C03、C04、C15、私人权限、喂食、晾洗、F3 和三档截图。结合 tests/journey.mjs 检查生活动作。默认参考图保留在原处，新截图写入 artifacts/structure。

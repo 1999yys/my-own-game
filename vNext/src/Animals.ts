@@ -47,9 +47,11 @@ export class Animals {
         a.y = Math.min(b.y + b.height, p.feed.y + i * 3)
         a.next = this.elapsed + 0.6
       } else if (this.elapsed > a.next) {
-        a.x = b.x + ((i + Math.random()) * b.width) / p.frames.length
+        const lane = b.width / p.frames.length
+        const inset = Math.min(lane * 0.4, p.size * 0.3)
+        a.x = b.x + i * lane + inset + Math.random() * (lane - 2 * inset)
         a.y = b.y + Math.random() * b.height
-        if (close) a.x = b.x + Math.random() * b.width * 0.4
+        if (close) a.y = b.y + Math.random() * b.height * 0.4
         a.next = this.elapsed + 2 + Math.random() * 3
       }
       const dx = a.x - s.x,

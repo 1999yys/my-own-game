@@ -262,7 +262,8 @@ export class MapLoader {
       const x = l.offsetx ?? 0,
         y = l.offsety ?? 0
       if (root === undefined) {
-        if (x || y) throw new Error('对象层偏移需要 owner')
+        if (x || y || l.objects?.some((o) => prop(o, 'owner') !== undefined))
+          throw new Error('对象层偏移或子物件需要 owner')
         return l.objects ?? []
       }
       const item = l.objects?.find((o) => o.id === root)
@@ -272,7 +273,20 @@ export class MapLoader {
       if (groups.has(uid)) throw new Error('重复的对象 ID ' + uid)
       groups.set(uid, { x, y })
       return l.objects!.map((o) => {
-        owners.set(o.id, uid)
+        // A shared building can contain several independently operated facilities.
+        const child = prop(o, 'owner')
+        let owner = uid
+        if (child !== undefined) {
+          const local = l.objects!.find((part) => part.id === child)
+          if (!local || local.type !== 'inspect' || prop(local, 'owner') !== child)
+            throw new Error('无效的同层 owner ' + child)
+          owner = text(local, 'uid')
+          if (o.id === child) {
+            if (groups.has(owner)) throw new Error('重复的对象 ID ' + owner)
+            groups.set(owner, { x, y })
+          }
+        }
+        owners.set(o.id, owner)
         return {
           ...o,
           x: o.x + x,

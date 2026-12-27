@@ -90,11 +90,11 @@ try {
   await p.getByText(/无人应答/).waitFor()
   await go(1399, 819, '女寝')
   await p.getByText(/无人应答/).waitFor()
-  await walk(964, 372, 5100)
-  await walk(1240, 410, 1500)
+  await walk(1380, 415, 5100)
+  await walk(1570, 424, 1500)
   await pair('feed')
-  await go(1507, 410, '晾衣架')
-  await walk(1390, 399, 800)
+  await go(1570, 620, '晾衣架')
+  await walk(1230, 386, 800)
   await pair('chop')
   await go(1335, 220, '木梯')
   await hall()
@@ -146,15 +146,15 @@ try {
   await pair('sit')
   await key('h')
   await walk(721, 620, 800)
-  await activity(1390, 400, 'chop')
+  await activity(1230, 386, 'chop')
   await cancel()
-  await activity(954, 383, 'feed')
+  await activity(1380, 415, 'feed')
   await wait(850)
   await key('h')
   await shot('hen')
   await key('h')
   await cancel()
-  await activity(1240, 410, 'feed')
+  await activity(1570, 424, 'feed')
   await wait(850)
   await key('h')
   await shot('rabbit')
@@ -187,7 +187,7 @@ try {
   for (const [x, y] of [
     [963, 561],
     [992, 808],
-    [1490, 570],
+    [1421, 620],
   ]) {
     await activity(x, y, 'watch')
     await wait(310)
@@ -198,7 +198,7 @@ try {
   }
   await p.mouse.click(808, 542)
   await p.mouse.click(488, 531)
-  await activity(1392, 413, 'chop')
+  await activity(1230, 386, 'chop')
   await cancel()
   await activity(819, 529, 'water')
   await door(237, 224, '厨房', '厨房')
