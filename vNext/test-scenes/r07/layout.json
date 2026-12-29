@@ -1,0 +1,1161 @@
+{
+  "units": "1600x900 px, xy right down, solid xyxy. Art left = bottom.x - floor(width/2), top = bottom.y - height. Parent desk relative offsets. Door and main union. Bed visual origin +12 below ground.",
+  "rooms": {
+    "farm": {
+      "activity": [
+        [
+          925,
+          723
+        ],
+        [
+          926,
+          575
+        ],
+        [
+          1058,
+          554
+        ],
+        [
+          1172,
+          547
+        ],
+        [
+          997,
+          591
+        ],
+        [
+          779,
+          586
+        ],
+        [
+          618,
+          698
+        ],
+        [
+          454,
+          698
+        ]
+      ],
+      "activityMargin": 17.673400673400693,
+      "base": "farm-empty.png",
+      "main": [
+        311,
+        419,
+        1289,
+        768
+      ],
+      "posts": [
+        [
+          511,
+          418,
+          579,
+          436
+        ],
+        [
+          1015,
+          418,
+          1083,
+          436
+        ]
+      ],
+      "door": [
+        684,
+        732,
+        894,
+        812
+      ],
+      "spawn": [
+        790,
+        792
+      ],
+      "objects": [
+        {
+          "id": "rail",
+          "file": "../../test-scenes/r02/rail.png",
+          "size": [
+            180,
+            150
+          ],
+          "bottom": [
+            1169,
+            322
+          ],
+          "solid": null,
+          "stand": null,
+          "parent": null
+        },
+        {
+          "id": "bed-a",
+          "file": "../../test-scenes/r02/bed-a.png",
+          "size": [
+            246,
+            164
+          ],
+          "bottom": [
+            454,
+            659
+          ],
+          "solid": [
+            338.0,
+            574,
+            570.0,
+            647
+          ],
+          "stand": [
+            454,
+            698
+          ],
+          "parent": null,
+          "route": [
+            [
+              790,
+              792
+            ],
+            [
+              790,
+              746
+            ],
+            [
+              613,
+              709
+            ],
+            [
+              454,
+              698
+            ]
+          ],
+          "minMargin": 6.04
+        },
+        {
+          "id": "desk",
+          "file": "../../test-scenes/r02/table.png",
+          "size": [
+            134,
+            100
+          ],
+          "bottom": [
+            790,
+            482
+          ],
+          "solid": [
+            723.0,
+            450,
+            857.0,
+            482
+          ],
+          "stand": [
+            893,
+            482
+          ],
+          "parent": null,
+          "route": [
+            [
+              790,
+              792
+            ],
+            [
+              790,
+              746
+            ],
+            [
+              903,
+              622
+            ],
+            [
+              893,
+              482
+            ]
+          ],
+          "minMargin": 6.04
+        },
+        {
+          "id": "sew",
+          "file": "../../test-scenes/r02/sew.png",
+          "size": [
+            110,
+            60
+          ],
+          "bottom": [
+            790,
+            412
+          ],
+          "solid": null,
+          "stand": [
+            893,
+            482
+          ],
+          "parent": "desk",
+          "localBottom": [
+            0,
+            -70
+          ],
+          "halfWidth": 43
+        },
+        {
+          "id": "work",
+          "file": "../../test-scenes/r02/stool.png",
+          "size": [
+            59,
+            60
+          ],
+          "bottom": [
+            779,
+            540
+          ],
+          "solid": [
+            749.5,
+            520,
+            808.5,
+            540
+          ],
+          "stand": [
+            779,
+            586
+          ],
+          "parent": null,
+          "route": [
+            [
+              790,
+              792
+            ],
+            [
+              790,
+              746
+            ],
+            [
+              779,
+              586
+            ]
+          ],
+          "minMargin": 6.04,
+          "seat": [
+            779,
+            489
+          ]
+        },
+        {
+          "id": "chest",
+          "file": "../../test-scenes/r02/chest.png",
+          "size": [
+            145,
+            95
+          ],
+          "bottom": [
+            1172,
+            492
+          ],
+          "solid": [
+            1100.0,
+            450,
+            1244.0,
+            492
+          ],
+          "stand": [
+            1172,
+            547
+          ],
+          "parent": null,
+          "route": [
+            [
+              790,
+              792
+            ],
+            [
+              790,
+              746
+            ],
+            [
+              1020,
+              594
+            ],
+            [
+              1172,
+              547
+            ]
+          ],
+          "minMargin": 6.04
+        },
+        {
+          "id": "dress",
+          "file": "../../test-scenes/r02/stool.png",
+          "size": [
+            59,
+            60
+          ],
+          "bottom": [
+            1058,
+            508
+          ],
+          "solid": [
+            1028.5,
+            488,
+            1087.5,
+            508
+          ],
+          "stand": [
+            1058,
+            554
+          ],
+          "parent": null,
+          "route": [
+            [
+              790,
+              792
+            ],
+            [
+              790,
+              746
+            ],
+            [
+              968,
+              608
+            ],
+            [
+              1058,
+              554
+            ]
+          ],
+          "minMargin": 6.04,
+          "seat": [
+            1058,
+            457
+          ]
+        },
+        {
+          "id": "bucket",
+          "file": "assets/bucket.png",
+          "size": [
+            52,
+            75
+          ],
+          "bottom": [
+            976,
+            727
+          ],
+          "solid": [
+            955.0,
+            704,
+            997.0,
+            727
+          ],
+          "stand": [
+            925,
+            723
+          ],
+          "parent": null,
+          "route": [
+            [
+              790,
+              792
+            ],
+            [
+              790,
+              746
+            ],
+            [
+              925,
+              723
+            ]
+          ],
+          "minMargin": 6.04
+        }
+      ],
+      "scaleFeet": [
+        925,
+        723
+      ],
+      "routePairs": 42
+    },
+    "scholar": {
+      "activity": [
+        [
+          397,
+          522
+        ],
+        [
+          526,
+          568
+        ],
+        [
+          667,
+          604
+        ]
+      ],
+      "activityMargin": 18.712328767123267,
+      "base": "../../test-scenes/r02/room.png",
+      "main": [
+        269,
+        419,
+        1331,
+        775
+      ],
+      "posts": [
+        [
+          500,
+          418,
+          534,
+          425
+        ],
+        [
+          992,
+          418,
+          1026,
+          425
+        ]
+      ],
+      "door": [
+        684,
+        732,
+        894,
+        812
+      ],
+      "spawn": [
+        790,
+        792
+      ],
+      "objects": [
+        {
+          "id": "shelf",
+          "file": "assets/shelf.png",
+          "size": [
+            178,
+            196
+          ],
+          "bottom": [
+            397,
+            469
+          ],
+          "solid": [
+            317.5,
+            429,
+            476.5,
+            469
+          ],
+          "stand": [
+            397,
+            522
+          ],
+          "parent": null,
+          "route": [
+            [
+              790,
+              792
+            ],
+            [
+              790,
+              746
+            ],
+            [
+              564,
+              598
+            ],
+            [
+              397,
+              522
+            ]
+          ],
+          "minMargin": 8.0
+        },
+        {
+          "id": "desk",
+          "file": "../../test-scenes/r02/table.png",
+          "size": [
+            134,
+            100
+          ],
+          "bottom": [
+            667,
+            493
+          ],
+          "solid": [
+            600.0,
+            461,
+            734.0,
+            493
+          ],
+          "stand": [
+            770,
+            493
+          ],
+          "parent": null,
+          "route": [
+            [
+              790,
+              792
+            ],
+            [
+              790,
+              746
+            ],
+            [
+              770,
+              493
+            ]
+          ],
+          "minMargin": 8.0
+        },
+        {
+          "id": "pot",
+          "file": "assets/pot.png",
+          "size": [
+            21,
+            44
+          ],
+          "bottom": [
+            619,
+            415
+          ],
+          "solid": null,
+          "stand": [
+            770,
+            493
+          ],
+          "parent": "desk",
+          "localBottom": [
+            -48,
+            -78
+          ],
+          "halfWidth": 10.5
+        },
+        {
+          "id": "ink",
+          "file": "assets/ink.png",
+          "size": [
+            17,
+            12
+          ],
+          "bottom": [
+            638,
+            416
+          ],
+          "solid": null,
+          "stand": [
+            770,
+            493
+          ],
+          "parent": "desk",
+          "localBottom": [
+            -29,
+            -77
+          ],
+          "halfWidth": 8.5
+        },
+        {
+          "id": "book",
+          "file": "assets/book.png",
+          "size": [
+            21,
+            20
+          ],
+          "bottom": [
+            712,
+            417
+          ],
+          "solid": null,
+          "stand": [
+            770,
+            493
+          ],
+          "parent": "desk",
+          "localBottom": [
+            45,
+            -76
+          ],
+          "halfWidth": 10.5
+        },
+        {
+          "id": "page",
+          "file": "assets/page.png",
+          "size": [
+            54,
+            26
+          ],
+          "bottom": [
+            674,
+            421
+          ],
+          "solid": null,
+          "stand": [
+            770,
+            493
+          ],
+          "parent": "desk",
+          "localBottom": [
+            7,
+            -72
+          ],
+          "halfWidth": 27.0
+        },
+        {
+          "id": "work",
+          "file": "../../test-scenes/r02/stool.png",
+          "size": [
+            59,
+            60
+          ],
+          "bottom": [
+            667,
+            558
+          ],
+          "solid": [
+            637.5,
+            538,
+            696.5,
+            558
+          ],
+          "stand": [
+            667,
+            604
+          ],
+          "parent": null,
+          "route": [
+            [
+              790,
+              792
+            ],
+            [
+              790,
+              746
+            ],
+            [
+              667,
+              604
+            ]
+          ],
+          "minMargin": 8.0,
+          "seat": [
+            667,
+            507
+          ]
+        },
+        {
+          "id": "bed-ab",
+          "file": "assets/bed-ab.png",
+          "size": [
+            246,
+            164
+          ],
+          "bottom": [
+            1184,
+            506
+          ],
+          "solid": [
+            1068.0,
+            421,
+            1300.0,
+            494
+          ],
+          "stand": [
+            1184,
+            545
+          ],
+          "parent": null,
+          "route": [
+            [
+              790,
+              792
+            ],
+            [
+              790,
+              746
+            ],
+            [
+              980,
+              619
+            ],
+            [
+              1184,
+              545
+            ]
+          ],
+          "minMargin": 8.0
+        },
+        {
+          "id": "chest",
+          "file": "../../test-scenes/r02/chest.png",
+          "size": [
+            145,
+            95
+          ],
+          "bottom": [
+            410,
+            699
+          ],
+          "solid": [
+            338.0,
+            657,
+            482.0,
+            699
+          ],
+          "stand": [
+            410,
+            754
+          ],
+          "parent": null,
+          "route": [
+            [
+              790,
+              792
+            ],
+            [
+              790,
+              746
+            ],
+            [
+              620,
+              750
+            ],
+            [
+              410,
+              754
+            ]
+          ],
+          "minMargin": 8.0
+        }
+      ],
+      "scaleFeet": [
+        667,
+        604
+      ],
+      "routePairs": 30
+    },
+    "merchant": {
+      "activity": [
+        [
+          982,
+          741
+        ],
+        [
+          1172,
+          733
+        ],
+        [
+          907,
+          746
+        ],
+        [
+          601,
+          710
+        ],
+        [
+          363,
+          710
+        ]
+      ],
+      "activityMargin": 17.0,
+      "base": "../../test-scenes/r02/room.png",
+      "main": [
+        269,
+        419,
+        1331,
+        775
+      ],
+      "posts": [
+        [
+          500,
+          418,
+          534,
+          425
+        ],
+        [
+          992,
+          418,
+          1026,
+          425
+        ]
+      ],
+      "door": [
+        684,
+        732,
+        894,
+        812
+      ],
+      "spawn": [
+        790,
+        792
+      ],
+      "objects": [
+        {
+          "id": "chest",
+          "file": "../../test-scenes/r02/chest.png",
+          "size": [
+            145,
+            95
+          ],
+          "bottom": [
+            398,
+            475
+          ],
+          "solid": [
+            326.0,
+            433,
+            470.0,
+            475
+          ],
+          "stand": [
+            398,
+            530
+          ],
+          "parent": null,
+          "route": [
+            [
+              790,
+              792
+            ],
+            [
+              790,
+              746
+            ],
+            [
+              681,
+              689
+            ],
+            [
+              680,
+              537
+            ],
+            [
+              398,
+              530
+            ]
+          ],
+          "minMargin": 8.0
+        },
+        {
+          "id": "bed-b",
+          "file": "../../test-scenes/r02/bed-b.png",
+          "size": [
+            246,
+            164
+          ],
+          "bottom": [
+            1185,
+            506
+          ],
+          "solid": [
+            1069.0,
+            421,
+            1301.0,
+            494
+          ],
+          "stand": [
+            1185,
+            545
+          ],
+          "parent": null,
+          "route": [
+            [
+              790,
+              792
+            ],
+            [
+              790,
+              746
+            ],
+            [
+              864,
+              708
+            ],
+            [
+              864,
+              562
+            ],
+            [
+              1185,
+              545
+            ]
+          ],
+          "minMargin": 8.0
+        },
+        {
+          "id": "desk",
+          "file": "../r02-c1/assets/table-b.png",
+          "size": [
+            136,
+            97
+          ],
+          "bottom": [
+            482,
+            661
+          ],
+          "solid": [
+            414.0,
+            629,
+            550.0,
+            661
+          ],
+          "stand": [
+            482,
+            711
+          ],
+          "parent": null,
+          "route": [
+            [
+              790,
+              792
+            ],
+            [
+              790,
+              746
+            ],
+            [
+              661,
+              719
+            ],
+            [
+              482,
+              711
+            ]
+          ],
+          "minMargin": 8.0
+        },
+        {
+          "id": "west",
+          "file": "../r02-c1/assets/stool-b.png",
+          "size": [
+            64,
+            59
+          ],
+          "bottom": [
+            363,
+            664
+          ],
+          "solid": [
+            331.0,
+            644,
+            395.0,
+            664
+          ],
+          "stand": [
+            363,
+            710
+          ],
+          "parent": null,
+          "route": [
+            [
+              790,
+              792
+            ],
+            [
+              790,
+              746
+            ],
+            [
+              657,
+              743
+            ],
+            [
+              363,
+              710
+            ]
+          ],
+          "minMargin": 8.0,
+          "seat": [
+            363,
+            614
+          ]
+        },
+        {
+          "id": "east",
+          "file": "../r02-c1/assets/stool-b.png",
+          "size": [
+            64,
+            59
+          ],
+          "bottom": [
+            601,
+            664
+          ],
+          "solid": [
+            569.0,
+            644,
+            633.0,
+            664
+          ],
+          "stand": [
+            601,
+            710
+          ],
+          "parent": null,
+          "route": [
+            [
+              790,
+              792
+            ],
+            [
+              790,
+              746
+            ],
+            [
+              601,
+              710
+            ]
+          ],
+          "minMargin": 8.0,
+          "seat": [
+            601,
+            614
+          ]
+        },
+        {
+          "id": "ledger",
+          "file": "assets/ledger.png",
+          "size": [
+            41,
+            23
+          ],
+          "bottom": [
+            448,
+            587
+          ],
+          "solid": null,
+          "stand": [
+            482,
+            711
+          ],
+          "parent": "desk",
+          "localBottom": [
+            -34,
+            -74
+          ],
+          "halfWidth": 20.5
+        },
+        {
+          "id": "abacus",
+          "file": "assets/abacus.png",
+          "size": [
+            62,
+            27
+          ],
+          "bottom": [
+            513,
+            589
+          ],
+          "solid": null,
+          "stand": [
+            482,
+            711
+          ],
+          "parent": "desk",
+          "localBottom": [
+            31,
+            -72
+          ],
+          "halfWidth": 31.0
+        },
+        {
+          "id": "coins",
+          "file": "assets/coins.png",
+          "size": [
+            12,
+            8
+          ],
+          "bottom": [
+            475,
+            587
+          ],
+          "solid": null,
+          "stand": [
+            482,
+            711
+          ],
+          "parent": "desk",
+          "localBottom": [
+            -7,
+            -74
+          ],
+          "halfWidth": 6.0
+        },
+        {
+          "id": "crates",
+          "file": "assets/crates.png",
+          "size": [
+            210,
+            162
+          ],
+          "bottom": [
+            1172,
+            685
+          ],
+          "solid": [
+            1073.5,
+            620,
+            1270.5,
+            685
+          ],
+          "stand": [
+            1172,
+            733
+          ],
+          "parent": null,
+          "route": [
+            [
+              790,
+              792
+            ],
+            [
+              790,
+              746
+            ],
+            [
+              908,
+              742
+            ],
+            [
+              1172,
+              733
+            ]
+          ],
+          "minMargin": 8.0
+        },
+        {
+          "id": "bale",
+          "file": "assets/bale.png",
+          "size": [
+            132,
+            93
+          ],
+          "bottom": [
+            982,
+            694
+          ],
+          "solid": [
+            921.0,
+            654,
+            1043.0,
+            694
+          ],
+          "stand": [
+            982,
+            741
+          ],
+          "parent": null,
+          "route": [
+            [
+              790,
+              792
+            ],
+            [
+              790,
+              746
+            ],
+            [
+              906,
+              746
+            ],
+            [
+              982,
+              741
+            ]
+          ],
+          "minMargin": 8.0
+        }
+      ],
+      "scaleFeet": [
+        1172,
+        733
+      ],
+      "routePairs": 56
+    }
+  }
+}

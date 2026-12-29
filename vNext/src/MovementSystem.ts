@@ -14,6 +14,7 @@ export class MovementSystem {
   constructor(
     private readonly area: Area,
     spawn = area.spawn,
+    private readonly detour?: (from: Point, to: Point) => Point[] | undefined,
   ) {
     this.position = { x: spawn.x, y: spawn.y }
     if (!this.free(spawn)) throw new Error(area.key + ' spawn 被遮挡')
@@ -21,6 +22,7 @@ export class MovementSystem {
       if (!this.free(p)) throw new Error(area.key + '/' + id + ' 入口被遮挡')
     for (const t of area.targets)
       if (t.stands.some((p) => !this.free(p))) throw new Error(area.key + '/' + t.uid + ' 站位被遮挡')
+    if (detour) return
     const xs: number[] = [],
       ys: number[] = []
     for (const r of [...area.floors, ...area.walls]) {
@@ -100,6 +102,12 @@ export class MovementSystem {
     const start = this.position
     if (this.clear(start, end)) {
       this.route = [end]
+      return true
+    }
+    if (this.detour) {
+      const path = this.detour(start, end)
+      if (!path?.length) return false
+      this.route = path
       return true
     }
     const nodes = [...this.corners, end]

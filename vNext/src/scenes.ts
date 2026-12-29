@@ -1,3 +1,4 @@
+import homes from '../test-scenes/r07/catalog.json'
 import { teaSet } from './assets/tea'
 import { frames as seatFrames } from '../test-scenes/r02/e1/layout'
 // Paths are relative to the Vite site root. Keep scene identity independent of display text.
@@ -135,6 +136,14 @@ for (const [id, name, scale] of [
 // This room is deliberately outside public/. Neither its files nor the test shortcut ship.
 // Node tests have no Vite environment and check the full development catalog.
 if (import.meta.env?.DEV ?? true) {
+  const { fruit, crates, plants, bench } = streetFrames
+  definitions.push({
+    id: 'r08-road', name: 'R08 · 连续街道 A–C', map: '/test-scenes/r08/street.tmj',
+    frames: { fruit, crates, plants, bench },
+  })
+  for (const {id,name,map,frames,effects} of homes) definitions.push({
+    id,name,map,frames,effects:effects.neutral?{neutral:effects.neutral}:{},camera:{width:1600,height:900,offsetY:115},player:{scale:1,stepLength:156}
+  })
   definitions.push({
     id: 'r04-mills',
     name: 'R04 · 河岸双磨',
@@ -168,6 +177,7 @@ if (import.meta.env?.DEV ?? true) {
       })),
     })
     const original = definitions.at(-1)!
+    if (k === 'b') definitions.push({...original,id:'r02-home',effects:{sew:{file:root+'sew.png'}},name:'R06 · 我的住宅',map:'/test-scenes/r05/b.tmj'})
     definitions.push({
       ...original,
       id: 'r02-compact-' + k,

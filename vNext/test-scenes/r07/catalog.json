@@ -1,0 +1,214 @@
+[
+  {
+    "effects": {
+      "neutral": {
+        "file": "/test-scenes/r02/sew.png"
+      }
+    },
+    "id": "r07-farm",
+    "name": "R07 · 贫苦农户",
+    "map": "/test-scenes/r07/farm.tmj",
+    "frames": {
+      "sun": {
+        "file": "/test-scenes/r07/farm-sun.png"
+      },
+      "contact": {
+        "file": "/test-scenes/r07/farm-contact.png"
+      },
+      "rail": {
+        "file": "/test-scenes/r02/rail.png"
+      },
+      "bed-a": {
+        "file": "/test-scenes/r02/bed-a.png"
+      },
+      "desk": {
+        "file": "/test-scenes/r07/farm-desk.png"
+      },
+      "sew": {
+        "file": "/test-scenes/r07/farm-sew.png"
+      },
+      "work": {
+        "file": "/test-scenes/r07/farm-work.png"
+      },
+      "chest": {
+        "file": "/test-scenes/r02/chest.png"
+      },
+      "dress": {
+        "file": "/test-scenes/r02/stool.png"
+      },
+      "bucket": {
+        "file": "/test-scenes/r07/assets/bucket.png"
+      }
+    },
+    "item": "sew",
+    "small": [
+      {
+        "id": "sew",
+        "name": "针线篮",
+        "half": 43,
+        "offset": [
+          0,
+          -70
+        ]
+      }
+    ]
+  },
+  {
+    "effects": {
+      "neutral": {
+        "file": "/test-scenes/r07/assets/book.png"
+      }
+    },
+    "id": "r07-scholar",
+    "name": "R07 · 清寒读书人",
+    "map": "/test-scenes/r07/scholar.tmj",
+    "frames": {
+      "sun": {
+        "file": "/test-scenes/r07/scholar-sun.png"
+      },
+      "contact": {
+        "file": "/test-scenes/r07/scholar-contact.png"
+      },
+      "shelf": {
+        "file": "/test-scenes/r07/assets/shelf.png"
+      },
+      "desk": {
+        "file": "/test-scenes/r07/scholar-desk.png"
+      },
+      "pot": {
+        "file": "/test-scenes/r07/scholar-pot.png"
+      },
+      "ink": {
+        "file": "/test-scenes/r07/scholar-ink.png"
+      },
+      "book": {
+        "file": "/test-scenes/r07/scholar-book.png"
+      },
+      "page": {
+        "file": "/test-scenes/r07/scholar-page.png"
+      },
+      "work": {
+        "file": "/test-scenes/r07/scholar-work.png"
+      },
+      "bed-ab": {
+        "file": "/test-scenes/r07/assets/bed-ab.png"
+      },
+      "chest": {
+        "file": "/test-scenes/r02/chest.png"
+      }
+    },
+    "item": "book",
+    "small": [
+      {
+        "id": "pot",
+        "name": "笔筒",
+        "half": 10.5,
+        "offset": [
+          -48,
+          -78
+        ]
+      },
+      {
+        "id": "ink",
+        "name": "砚台",
+        "half": 8.5,
+        "offset": [
+          -29,
+          -77
+        ]
+      },
+      {
+        "id": "book",
+        "name": "蓝册",
+        "half": 10.5,
+        "offset": [
+          45,
+          -76
+        ]
+      },
+      {
+        "id": "page",
+        "name": "纸笔",
+        "half": 27,
+        "offset": [
+          7,
+          -72
+        ]
+      }
+    ]
+  },
+  {
+    "effects": {},
+    "id": "r07-merchant",
+    "name": "R07 · 普通商人",
+    "map": "/test-scenes/r07/merchant.tmj",
+    "frames": {
+      "sun": {
+        "file": "/test-scenes/r07/merchant-sun.png"
+      },
+      "contact": {
+        "file": "/test-scenes/r07/merchant-contact.png"
+      },
+      "chest": {
+        "file": "/test-scenes/r02/chest.png"
+      },
+      "bed-b": {
+        "file": "/test-scenes/r02/bed-b.png"
+      },
+      "desk": {
+        "file": "/test-scenes/r07/table-b.png"
+      },
+      "west": {
+        "file": "/test-scenes/r07/stool-b.png"
+      },
+      "east": {
+        "file": "/test-scenes/r07/stool-b.png"
+      },
+      "ledger": {
+        "file": "/test-scenes/r07/assets/ledger.png"
+      },
+      "abacus": {
+        "file": "/test-scenes/r07/assets/abacus.png"
+      },
+      "coins": {
+        "file": "/test-scenes/r07/assets/coins.png"
+      },
+      "crates": {
+        "file": "/test-scenes/r07/assets/crates.png"
+      },
+      "bale": {
+        "file": "/test-scenes/r07/assets/bale.png"
+      }
+    },
+    "item": "ledger",
+    "small": [
+      {
+        "id": "ledger",
+        "name": "账册",
+        "half": 20.5,
+        "offset": [
+          -34,
+          -74
+        ]
+      },
+      {
+        "id": "abacus",
+        "name": "算盘",
+        "half": 31,
+        "offset": [
+          31,
+          -72
+        ]
+      },
+      {
+        "id": "coins",
+        "name": "铜钱",
+        "half": 6,
+        "offset": [
+          -7,
+          -74
+        ]
+      }
+    ]
+  }
+]

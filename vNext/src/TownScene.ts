@@ -1,3 +1,6 @@
+import { road } from '../test-scenes/r08/road'
+import { visit } from '../test-scenes/r07/visit'
+import { home } from '../test-scenes/r06/home'
 import { seatLab } from '../test-scenes/r02/e1/SeatLab'
 import { mountRoof, preloadRoof, corridor } from './roof/View'
 import { Life } from './Life'
@@ -43,13 +46,18 @@ export class TownScene extends Phaser.Scene {
     }
   }
   private mount(area: Area, entry: string) {
+    const lab = import.meta.env.DEV ? (area.key === 'r02-home' ? home(this,area) : visit(this,area)) : undefined
+    const source = area
+    if (lab) area = lab.area
     const spawn = area.entries.get(entry)
     if (!spawn) throw new Error('缺少入口 ' + area.key + '/' + entry)
     if (area.key === 'roof') return mountRoof(this, area, this.assets.enter(this, area).ground)
-    const movement = new MovementSystem(area, spawn)
+    const street = import.meta.env.DEV && area.key === 'r08-road' ? road(this, area) : undefined
+    if (street) area = street.area
+    const movement = street?.movement ?? new MovementSystem(area, spawn)
     const interaction = new InteractionSystem(area, movement)
-    const pack = this.assets.enter(this, area)
-    const world = scenery(this, area, movement.position, pack)
+    const pack = this.assets.enter(this, source, !!street)
+    const world = street?.mount(pack) ?? scenery(this, area, movement.position, pack)
     if (import.meta.env.DEV && area.key.startsWith('r02-')) {
       const images = this.children.list.filter((s): s is Phaser.GameObjects.Image =>
         s instanceof Phaser.GameObjects.Image)
@@ -73,6 +81,7 @@ export class TownScene extends Phaser.Scene {
     const preview = import.meta.env.DEV && area.key.startsWith('r02-e1-')
       ? seatLab(this, area, pack.pages, walker)
       : undefined
+    const room = lab?.mount(movement,pack.pages,interaction)
     let seated = false
     let approachingSeat = false
     let leaving = false
@@ -84,6 +93,8 @@ export class TownScene extends Phaser.Scene {
     const night = corridor(this, area)
     const use = () => {
       const target = interaction.nearby()
+      if (room?.use()) return
+      if (room && target) interaction.release()
       if (leaving || !target) return
       if (life.active) {
         life.cancel()
@@ -123,6 +134,7 @@ export class TownScene extends Phaser.Scene {
     const life = new Life(this, area, movement.position, pack, (s) => hud.notice(s))
     const controls = new InputController(this, {
       click: (p) => {
+        if(room?.click(p))return
         if (life.occupied(interaction.hit(p))) return hud.notice('这个位置已经有人了')
         if (interaction.click(p)) {
           seated = approachingSeat = false
@@ -135,6 +147,7 @@ export class TownScene extends Phaser.Scene {
       use,
       debug: () => hud.debug(),
       interrupt: () => {
+        room?.interrupt()
         life.cancel()
         movement.cancel()
         interaction.release()
@@ -143,8 +156,9 @@ export class TownScene extends Phaser.Scene {
     })
     const tick = (_time: number, delta: number) => {
       const dt = Math.min(0.05, delta / 1000)
-      const axis = controls.axis()
+      const axis = room?.paused ? {x:0,y:0} : controls.axis()
       if (axis.x || axis.y) {
+        room?.interrupt()
         seated = approachingSeat = false
         life.cancel()
         interaction.release()
@@ -158,10 +172,12 @@ export class TownScene extends Phaser.Scene {
       if (life.sleeping) seated = approachingSeat = false
       if (!preview || !seated) this.player.sync(movement.position, world.occluder(), seated, pose)
       camera.update(dt)
+      street?.update()
       night?.update(interaction.nearby()?.uid)
       const target = interaction.nearby()
       const label = preview?.(target, seated, dt)
       hud.update(target, seated, life.active, life.sleeping, life.cleanPreview, label)
+      room?.tick()
     }
     this.events.on(Phaser.Scenes.Events.UPDATE, tick)
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {

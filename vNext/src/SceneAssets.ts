@@ -21,7 +21,7 @@ export class SceneAssets {
     for (const { channel, track } of area.tracks) scene.load.audio(soundKey(area, channel), track.file)
   }
 
-  enter(scene: Phaser.Scene, area: Area) {
+  enter(scene: Phaser.Scene, area: Area, keepTiles = false) {
     const hit = this.recent.get(area.key)
     const prefix = 'area:' + area.key + ':'
     const pack: Pack = hit ?? {
@@ -35,7 +35,7 @@ export class SceneAssets {
       try {
         for (const path of sources(area))
           if (!scene.textures.exists(raw(area, path))) throw new Error('缺少图片 ' + path)
-        prepare(scene.textures, area, pack)
+        prepare(scene.textures, area, pack, keepTiles)
         pack.keys.add(pack.shadow)
       } catch (error) {
         for (const key of pack.keys) if (scene.textures.exists(key)) scene.textures.remove(key)
@@ -82,7 +82,7 @@ const sources = (area: Area) =>
 const raw = (area: Area, path: string) => 'area:' + area.key + ':raw:' + path
 const soundKey = (area: Area, channel: string) => 'area:' + area.key + ':' + channel
 
-function prepare(textures: Phaser.Textures.TextureManager, area: Area, pack: Pack) {
+function prepare(textures: Phaser.Textures.TextureManager, area: Area, pack: Pack, keepTiles: boolean) {
   const source = (path: string) => textures.get(raw(area, path)).getSourceImage() as HTMLImageElement
   const base = source(area.image)
   if (!area.ground) {
@@ -94,25 +94,30 @@ function prepare(textures: Phaser.Textures.TextureManager, area: Area, pack: Pac
     const { w, h, columns, data, tileCount } = area.ground
     if (base.width % w || (Math.floor(base.height / h) * base.width) / w !== tileCount)
       throw new Error('地面图块尺寸不符 ' + area.image)
-    const floor = textures.createCanvas(pack.ground, area.width, area.height)!
-    pack.keys.add(floor.key)
-    data.forEach((gid, i) => {
-      const sy = Math.floor(((gid - 1) * w) / base.width) * h
-      floor
-        .getContext()
-        .drawImage(
-          base,
-          ((gid - 1) * w) % base.width,
-          sy,
-          w,
-          h,
-          (i % columns) * w,
-          Math.floor(i / columns) * h,
-          w,
-          h,
-        )
-    })
-    floor.refresh()
+    if (keepTiles) {
+      pack.ground = raw(area, area.image)
+      pack.keys.add(pack.ground)
+    } else {
+      const floor = textures.createCanvas(pack.ground, area.width, area.height)!
+      pack.keys.add(floor.key)
+      data.forEach((gid, i) => {
+        const sy = Math.floor(((gid - 1) * w) / base.width) * h
+        floor
+          .getContext()
+          .drawImage(
+            base,
+            ((gid - 1) * w) % base.width,
+            sy,
+            w,
+            h,
+            (i % columns) * w,
+            Math.floor(i / columns) * h,
+            w,
+            h,
+          )
+      })
+      floor.refresh()
+    }
   }
   const effects = Object.entries(area.effects).map(([frame, source]) => ({
     frame,
