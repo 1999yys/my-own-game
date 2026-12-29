@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>七侠镇 · 素材图鉴</title>
+    <link rel="stylesheet" href="./library.css" />
+  </head>
+  <body>
+    <header>
+      <svg class="seal" viewBox="0 0 44 44" aria-hidden="true">
+        <rect x="1" y="1" width="42" height="42" rx="8" fill="#b94b32" />
+        <g stroke="#ffebc0" fill="none" stroke-width="2" stroke-linejoin="round">
+          <path
+            d="M7 18Q17 16 22 8Q27 16 37 18L34 20H10Z M12 21V33H32V21 M8 35H36M18 33V25H26V33M6 16L8 19M38 16L36 19"
+          />
+        </g>
+      </svg>
+      <h1>七侠镇<span>素材图鉴</span></h1>
+      <svg class="hills" viewBox="0 0 730 90" preserveAspectRatio="none" aria-hidden="true">
+        <circle cx="465" cy="37" r="23" fill="#f7d197" opacity=".79" />
+        <path
+          fill="#8ba79a"
+          opacity=".29"
+          d="M0 90L60 67L92 72L180 31L215 43L273 12L303 35L331 40L368 69L425 41L463 58L541 14L590 53L630 39L695 70L730 90Z"
+        />
+        <path
+          fill="#48716b"
+          d="M100 90L180 75L210 59L248 69L316 30L357 61L387 67L423 55L470 71L508 52L532 58L609 22L673 62L730 72V90Z"
+        />
+        <path
+          fill="#244a45"
+          d="M0 90L105 75L170 83L233 50L274 67L340 78L397 70L442 86L560 57L601 73L658 46L730 76V90Z"
+        />
+        <path
+          fill="none"
+          stroke="#dfcba1"
+          d="M347 19q6 0 9 5q2-6 10-7M383 30q5 0 7 4q3-5 8-5M325 12q4 0 6 3q2-4 6-4"
+        />
+      </svg>
+      <button id="health">正在读取索引</button>
+    </header>
+    <main>
+      <aside>
+        <h3>素材分类</h3>
+        <nav></nav>
+        <div class="rule"></div>
+        <label
+          >登记状态<select id="status">
+            <option value="">全部状态</option>
+          </select></label
+        >
+        <label
+          >复用范围<select id="scope">
+            <option value="">全部范围</option>
+          </select></label
+        >
+        <button id="clear">重置筛选</button>
+        <div class="bottom">
+          <button id="inventory">待整理清单</button><small>本机只读 · R03-C</small>
+        </div>
+      </aside>
+      <section id="center">
+        <div id="bar">
+          <div class="search">
+            <i data-i="search"></i
+            ><input
+              type="search"
+              aria-label="搜索素材"
+              placeholder="搜索中文名、ID 或标签"
+              autocomplete="off"
+            /><kbd>/</kbd>
+          </div>
+          <div class="views">
+            <button
+              id="tiles"
+              class="active"
+              aria-label="网格视图"
+              title="网格视图"
+              data-i="grid"
+            ></button
+            ><button id="rows" title="列表视图" aria-label="列表视图" data-i="list"></button>
+          </div>
+        </div>
+        <div class="heading">
+          <h2 id="title">全部素材</h2>
+          <span id="count" aria-live="polite"></span>
+        </div>
+        <div id="grid"></div>
+      </section>
+      <article aria-label="素材详情"></article>
+    </main>
+    <dialog>
+      <div id="modal"></div>
+      <button id="close" aria-label="关闭" data-i="close"></button>
+    </dialog>
+    <output hidden role="status"></output>
+    <script type="module" src="./library.ts"></script>
+  </body>
+</html>

@@ -1,3 +1,4 @@
+import { seatLab } from '../test-scenes/r02/e1/SeatLab'
 import { mountRoof, preloadRoof, corridor } from './roof/View'
 import { Life } from './Life'
 import Phaser from 'phaser'
@@ -67,8 +68,11 @@ export class TownScene extends Phaser.Scene {
       this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => window.removeEventListener('keydown', toggle))
     }
     const camera = new CameraController(this, area, movement.position)
-    this.player.attach(this, movement.position, area.player, spawn.face)
+    const walker = this.player.attach(this, movement.position, area.player, spawn.face)
 
+    const preview = import.meta.env.DEV && area.key.startsWith('r02-e1-')
+      ? seatLab(this, area, pack.pages, walker)
+      : undefined
     let seated = false
     let approachingSeat = false
     let leaving = false
@@ -152,10 +156,12 @@ export class TownScene extends Phaser.Scene {
       }
       const pose = life.update(dt, !!movement.path.length)
       if (life.sleeping) seated = approachingSeat = false
-      this.player.sync(movement.position, world.occluder(), seated, pose)
+      if (!preview || !seated) this.player.sync(movement.position, world.occluder(), seated, pose)
       camera.update(dt)
       night?.update(interaction.nearby()?.uid)
-      hud.update(interaction.nearby(), seated, life.active, life.sleeping, life.cleanPreview)
+      const target = interaction.nearby()
+      const label = preview?.(target, seated, dt)
+      hud.update(target, seated, life.active, life.sleeping, life.cleanPreview, label)
     }
     this.events.on(Phaser.Scenes.Events.UPDATE, tick)
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {

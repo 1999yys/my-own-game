@@ -23,6 +23,7 @@ export class Player {
     this.body = scene.add.image(p.x, p.y, 'props', 'front0').setOrigin(0.5, 1).setScale(scale)
     this.glimpse = scene.add.image(p.x, p.y, 'props', 'front0').setOrigin(0.5, 1).setScale(scale)
     this.sync(p, 0, false, { face, motion: 0, sit: false })
+    return [this.body, this.shade, this.glimpse]
   }
   sync(p: Point, occluder = 0, seated = false, pose?: { face: string; motion: number; sit: boolean }) {
     const dx = p.x - this.shade.x,

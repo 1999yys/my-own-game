@@ -1,0 +1,782 @@
+{
+  "type": "map",
+  "orientation": "orthogonal",
+  "width": 1600,
+  "height": 900,
+  "tilewidth": 1,
+  "tileheight": 1,
+  "infinite": false,
+  "layers": [
+    {
+      "id": 1,
+      "type": "imagelayer",
+      "name": "空房",
+      "image": "empty.png"
+    },
+    {
+      "id": 2,
+      "name": "室内",
+      "type": "objectgroup",
+      "offsetx": 0,
+      "offsety": 0,
+      "objects": [
+        {
+          "id": 1,
+          "type": "floor",
+          "name": "floor",
+          "x": 311,
+          "y": 419,
+          "width": 978,
+          "height": 356,
+          "properties": []
+        },
+        {
+          "id": 2,
+          "type": "floor",
+          "name": "floor",
+          "x": 684,
+          "y": 732,
+          "width": 210,
+          "height": 80,
+          "properties": []
+        },
+        {
+          "id": 3,
+          "type": "spawn",
+          "name": "spawn",
+          "x": 790,
+          "y": 792,
+          "width": 0,
+          "height": 0,
+          "properties": []
+        },
+        {
+          "id": 4,
+          "type": "art",
+          "name": "rail",
+          "x": 1040,
+          "y": 199,
+          "width": 180,
+          "height": 150,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "rail",
+              "type": "string"
+            },
+            {
+              "name": "depth",
+              "value": 100,
+              "type": "float"
+            },
+            {
+              "name": "shadow",
+              "value": "none",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "type": "art",
+          "name": "sun-a",
+          "x": 560,
+          "y": 420,
+          "width": 520,
+          "height": 160,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "sun-a",
+              "type": "string"
+            },
+            {
+              "name": "depth",
+              "value": 0,
+              "type": "float"
+            },
+            {
+              "name": "shadow",
+              "value": "none",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "bed",
+      "type": "objectgroup",
+      "offsetx": 431,
+      "offsety": 548,
+      "objects": [
+        {
+          "id": 6,
+          "type": "anchor",
+          "name": "anchor",
+          "x": 9,
+          "y": 51,
+          "width": 0,
+          "height": 0,
+          "properties": []
+        },
+        {
+          "id": 7,
+          "type": "inspect",
+          "name": "床边",
+          "x": -123,
+          "y": -152,
+          "width": 246,
+          "height": 164,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "bed",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 6,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "床边",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "type": "solid",
+          "name": "solid",
+          "x": -116,
+          "y": -73,
+          "width": 232,
+          "height": 73,
+          "properties": []
+        },
+        {
+          "id": 9,
+          "type": "art",
+          "name": "bed-shade",
+          "x": -170,
+          "y": -84,
+          "width": 340,
+          "height": 128,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "bed-shade",
+              "type": "string"
+            },
+            {
+              "name": "depth",
+              "value": -538,
+              "type": "float"
+            },
+            {
+              "name": "shadow",
+              "value": "none",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "type": "art",
+          "name": "bed-a",
+          "x": -123,
+          "y": -152,
+          "width": 246,
+          "height": 164,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "bed-a",
+              "type": "string"
+            },
+            {
+              "name": "depth",
+              "value": -36.5,
+              "type": "float"
+            },
+            {
+              "name": "shadow",
+              "value": "none",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "owner",
+          "value": 7,
+          "type": "object"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "chest",
+      "type": "objectgroup",
+      "offsetx": 1182,
+      "offsety": 653,
+      "objects": [
+        {
+          "id": 11,
+          "type": "anchor",
+          "name": "anchor",
+          "x": -14,
+          "y": 55,
+          "width": 0,
+          "height": 0,
+          "properties": []
+        },
+        {
+          "id": 12,
+          "type": "inspect",
+          "name": "衣箱",
+          "x": -72.5,
+          "y": -95,
+          "width": 145,
+          "height": 95,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "chest",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 11,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "衣箱",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "type": "solid",
+          "name": "solid",
+          "x": -72,
+          "y": -42,
+          "width": 144,
+          "height": 42,
+          "properties": []
+        },
+        {
+          "id": 14,
+          "type": "art",
+          "name": "chest-shade",
+          "x": -170,
+          "y": -84,
+          "width": 340,
+          "height": 128,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "chest-shade",
+              "type": "string"
+            },
+            {
+              "name": "depth",
+              "value": -643,
+              "type": "float"
+            },
+            {
+              "name": "shadow",
+              "value": "none",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "type": "art",
+          "name": "chest",
+          "x": -72.5,
+          "y": -95,
+          "width": 145,
+          "height": 95,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "chest",
+              "type": "string"
+            },
+            {
+              "name": "depth",
+              "value": -21,
+              "type": "float"
+            },
+            {
+              "name": "shadow",
+              "value": "none",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "owner",
+          "value": 12,
+          "type": "object"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "table",
+      "type": "objectgroup",
+      "offsetx": 780,
+      "offsety": 477,
+      "objects": [
+        {
+          "id": 16,
+          "type": "anchor",
+          "name": "anchor",
+          "x": 102,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "properties": []
+        },
+        {
+          "id": 17,
+          "type": "inspect",
+          "name": "针线桌",
+          "x": -67,
+          "y": -100,
+          "width": 134,
+          "height": 100,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "table",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 16,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "针线桌",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "type": "solid",
+          "name": "solid",
+          "x": -67,
+          "y": -32,
+          "width": 134,
+          "height": 32,
+          "properties": []
+        },
+        {
+          "id": 19,
+          "type": "art",
+          "name": "table-shade",
+          "x": -170,
+          "y": -84,
+          "width": 340,
+          "height": 128,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "table-shade",
+              "type": "string"
+            },
+            {
+              "name": "depth",
+              "value": -467,
+              "type": "float"
+            },
+            {
+              "name": "shadow",
+              "value": "none",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "type": "art",
+          "name": "table",
+          "x": -67,
+          "y": -100,
+          "width": 134,
+          "height": 100,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "table-base",
+              "type": "string"
+            },
+            {
+              "name": "depth",
+              "value": -16,
+              "type": "float"
+            },
+            {
+              "name": "shadow",
+              "value": "none",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": 21,
+          "type": "art",
+          "name": "sew",
+          "x": -55,
+          "y": -130,
+          "width": 110,
+          "height": 60,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "sew-base",
+              "type": "string"
+            },
+            {
+              "name": "depth",
+              "value": -15,
+              "type": "float"
+            },
+            {
+              "name": "shadow",
+              "value": "none",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": 32,
+          "type": "art",
+          "name": "table",
+          "x": -67,
+          "y": -100,
+          "width": 134,
+          "height": 100,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "table-lit",
+              "type": "string"
+            },
+            {
+              "name": "depth",
+              "value": -16,
+              "type": "float"
+            },
+            {
+              "name": "shadow",
+              "value": "none",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": 33,
+          "type": "art",
+          "name": "sew",
+          "x": -55,
+          "y": -130,
+          "width": 110,
+          "height": 60,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "sew-lit",
+              "type": "string"
+            },
+            {
+              "name": "depth",
+              "value": -15,
+              "type": "float"
+            },
+            {
+              "name": "shadow",
+              "value": "none",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "owner",
+          "value": 17,
+          "type": "object"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "stool-1",
+      "type": "objectgroup",
+      "offsetx": 756,
+      "offsety": 537,
+      "objects": [
+        {
+          "id": 22,
+          "type": "anchor",
+          "name": "anchor",
+          "x": 5,
+          "y": 47,
+          "width": 0,
+          "height": 0,
+          "properties": []
+        },
+        {
+          "id": 23,
+          "type": "inspect",
+          "name": "矮凳",
+          "x": -29.5,
+          "y": -60,
+          "width": 59,
+          "height": 60,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "stool-1",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 22,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "矮凳",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": 24,
+          "type": "solid",
+          "name": "solid",
+          "x": -29.5,
+          "y": -20,
+          "width": 59,
+          "height": 20,
+          "properties": []
+        },
+        {
+          "id": 25,
+          "type": "art",
+          "name": "stool-shade",
+          "x": -170,
+          "y": -84,
+          "width": 340,
+          "height": 128,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "stool-shade",
+              "type": "string"
+            },
+            {
+              "name": "depth",
+              "value": -527,
+              "type": "float"
+            },
+            {
+              "name": "shadow",
+              "value": "none",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": 26,
+          "type": "art",
+          "name": "stool",
+          "x": -29.5,
+          "y": -60,
+          "width": 59,
+          "height": 60,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "stool-base",
+              "type": "string"
+            },
+            {
+              "name": "depth",
+              "value": -10,
+              "type": "float"
+            },
+            {
+              "name": "shadow",
+              "value": "none",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": 34,
+          "type": "art",
+          "name": "stool",
+          "x": -29.5,
+          "y": -60,
+          "width": 59,
+          "height": 60,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "stool-lit",
+              "type": "string"
+            },
+            {
+              "name": "depth",
+              "value": -10,
+              "type": "float"
+            },
+            {
+              "name": "shadow",
+              "value": "none",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "owner",
+          "value": 23,
+          "type": "object"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "stool-2",
+      "type": "objectgroup",
+      "offsetx": 1063,
+      "offsety": 665,
+      "objects": [
+        {
+          "id": 27,
+          "type": "anchor",
+          "name": "anchor",
+          "x": -2,
+          "y": 39,
+          "width": 0,
+          "height": 0,
+          "properties": []
+        },
+        {
+          "id": 28,
+          "type": "inspect",
+          "name": "矮凳",
+          "x": -29.5,
+          "y": -60,
+          "width": 59,
+          "height": 60,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "stool-2",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 27,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "矮凳",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": 29,
+          "type": "solid",
+          "name": "solid",
+          "x": -29.5,
+          "y": -20,
+          "width": 59,
+          "height": 20,
+          "properties": []
+        },
+        {
+          "id": 30,
+          "type": "art",
+          "name": "stool-shade",
+          "x": -170,
+          "y": -84,
+          "width": 340,
+          "height": 128,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "stool-shade",
+              "type": "string"
+            },
+            {
+              "name": "depth",
+              "value": -655,
+              "type": "float"
+            },
+            {
+              "name": "shadow",
+              "value": "none",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": 31,
+          "type": "art",
+          "name": "stool",
+          "x": -29.5,
+          "y": -60,
+          "width": 59,
+          "height": 60,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "stool",
+              "type": "string"
+            },
+            {
+              "name": "depth",
+              "value": -10,
+              "type": "float"
+            },
+            {
+              "name": "shadow",
+              "value": "none",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "owner",
+          "value": 28,
+          "type": "object"
+        }
+      ]
+    }
+  ]
+}

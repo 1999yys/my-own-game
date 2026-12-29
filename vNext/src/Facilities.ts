@@ -8,7 +8,7 @@ export type Facilities = {
   walls: Rect[]
   groups: Map<string, Point>
   points: { uid: string; role: string; point: Point }[]
-  circle: (Point & { seat: string; flip: boolean; reserve: boolean })[]
+  circle: (Point & { owner: string; seat: string; flip: boolean; reserve: boolean })[]
   practice?: { box: Rect; focus: Point; spots: Point[]; range: number }
 }
 export function facilities(
@@ -58,6 +58,7 @@ export function facilities(
         if (seat !== undefined && (!sit || !seatObj || owners.get(seatObj.id) !== uid))
           error(o.name + '.seat')
         result.circle.push({
+          owner: uid,
           x: o.x,
           y: o.y,
           seat: sit?.uid ?? '',

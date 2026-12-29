@@ -16,6 +16,7 @@ export class Life {
   private debugText = ''
   private clean = false
   private mode = 0
+  private readonly circles: string[]
   private reversed = false
   private night = false
   private action: Target | undefined
@@ -37,6 +38,7 @@ export class Life {
       const s = scene.add.image(x, y, pack.pages.get(id)!, id).setOrigin(0.5, 1).setDepth(y)
       return s.setScale(width / s.width)
     }
+    this.circles = [...new Set(area.life.circle.map((p) => p.owner))]
     this.animals = new Animals(area.life.pens, sprite)
     for (const tool of area.life.tools) {
       const { rest, frame, size, uid } = tool
@@ -79,7 +81,8 @@ export class Life {
     if (e.code === 'KeyN' && this.board) this.toggleNight()
     if (!this.area.life.practice && !this.area.life.circle.length) return
     if (e.code === 'KeyV') this.reversed = !this.reversed
-    if (e.code === 'KeyG') this.group((this.mode + 1) % 3)
+    if (e.code === 'KeyG')
+      this.group((this.mode + 1) % (1 + this.circles.length + Number(!!this.area.life.practice)))
   }
   private get debug() {
     return import.meta.env.DEV && !!this.scene.registry.get('debug')
@@ -102,9 +105,12 @@ export class Life {
     }
     for (const [k, v] of this.claims) if (v === 'demo') this.claims.delete(k)
     this.mode = mode
-    if (mode === 1) {
-      for (const [i, { x, y, flip, seat: id, reserve }] of this.area.life.circle.entries()) {
-        if (reserve || this.claims.has(id)) continue
+    const owner = this.circles[mode - 1]
+    if (owner) {
+      for (const [i, { x, y, flip, seat: id, reserve }] of this.area.life.circle
+        .filter((p) => p.owner === owner)
+        .entries()) {
+        if (reserve || this.claims.has(id) || (id && this.pending?.uid === id)) continue
         const a = this.actor(x, y)
           .setFrame(!id ? 'front0' : 'side0')
           .setFlipX(!!flip)
@@ -127,7 +133,7 @@ export class Life {
       }
     }
     const practice = this.area.life.practice
-    if (mode === 2 && practice)
+    if (mode > this.circles.length && practice)
       for (const { x, y } of practice.spots)
         this.actors.push(this.actor(x, y).setFlipX(x > practice.focus.x))
   }
@@ -179,14 +185,15 @@ export class Life {
       const item = this.tools.get(tool.uid)!
       item.setPosition(p.x, p.y).setDepth(Math.max(tool.rest.y, tool.work.y) + 30)
       if (tool.frame === 'bucket' && active) item.y -= 36 * motion
-      if (tool.frame === 'lever') item.setVisible(active).setAngle(active ? 65 * Math.sin(t * 4) : 0)
+      if (tool.frame === 'lever')
+        item.setVisible(active).setAngle(active ? 65 * Math.sin(t * 4) : 0)
       if (tool.frame === 'axe') item.setAngle(active ? 115 * motion : 0)
     }
     const practice = this.area.life.practice
     if (practice) {
       for (const [i, a] of this.actors.entries()) {
         if (!i) continue
-        if (this.mode === 2)
+        if (this.mode > this.circles.length)
           a.setFrame(
             (a.y > practice.box.y + practice.box.height / 2 ? 'back' : 'front') +
               Math.floor((this.elapsed * 2.6 + i * 0.76) % 4),

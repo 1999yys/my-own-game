@@ -104,10 +104,11 @@ export class Hud {
     active: string | undefined,
     sleeping: boolean,
     clean: boolean,
+    actionLabel?: string,
   ) {
     this.use.hidden = !target
     if (target) {
-      const label = active
+      const label = actionLabel ?? (active
         ? target.action === 'sit'
           ? '起身'
           : '结束' + target.name
@@ -125,7 +126,7 @@ export class Hud {
                 ? target.action
                   ? target.name
                   : '查看' + target.name
-                : target.label
+                : target.label)
       if (this.action.textContent !== label) this.action.textContent = label
     }
     if (!import.meta.env.DEV || this.metrics.hidden) return

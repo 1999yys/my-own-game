@@ -1,3 +1,5 @@
+import { teaSet } from './assets/tea'
+import { frames as seatFrames } from '../test-scenes/r02/e1/layout'
 // Paths are relative to the Vite site root. Keep scene identity independent of display text.
 export type Box = { x: number; y: number; width: number; height: number }
 export type CameraSpec = { width: number; height: number; offsetY: number; bounds?: Box }
@@ -68,7 +70,7 @@ const definitions: SceneSpec[] = [
     frames: {
       curtain: { file: furniture, crop: [1017, 86, 510, 842] },
       feast: { file: furniture, crop: [8, 100, 746, 482] },
-      tea: { file: furniture, crop: [110, 641, 560, 312] },
+      tea: teaSet.source,
       post: { file: furniture, crop: [782, 84, 194, 854] },
       reader: streetFrames.reader,
     },
@@ -126,13 +128,28 @@ for (const [id, name, scale] of [
       woodFloor: { file: '/inn/men.png', crop: [1120, 530, 162, 263] },
       eastWall: { file: '/inn/structure/east-wall.png' },
       sideDoor: { file: '/inn/structure/passage.png' },
-      tea: { file: furniture, crop: [110, 641, 560, 312] },
+      tea: teaSet.source,
     },
   })
 }
 // This room is deliberately outside public/. Neither its files nor the test shortcut ship.
 // Node tests have no Vite environment and check the full development catalog.
 if (import.meta.env?.DEV ?? true) {
+  definitions.push({
+    id: 'r04-mills',
+    name: 'R04 · 河岸双磨',
+    map: '/test-scenes/r04-mills.tmj',
+    camera: { width: 1672, height: 940, offsetY: 115 },
+    player: { scale: 0.68, stepLength: 0.68 * 156 },
+    frames: { well: props.well!, mill: props.mill!, stool: props.stool! },
+    effects: { bucket: props.bucket!, lever: props.lever! },
+  })
+  definitions.push({
+    ...definitions.find(s => s.id === 'yard')!,
+    id: 'r04-wells',
+    name: 'R04 · 双井试验院',
+    map: '/test-scenes/r04-wells.tmj',
+  })
   for (const k of ['a', 'b']) {
     const root = '/test-scenes/r02/'
     const frames = ['bed-' + k, 'sun-' + k, 'rail', 'chest', 'table', 'stool',
@@ -149,6 +166,20 @@ if (import.meta.env?.DEV ?? true) {
           ? [n, n + '-base', n + '-lit'] : [n]
         return names.map(name => [name, { file: root + name.replace(/-base$/, '') + '.png' }])
       })),
+    })
+    const original = definitions.at(-1)!
+    definitions.push({
+      ...original,
+      id: 'r02-compact-' + k,
+      name: k === 'a' ? 'R05 · 紧凑 A 窗下针线' : 'R05 · 紧凑 B 围桌待客',
+      map: '/test-scenes/r05/' + k + '.tmj',
+    })
+    definitions.push({
+      ...original,
+      id: 'r02-e1-' + k,
+      name: k === 'a' ? '坐姿 A · 箱边与窗下' : '坐姿 B · 左席喝茶',
+      map: root + 'e1/' + k + '.tmj',
+      effects: Object.fromEntries(seatFrames().map(n => [n, {file: root + 'e1/' + n + '.png'}])),
     })
   }
   definitions.push({

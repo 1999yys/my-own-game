@@ -83,3 +83,46 @@ Windows、Node 22.22.2、本机 Chrome。16 项单测、严格类型检查、构
 ## 05 房顶与 06 持续回归 · 2026-12-21
 
 二楼两间客房之间的木门为唯一入口。点门后按 E，首次等阿禾邀请并同意，再按 E 登顶。回廊 F3 可展开房顶试演。浏览器独立保存体验记录，试演副本用「恢复普通」退出。见[房顶操作、变更与逐项验收](../docs/ROOF.md)。启动后 npm run test:roof 执行正常路线、交互和性能检查。
+
+## R03-C 公共素材图鉴
+
+在 vNext 使用 Node 22.13+。未启动开发服时运行 `npm run library` 生成本地索引并打开[素材图鉴](http://127.0.0.1:5174/tools/library/index.html)。开发服已运行时直接打开此地址。首次使用或调整登记、地图、图片后执行 `npm run assets:check`，再刷新页面。索引位于 `artifacts/r03-c/index.json`，正式游戏无需该文件。开发服运行时可用 `node tests/library.mjs` 验证页面和游戏。
+
+搜索中文名、标签或 ID，按类别、登记状态、复用范围筛选。点卡片查看场景尺寸、来源、依赖，点击复制 ID。实际摆放与动态声明、可选配置分别统计。扫描覆盖 catalog 地图及已映射设施，未覆盖独立启动和房顶等专用加载路径，未发现引用不能作为删除依据。
+
+新增示例（假设已有 public/props/woven-basket.png），在 src/assets/registry.ts 的 entries 数组中增加一项。
+
+```ts
+{
+  id: 'decor.woven-basket', name: '竹筐', category: '器物',
+  status: '候选', scope: '条件复用', form: '单件',
+  source: { file: '/props/woven-basket.png' }, tags: ['收纳']
+},
+```
+
+ID 使用小写英文点分段，词内可用连字符，改名时保持 ID。图集在 source 中加 crop（从左上角起的 x、y、宽、高，单位为原图像素）。同文件同裁框自动匹配，可用 bindings 指定并校验场景/局部键。登记本身不会把物件放进地图。正式场景需要共享来源时参考 src/assets/tea.ts，只导入单项定义。
+
+## R04-B 双井试验院
+
+开发服 5174 按 F3，右下选择「R04 · 双井试验院」，再按 F3 收起调试。点击中庭井，等到打水结束。用 S 再 A 走到左下南井前，出现打水提示后按 E，观察另一只桶。点击中庭井可以返回，方向键可中断动作。试验院没有正式出口，按 F3 选回同福客栈后院。
+
+- 手工输入在 [tools/wells.ts](tools/wells.ts) 的 placements。素材 facility.well 对应井图，prefab.well.standard 读取正式 yard.tmj 的唯一打水层，uid 仅标记本图实例。测试地图 test-scenes/r04-wells.tmj 是生成结果，随代码保留，请勿手改。
+- 加第三口井可在数组末尾追加 `{ uid: 'orchard', x: 390, y: 430 },`。坐标是图层原点（井图底中），可选 detail 替换完成提示。运行 `npm run wells`、`npm run assets:check` 后刷新游戏和图鉴。工具重建开发地图并检查可达性，仍需实走确认景物和生活动线。
+- 运行 `npm test` 验证生成与负例，开发服启动后以 `node tests/wells.mjs` 复查默认双井位置。实机证据在 artifacts/r04-b。测试只验证单玩家行为，不写正式存档。
+
+## R04-C 河岸双磨
+
+开发版 F3 选择「R04 · 河岸双磨」。保持调试开启，H 隐藏辅助线，G 依次演示西磨、东磨、结束。点击任意空凳先坐下，切组时玩家继续占座。原后院仍按围坐、练功、结束循环。
+
+[制作脚本](tools/mills.ts) 读取 test-scenes/bank.tmj，保留岸边地面、通行面和出生点。[共用展开步骤](tools/expand.ts) 从 yard.tmj 的唯一打水层和推磨层复制对象，按实例 UID 为子座位加前缀，重映射 owner、stand、seat。手改 placements 后运行 `npm run mills` 和 `npm run assets:check` 再刷新。r04-mills.tmj 是输出文件，不手改。双井继续用 `npm run wells`。
+
+换图时另备原始地图与输出路径，核对相对图片路径，在 src/scenes.ts 的开发分支配置场景、镜头、人物比例和用到的帧。井需要 frames.well 和 effects.bucket，磨盘需要 frames.mill、frames.stool 和 effects.lever。位置用世界坐标。生成会检查引用、主体热区相交、站位与可达性，仍需手查围坐空间、遮挡及与其他物件的距离。默认布局的浏览器测试为 `node tests/mills.mjs`，修改布局后需同步点击坐标和磨杆截图区域。
+
+## R05-D 房宽与住宅布局
+
+开发版 F3 选择「R05 · 紧凑 A 窗下针线」或「R05 · 紧凑 B 围桌待客」。F3 收起辅助线，L 切换受光层，点击家具走近，E 近看。使用 R02 住宅开发入口的光层逻辑，不启用 E1 坐姿实验。
+
+- [制作输入](tools/rooms.ts) 读取 test-scenes/r02/a.tmj 与 b.tmj 的家具对象层。布局相对位置在 compose，单件微调保留在 adjustments，例如 b 的 stool-2 向右 12。层偏移带动占地、站位、命中和图像，接地影固定深度 10。B 沿用旧版床与箱的北沿贴墙余量 2、1。保留一件家具一组、一处占地与一个交互对象的约定。
+- test-scenes/r05/empty.png 来自小美 R05-C 紧凑空房，SHA256 为 BCB33521DE8AD8341B8A13841375B6FFC0AF53C0B82F8045A0AE3522376F63AF。只复制空壳。无需离线实验目录。两张同目录 TMJ 是生成结果，不能直接在上面保留手工修改。
+- 在 vNext 执行 `npm run rooms`，两套均通过校验才写入。再执行 `npm run assets:check` 并刷新。新增固定宽度需另备同尺度空壳，补 shells、场景标识和输出路径、开发登记及对应测试，人工核对墙挂、窗光、床影、过道和入口。仅支持保持进深、入口和窗位的两档。
+- `npm test` 跑四种组合和冲突反例。开发服开启后 `node tests/rooms.mjs` 走查默认布局。用 `npx --no-install tsx tools/rooms-bench.ts` 输出内存计时，不含磁盘与图像加载。

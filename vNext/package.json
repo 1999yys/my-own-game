@@ -18,7 +18,12 @@
     "test:scenes": "node tests/scenes.mjs",
     "test:visual": "node tests/visual.mjs",
     "test:perf": "node tests/performance.mjs",
-    "test:browser": "node tests/browser.mjs"
+    "test:browser": "node tests/browser.mjs",
+    "rooms": "tsx tools/rooms.ts",
+    "mills": "tsx tools/mills.ts",
+    "wells": "tsx tools/wells.ts",
+    "assets:check": "tsx tools/library/check.ts",
+    "library": "npm run assets:check && vite --open /tools/library/index.html"
   },
   "dependencies": {
     "phaser": "3.90.0"

@@ -1,0 +1,1762 @@
+{
+  "version": "1.10",
+  "tiledversion": "1.11.2",
+  "orientation": "orthogonal",
+  "renderorder": "right-down",
+  "type": "map",
+  "infinite": false,
+  "width": 19,
+  "height": 10,
+  "tilewidth": 88,
+  "tileheight": 94,
+  "nextobjectid": 66,
+  "nextlayerid": 6,
+  "tilesets": [
+    {
+      "name": "岸边石街",
+      "firstgid": 1,
+      "columns": 19,
+      "image": "../public/dengshi/base.png",
+      "imagewidth": 1672,
+      "imageheight": 941,
+      "margin": 0,
+      "spacing": 0,
+      "tilecount": 190,
+      "tilewidth": 88,
+      "tileheight": 94
+    }
+  ],
+  "layers": [
+    {
+      "type": "tilelayer",
+      "name": "石街 · 每格 88 × 94",
+      "id": 1,
+      "width": 19,
+      "height": 10,
+      "x": 0,
+      "y": 0,
+      "opacity": 1,
+      "visible": true,
+      "data": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190
+      ]
+    },
+    {
+      "id": 2,
+      "type": "objectgroup",
+      "name": "河岸空地",
+      "objects": [
+        {
+          "id": 1,
+          "type": "floor",
+          "name": "空地",
+          "x": 50,
+          "y": 184,
+          "width": 1570,
+          "height": 575,
+          "rotation": 0
+        },
+        {
+          "id": 2,
+          "type": "spawn",
+          "name": "起点",
+          "x": 1050,
+          "y": 654,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "type": "objectgroup",
+      "id": 3,
+      "name": "prefab.mill.standard · west",
+      "offsetx": 425,
+      "offsety": 465,
+      "properties": [
+        {
+          "name": "owner",
+          "value": 6,
+          "type": "object"
+        }
+      ],
+      "objects": [
+        {
+          "type": "art",
+          "name": "mill",
+          "id": 3,
+          "x": -71.5,
+          "y": -122.98000000000002,
+          "width": 143,
+          "height": 122.98,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "mill",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 10,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": true,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "type": "solid",
+          "name": "磨盘",
+          "id": 4,
+          "x": -59,
+          "y": -54,
+          "width": 122,
+          "height": 48,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "推磨",
+          "id": 5,
+          "x": 90,
+          "y": -33,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "推磨",
+          "id": 6,
+          "x": -70,
+          "y": -128,
+          "width": 142,
+          "height": 124,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "west",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 5,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "磨盘慢慢停下",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "grind",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "left",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "art",
+          "name": "stool",
+          "id": 7,
+          "x": -146.5,
+          "y": -82.9375,
+          "width": 43,
+          "height": 34.9375,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "stool",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 10,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": true,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "type": "solid",
+          "name": "凳脚",
+          "id": 8,
+          "x": -139,
+          "y": -60,
+          "width": 28,
+          "height": 10,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "坐下",
+          "id": 9,
+          "x": -125,
+          "y": -75,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "坐下",
+          "id": 10,
+          "x": -150,
+          "y": -86,
+          "width": 50,
+          "height": 42,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "west-stool-0",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 9,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "坐下",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "sit",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "right",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "art",
+          "name": "stool",
+          "id": 11,
+          "x": -112.5,
+          "y": 3.0625,
+          "width": 43,
+          "height": 34.9375,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "stool",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 10,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": true,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "type": "solid",
+          "name": "凳脚",
+          "id": 12,
+          "x": -105,
+          "y": 26,
+          "width": 28,
+          "height": 10,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "坐下",
+          "id": 13,
+          "x": -91,
+          "y": 11,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "坐下",
+          "id": 14,
+          "x": -116,
+          "y": 0,
+          "width": 50,
+          "height": 42,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "west-stool-1",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 13,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "坐下",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "sit",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "right",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "art",
+          "name": "stool",
+          "id": 15,
+          "x": 2.5,
+          "y": 36.0625,
+          "width": 43,
+          "height": 34.9375,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "stool",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 10,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": true,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "type": "solid",
+          "name": "凳脚",
+          "id": 16,
+          "x": 10,
+          "y": 59,
+          "width": 28,
+          "height": 10,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "坐下",
+          "id": 17,
+          "x": 24,
+          "y": 44,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "坐下",
+          "id": 18,
+          "x": -1,
+          "y": 33,
+          "width": 50,
+          "height": 42,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "west-stool-2",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 17,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "坐下",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "sit",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "back",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "art",
+          "name": "stool",
+          "id": 19,
+          "x": 106.5,
+          "y": 16.0625,
+          "width": 43,
+          "height": 34.9375,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "stool",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 10,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": true,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "type": "solid",
+          "name": "凳脚",
+          "id": 20,
+          "x": 114,
+          "y": 39,
+          "width": 28,
+          "height": 10,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "坐下",
+          "id": 21,
+          "x": 128,
+          "y": 24,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "坐下",
+          "id": 22,
+          "x": 103,
+          "y": 13,
+          "width": 50,
+          "height": 42,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "west-stool-3",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 21,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "坐下",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "sit",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "left",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "rest",
+          "id": 23,
+          "x": 17,
+          "y": -83,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "lever",
+              "type": "string"
+            },
+            {
+              "name": "size",
+              "value": 30,
+              "type": "float"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "work",
+          "id": 24,
+          "x": 17,
+          "y": -83,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "mark",
+          "name": "circle-0",
+          "id": 25,
+          "x": -125,
+          "y": -48,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "flip",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "reserve",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "seat",
+              "value": 10,
+              "type": "object"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "circle-1",
+          "id": 26,
+          "x": -91,
+          "y": 38,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "flip",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "reserve",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "seat",
+              "value": 14,
+              "type": "object"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "circle-2",
+          "id": 27,
+          "x": 24,
+          "y": 71,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "flip",
+              "value": true,
+              "type": "bool"
+            },
+            {
+              "name": "reserve",
+              "value": true,
+              "type": "bool"
+            },
+            {
+              "name": "seat",
+              "value": 18,
+              "type": "object"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "circle-3",
+          "id": 28,
+          "x": 128,
+          "y": 51,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "flip",
+              "value": true,
+              "type": "bool"
+            },
+            {
+              "name": "reserve",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "seat",
+              "value": 22,
+              "type": "object"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "circle-4",
+          "id": 29,
+          "x": -62,
+          "y": -151,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "flip",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "reserve",
+              "value": false,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "circle-5",
+          "id": 30,
+          "x": 116,
+          "y": -118,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "flip",
+              "value": true,
+              "type": "bool"
+            },
+            {
+              "name": "reserve",
+              "value": false,
+              "type": "bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "objectgroup",
+      "id": 4,
+      "name": "prefab.mill.standard · east",
+      "offsetx": 1335,
+      "offsety": 485,
+      "properties": [
+        {
+          "name": "owner",
+          "value": 34,
+          "type": "object"
+        }
+      ],
+      "objects": [
+        {
+          "type": "art",
+          "name": "mill",
+          "id": 31,
+          "x": -71.5,
+          "y": -122.98000000000002,
+          "width": 143,
+          "height": 122.98,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "mill",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 10,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": true,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "type": "solid",
+          "name": "磨盘",
+          "id": 32,
+          "x": -59,
+          "y": -54,
+          "width": 122,
+          "height": 48,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "推磨",
+          "id": 33,
+          "x": 90,
+          "y": -33,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "推磨",
+          "id": 34,
+          "x": -70,
+          "y": -128,
+          "width": 142,
+          "height": 124,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "east",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 33,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "磨盘慢慢停下",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "grind",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "left",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "art",
+          "name": "stool",
+          "id": 35,
+          "x": -146.5,
+          "y": -82.9375,
+          "width": 43,
+          "height": 34.9375,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "stool",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 10,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": true,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "type": "solid",
+          "name": "凳脚",
+          "id": 36,
+          "x": -139,
+          "y": -60,
+          "width": 28,
+          "height": 10,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "坐下",
+          "id": 37,
+          "x": -125,
+          "y": -75,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "坐下",
+          "id": 38,
+          "x": -150,
+          "y": -86,
+          "width": 50,
+          "height": 42,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "east-stool-0",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 37,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "坐下",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "sit",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "right",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "art",
+          "name": "stool",
+          "id": 39,
+          "x": -112.5,
+          "y": 3.0625,
+          "width": 43,
+          "height": 34.9375,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "stool",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 10,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": true,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "type": "solid",
+          "name": "凳脚",
+          "id": 40,
+          "x": -105,
+          "y": 26,
+          "width": 28,
+          "height": 10,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "坐下",
+          "id": 41,
+          "x": -91,
+          "y": 11,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "坐下",
+          "id": 42,
+          "x": -116,
+          "y": 0,
+          "width": 50,
+          "height": 42,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "east-stool-1",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 41,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "坐下",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "sit",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "right",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "art",
+          "name": "stool",
+          "id": 43,
+          "x": 2.5,
+          "y": 36.0625,
+          "width": 43,
+          "height": 34.9375,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "stool",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 10,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": true,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "type": "solid",
+          "name": "凳脚",
+          "id": 44,
+          "x": 10,
+          "y": 59,
+          "width": 28,
+          "height": 10,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "坐下",
+          "id": 45,
+          "x": 24,
+          "y": 44,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "坐下",
+          "id": 46,
+          "x": -1,
+          "y": 33,
+          "width": 50,
+          "height": 42,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "east-stool-2",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 45,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "坐下",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "sit",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "back",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "art",
+          "name": "stool",
+          "id": 47,
+          "x": 106.5,
+          "y": 16.0625,
+          "width": 43,
+          "height": 34.9375,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "stool",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 10,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": true,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "type": "solid",
+          "name": "凳脚",
+          "id": 48,
+          "x": 114,
+          "y": 39,
+          "width": 28,
+          "height": 10,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "坐下",
+          "id": 49,
+          "x": 128,
+          "y": 24,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "坐下",
+          "id": 50,
+          "x": 103,
+          "y": 13,
+          "width": 50,
+          "height": 42,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "east-stool-3",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 49,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "坐下",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "sit",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "left",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "rest",
+          "id": 51,
+          "x": 17,
+          "y": -83,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "lever",
+              "type": "string"
+            },
+            {
+              "name": "size",
+              "value": 30,
+              "type": "float"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "work",
+          "id": 52,
+          "x": 17,
+          "y": -83,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "mark",
+          "name": "circle-0",
+          "id": 53,
+          "x": -125,
+          "y": -48,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "flip",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "reserve",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "seat",
+              "value": 38,
+              "type": "object"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "circle-1",
+          "id": 54,
+          "x": -91,
+          "y": 38,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "flip",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "reserve",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "seat",
+              "value": 42,
+              "type": "object"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "circle-2",
+          "id": 55,
+          "x": 24,
+          "y": 71,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "flip",
+              "value": true,
+              "type": "bool"
+            },
+            {
+              "name": "reserve",
+              "value": true,
+              "type": "bool"
+            },
+            {
+              "name": "seat",
+              "value": 46,
+              "type": "object"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "circle-3",
+          "id": 56,
+          "x": 128,
+          "y": 51,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "flip",
+              "value": true,
+              "type": "bool"
+            },
+            {
+              "name": "reserve",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "seat",
+              "value": 50,
+              "type": "object"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "circle-4",
+          "id": 57,
+          "x": -62,
+          "y": -151,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "flip",
+              "value": false,
+              "type": "bool"
+            },
+            {
+              "name": "reserve",
+              "value": false,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "circle-5",
+          "id": 58,
+          "x": 116,
+          "y": -118,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "flip",
+              "value": true,
+              "type": "bool"
+            },
+            {
+              "name": "reserve",
+              "value": false,
+              "type": "bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "objectgroup",
+      "id": 5,
+      "name": "prefab.well.standard · river",
+      "offsetx": 810,
+      "offsety": 395,
+      "properties": [
+        {
+          "name": "owner",
+          "value": 62,
+          "type": "object"
+        }
+      ],
+      "objects": [
+        {
+          "type": "art",
+          "name": "well",
+          "id": 59,
+          "x": -81.5,
+          "y": -136.50246305418716,
+          "width": 163,
+          "height": 136.5024630541872,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "well",
+              "type": "string"
+            },
+            {
+              "name": "footOffset",
+              "value": 10,
+              "type": "float"
+            },
+            {
+              "name": "occludes",
+              "value": true,
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "type": "solid",
+          "name": "井台",
+          "id": 60,
+          "x": -65,
+          "y": -63,
+          "width": 132,
+          "height": 55,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "anchor",
+          "name": "打水",
+          "id": 61,
+          "x": 0,
+          "y": 26,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "inspect",
+          "name": "打水",
+          "id": 62,
+          "x": -78,
+          "y": -138,
+          "width": 158,
+          "height": 139,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "uid",
+              "value": "river",
+              "type": "string"
+            },
+            {
+              "name": "stand",
+              "value": 61,
+              "type": "object"
+            },
+            {
+              "name": "detail",
+              "value": "井水微凉",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "value": "water",
+              "type": "string"
+            },
+            {
+              "name": "face",
+              "value": "back",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "rest",
+          "id": 63,
+          "x": 77,
+          "y": -4,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "frame",
+              "value": "bucket",
+              "type": "string"
+            },
+            {
+              "name": "size",
+              "value": 34,
+              "type": "float"
+            }
+          ]
+        },
+        {
+          "type": "mark",
+          "name": "work",
+          "id": 64,
+          "x": 0,
+          "y": -39,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "type": "sight",
+          "name": "井架",
+          "id": 65,
+          "x": -62,
+          "y": -104,
+          "width": 125,
+          "height": 92,
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        }
+      ]
+    }
+  ]
+}
