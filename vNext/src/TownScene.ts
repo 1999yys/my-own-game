@@ -1,3 +1,4 @@
+import { components } from '../test-scenes/r09/lab'
 import {junction,preload as prepareRoad} from '../test-scenes/r08d/view'
 import { road } from '../test-scenes/r08/road'
 import { visit } from '../test-scenes/r07/visit'
@@ -82,6 +83,7 @@ export class TownScene extends Phaser.Scene {
     const camera = new CameraController(this, area, movement.position)
     const walker = this.player.attach(this, movement.position, area.player, spawn.face)
 
+    const sample = import.meta.env.DEV ? components(this, area.key, walker, movement, area.player.stepLength) : undefined
     const preview = import.meta.env.DEV && area.key.startsWith('r02-e1-')
       ? seatLab(this, area, pack.pages, walker)
       : undefined
@@ -175,6 +177,7 @@ export class TownScene extends Phaser.Scene {
       const pose = life.update(dt, !!movement.path.length)
       if (life.sleeping) seated = approachingSeat = false
       if (!preview || !seated) this.player.sync(movement.position, world.occluder(), seated, pose)
+      sample?.()
       camera.update(dt)
       street?.update()
       night?.update(interaction.nearby()?.uid)
