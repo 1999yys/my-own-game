@@ -1,3 +1,4 @@
+import {junction,preload as prepareRoad} from '../test-scenes/r08d/view'
 import { road } from '../test-scenes/r08/road'
 import { visit } from '../test-scenes/r07/visit'
 import { home } from '../test-scenes/r06/home'
@@ -24,13 +25,16 @@ export class TownScene extends Phaser.Scene {
   constructor() {
     super('town')
   }
-  init({ key }: Arrival) {
+  private arrival='spawn'
+  init({ key,entry='spawn' }: Arrival) {
+    this.arrival=entry
     const maps: Map<string, Area> = this.registry.get('areas')
     const area = maps.get(key)
     if (!area) throw new Error('找不到场景 ' + key)
     this.area = area
   }
   preload() {
+    if(import.meta.env.DEV && this.area.key==='r08-junction')prepareRoad(this,this.area.entries.get(this.arrival)!)
     this.assets.preload(this, this.area)
     preloadRoof(this, this.area.key)
   }
@@ -52,7 +56,7 @@ export class TownScene extends Phaser.Scene {
     const spawn = area.entries.get(entry)
     if (!spawn) throw new Error('缺少入口 ' + area.key + '/' + entry)
     if (area.key === 'roof') return mountRoof(this, area, this.assets.enter(this, area).ground)
-    const street = import.meta.env.DEV && area.key === 'r08-road' ? road(this, area) : undefined
+    const street = import.meta.env.DEV && area.key === 'r08-road' ? road(this, area) : import.meta.env.DEV && area.key==='r08-junction' ? junction(this,area,spawn) : undefined
     if (street) area = street.area
     const movement = street?.movement ?? new MovementSystem(area, spawn)
     const interaction = new InteractionSystem(area, movement)

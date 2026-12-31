@@ -141,6 +141,8 @@ if (import.meta.env?.DEV ?? true) {
     id: 'r08-road', name: 'R08 · 连续街道 A–C', map: '/test-scenes/r08/street.tmj',
     frames: { fruit, crates, plants, bench },
   })
+  definitions.push({id:'r08-junction',name:'R08-D · 石街岔路',map:'/test-scenes/r08d/world.tmj'},
+    {id:'r08-inside',name:'R08-D · 北宅',map:'/test-scenes/r08d/inside.tmj',frames:homes.find(h=>h.id==='r07-farm')!.frames,player:{scale:1,stepLength:156}})
   for (const {id,name,map,frames,effects} of homes) definitions.push({
     id,name,map,frames,effects:effects.neutral?{neutral:effects.neutral}:{},camera:{width:1600,height:900,offsetY:115},player:{scale:1,stepLength:156}
   })
