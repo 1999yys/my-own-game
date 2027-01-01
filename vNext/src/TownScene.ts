@@ -1,3 +1,4 @@
+import { trafficArea, trafficLab } from '../test-scenes/r09/traffic-view'
 import { components } from '../test-scenes/r09/lab'
 import {junction,preload as prepareRoad} from '../test-scenes/r08d/view'
 import { road } from '../test-scenes/r08/road'
@@ -59,6 +60,8 @@ export class TownScene extends Phaser.Scene {
     if (area.key === 'roof') return mountRoof(this, area, this.assets.enter(this, area).ground)
     const street = import.meta.env.DEV && area.key === 'r08-road' ? road(this, area) : import.meta.env.DEV && area.key==='r08-junction' ? junction(this,area,spawn) : undefined
     if (street) area = street.area
+    const traffic = import.meta.env.DEV && area.key === 'r04-mills' && new URLSearchParams(location.search).has('d13')
+    if (traffic) area = trafficArea(area)
     const movement = street?.movement ?? new MovementSystem(area, spawn)
     const interaction = new InteractionSystem(area, movement)
     const pack = this.assets.enter(this, source, !!street)
@@ -96,9 +99,11 @@ export class TownScene extends Phaser.Scene {
       leaving = true
       this.scene.restart({ key, entry })
     }
+    const crowd = traffic ? trafficLab(this, area, movement, walker) : undefined
     const night = corridor(this, area)
     const use = () => {
       const target = interaction.nearby()
+      if (crowd) return crowd.use(target)
       if (room?.use()) return
       if (room && target) interaction.release()
       if (leaving || !target) return
@@ -140,6 +145,7 @@ export class TownScene extends Phaser.Scene {
     const life = new Life(this, area, movement.position, pack, (s) => hud.notice(s))
     const controls = new InputController(this, {
       click: (p) => {
+        if (crowd) return crowd.click(p, interaction.hit(p))
         if(room?.click(p))return
         if (life.occupied(interaction.hit(p))) return hud.notice('这个位置已经有人了')
         if (interaction.click(p)) {
@@ -153,6 +159,7 @@ export class TownScene extends Phaser.Scene {
       use,
       debug: () => hud.debug(),
       interrupt: () => {
+        crowd?.cancel()
         room?.interrupt()
         life.cancel()
         movement.cancel()
@@ -164,12 +171,14 @@ export class TownScene extends Phaser.Scene {
       const dt = Math.min(0.05, delta / 1000)
       const axis = room?.paused ? {x:0,y:0} : controls.axis()
       if (axis.x || axis.y) {
+        crowd?.cancel()
         room?.interrupt()
         seated = approachingSeat = false
         life.cancel()
         interaction.release()
       }
       movement.update(dt, axis)
+      if (crowd) seated = crowd.tick(dt)
       if (approachingSeat && !movement.path.length) {
         approachingSeat = false
         seated = interaction.nearby()?.kind === 'seat'
@@ -177,12 +186,13 @@ export class TownScene extends Phaser.Scene {
       const pose = life.update(dt, !!movement.path.length)
       if (life.sleeping) seated = approachingSeat = false
       if (!preview || !seated) this.player.sync(movement.position, world.occluder(), seated, pose)
+      crowd?.drawPlayer(seated)
       sample?.()
       camera.update(dt)
       street?.update()
       night?.update(interaction.nearby()?.uid)
       const target = interaction.nearby()
-      const label = preview?.(target, seated, dt)
+      const label = crowd?.label() ?? preview?.(target, seated, dt)
       hud.update(target, seated, life.active, life.sleeping, life.cleanPreview, label)
       room?.tick()
     }
@@ -190,6 +200,7 @@ export class TownScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.events.off(Phaser.Scenes.Events.UPDATE, tick)
       life.cancel()
+      crowd?.destroy()
       controls.destroy()
       camera.destroy()
       hud.destroy()

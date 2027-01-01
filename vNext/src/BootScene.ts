@@ -36,6 +36,24 @@ export class BootScene extends Phaser.Scene {
       this.registry.set('online', ok)
       document.getElementById('offline')!.hidden = ok
     })
+    const lab = import.meta.env.DEV && new URLSearchParams(location.search)
+    if (lab && lab.has('d13')) {
+      this.scene.start('town', { key: 'r04-mills' })
+      return
+    }
+    if (lab && (lab.has('c1') || lab.has('c234') || lab.has('c5'))) {
+      const panel = lab.has('c5')
+        ? import('../test-scenes/r09/distance-panel')
+        : lab.has('c234')
+        ? import('../test-scenes/r09/resident-panel')
+        : import('../test-scenes/r09/clock-panel')
+      void panel.then(({mount}) => {
+        const dispose = mount()
+        if (dispose) this.game.events.once('destroy', dispose)
+      })
+      this.scene.start('town', { key: 'r08-junction', entry: 'porch' })
+      return
+    }
     this.scene.start('town', { key: firstScene })
   }
 }

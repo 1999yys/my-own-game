@@ -1,3 +1,4 @@
+import { compatLab } from './compat-lab'
 import { frames, variants, options, lookKey, motion } from './motion'
 const action = import.meta.env.DEV && new URLSearchParams(location.search).has('b56')
 import type {} from './worker'
@@ -40,6 +41,8 @@ export function components(
   movement: MovementSystem,
   length: number,
 ) {
+  if (import.meta.env.DEV && new URLSearchParams(location.search).has('b58'))
+    return compatLab(scene, id, walker, movement, length)
   if (!action && !new URLSearchParams(location.search).has('b53')) return
   const clear = () => {
     for (const key of cache.keys()) scene.textures.remove(prefix + key)

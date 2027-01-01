@@ -97,18 +97,21 @@ export class MovementSystem {
   }
   // A* on visible corners. Commit only after reaching a valid goal.
   go(point: Point): boolean {
+    const route = this.plan(this.position, point)
+    if (!route) return false
+    this.route = route
+    return true
+  }
+  plan(start: Point, point: Point): Point[] | undefined {
     const end = this.snap(point)
-    if (!end) return false
-    const start = this.position
+    if (!end) return undefined
     if (this.clear(start, end)) {
-      this.route = [end]
-      return true
+      return [end]
     }
     if (this.detour) {
       const path = this.detour(start, end)
-      if (!path?.length) return false
-      this.route = path
-      return true
+      if (!path?.length) return undefined
+      return path
     }
     const nodes = [...this.corners, end]
     const prev = new Map<Point, Point>()
@@ -125,12 +128,11 @@ export class MovementSystem {
         }
       })
       const a = nodes[pick]
-      if (!a) return false
+      if (!a) return undefined
       if (a === end) {
         const path = [end]
         for (let p = prev.get(end); p; p = prev.get(p)) path.unshift(p)
-        this.route = path
-        return true
+        return path
       }
       open.delete(a)
       nodes.forEach((b, j) => {
@@ -143,7 +145,7 @@ export class MovementSystem {
         }
       })
     }
-    return false
+    return undefined
   }
   cancel() {
     this.route = []

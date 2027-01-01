@@ -1,0 +1,40 @@
+[
+  {
+    "id": "resident-1",
+    "name": "陈禾",
+    "appearance": {
+      "head": "A",
+      "clothing": "linen-old"
+    },
+    "relations": {
+      "resident-2": 7
+    },
+    "memories": [
+      "tea"
+    ],
+    "activity": "work",
+    "progress": 2,
+    "awards": 0
+  },
+  {
+    "id": "resident-2",
+    "appearance": {
+      "head": "A",
+      "clothing": "1"
+    }
+  },
+  {
+    "id": "resident-3",
+    "appearance": {
+      "head": "C",
+      "clothing": "3"
+    }
+  },
+  {
+    "id": "away",
+    "appearance": {
+      "head": "D",
+      "clothing": "1"
+    }
+  }
+]

@@ -1,0 +1,78 @@
+#c1 {
+  position: fixed;
+  right: 14px;
+  top: 12%;
+  z-index: 90;
+  width: min(324px, 94vw);
+  max-height: 84vh;
+  overflow: auto;
+  background: #142b29f5;
+  border: 1px solid #b89b65;
+  color: #ffe8bd;
+  padding: 14px;
+  border-radius: 9px;
+  font:
+    14px/1.65 SimSun,
+    serif;
+  box-shadow: 0 5px 24px #20140644;
+}
+#c1 summary {
+  cursor: pointer;
+  color: #e8bc77;
+  letter-spacing: 2px;
+}
+#c1 #date {
+  margin-top: 8px;
+}
+#c1 strong {
+  display: block;
+  font:
+    24px/1.45 Georgia,
+    serif;
+  color: #fff6e6;
+}
+#c1 button,
+#c1 select,
+#c1 input[type='time'] {
+  position: static;
+  transform: none;
+  font: 14px serif;
+  color: #fff1cc;
+  background: #304944;
+  border: 1px solid #827955;
+  border-radius: 4px;
+  padding: 6px;
+  margin: 3px 1px;
+  cursor: pointer;
+  color-scheme: dark;
+}
+#c1 button:hover,
+#c1 .on,
+#c1 #practice {
+  background: #88472f;
+}
+#c1 button:disabled {
+  opacity: 0.52;
+}
+#c1 progress {
+  width: 100%;
+  height: 7px;
+  accent-color: #e3bb75;
+}
+#c1 hr {
+  border: 0;
+  border-top: 1px solid #87734f;
+}
+#c1 pre {
+  font: 13px/1.65 monospace;
+  color: #ccdfd4;
+  margin: 6px 0;
+  min-height: 44px;
+}
+#c1 small {
+  color: #e4bc83;
+}
+#c1 #resolve {
+  background: #622e24;
+  padding: 3px;
+}

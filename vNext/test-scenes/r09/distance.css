@@ -1,0 +1,68 @@
+#c5 {
+  position: fixed;
+  right: 16px;
+  top: 16px;
+  z-index: 92;
+  width: min(448px, 96vw);
+  max-height: 94vh;
+  overflow: auto;
+  padding: 14px 18px;
+  background: #142c2bf7;
+  border: 1px solid #b89b65;
+  border-radius: 9px;
+  color: #f7ead2;
+  font:
+    14px/1.55 'Microsoft YaHei',
+    sans-serif;
+}
+#c5 summary,
+#c5 h3,
+#c5 b {
+  color: #f0c982;
+}
+#c5 summary {
+  font:
+    bold 20px/1.6 SimSun,
+    serif;
+  cursor: pointer;
+}
+#c5 button,
+#c5 select {
+  position: static;
+  background: #304944;
+  color: #ffebcc;
+  border: 1px solid #8a795e;
+  border-radius: 4px;
+  padding: 6px;
+  margin: 3px 1px;
+  font: 14px serif;
+  cursor: pointer;
+}
+#c5 button:hover,
+#c5 > div:nth-of-type(2) button:nth-child(2) {
+  background: #984a30;
+}
+#c5 h3,
+#c5 p {
+  margin: 6px 0;
+}
+#c5 section > div,
+#c5 article {
+  padding: 5px 0;
+  border-top: 1px solid #b3966355;
+}
+#c5 article {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+#c5 article p {
+  font-size: 13px;
+}
+#c5 small {
+  color: #b7d3c6;
+  font-size: 13px;
+}
+#c5 .cost {
+  color: #e8bc81;
+}

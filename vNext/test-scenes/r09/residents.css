@@ -1,0 +1,86 @@
+#c234 {
+  position: fixed;
+  right: 16px;
+  top: 16px;
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  width: min(412px, 96vw);
+  background: #132e2df7;
+  color: #f5e8ce;
+  border: 1px solid #b39663;
+  box-shadow: 0 4px 24px #27130744;
+  padding: 14px 18px;
+  border-radius: 9px;
+  font:
+    14px/1.55 'Microsoft YaHei',
+    sans-serif;
+  z-index: 91;
+}
+#c234 summary,
+#c234 header,
+#c234 b {
+  color: #f3cf91;
+}
+#c234 summary {
+  cursor: pointer;
+  font-size: 16px;
+}
+#c234 > summary {
+  font:
+    bold 20px/1.6 SimSun,
+    serif;
+}
+#c234 header,
+#c234 details {
+  margin-top: 9px;
+  padding: 6px 0;
+  border-top: 1px solid #b3966366;
+}
+#c234 article {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 5px 0;
+  border-top: 1px solid #b3966333;
+}
+#c234 img {
+  height: 72px;
+  width: 58px;
+  object-fit: contain;
+}
+#c234 small {
+  color: #b3cfc1;
+  font-size: 13px;
+}
+#c234 nav {
+  display: flex;
+  gap: 4px;
+  margin: 8px 0;
+}
+#c234 button,
+#c234 select {
+  position: static;
+  background: #304944;
+  color: #ffebcc;
+  border: 1px solid #8a795e;
+  border-radius: 4px;
+  padding: 5px 7px;
+  font: 14px serif;
+  cursor: pointer;
+}
+#c234 button:first-child,
+#c234 button:hover {
+  background: #97472d;
+}
+#c234 form {
+  line-height: 2.2;
+}
+#c234 input {
+  accent-color: #bd6734;
+}
+#c234 details {
+  margin-top: 10px;
+}
+#c234 details summary {
+  font-size: 14px;
+}

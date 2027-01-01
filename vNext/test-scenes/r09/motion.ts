@@ -21,11 +21,11 @@ export const options = { small: false, adapt: false }
 export function lookKey(i: number, small = options.small) {
   return variants[i] + (small ? '95' : '100')
 }
-export function gait(x: number, y: number) {
+export function gait(x: number, y: number, track = false) {
   let phase = 0,
     direction = 0,
     distance = 0
-  return (px: number, py: number, length: number) => {
+  return (px: number, py: number, length: number, stride = 1) => {
     const dx = px - x,
       dy = py - y,
       d = Math.hypot(dx, dy)
@@ -33,7 +33,7 @@ export function gait(x: number, y: number) {
     y = py
     if (d < 0.001) {
       phase = 0
-      return direction
+      return track ? direction * 10 + 4 : direction
     }
     const side = Math.abs(dx) > 0.75 * Math.abs(dy)
     const next = side ? (dx > 0 ? 6 : 9) : dy > 0 ? 0 : 3
@@ -44,8 +44,10 @@ export function gait(x: number, y: number) {
     )
       phase = 0
     direction = next
-    distance = options.adapt ? Math.max(side ? 78 : 72, (length * (side ? 100 : 80)) / 156) : length
-    phase = (phase + d / distance) % 1
+    distance =
+      track || options.adapt ? Math.max(side ? 78 : 72, (length * (side ? 100 : 80)) / 156) : length
+    phase = (phase + d / (distance * stride)) % 1
+    if (track) return direction * 10 + Math.floor(phase * 4)
     return direction + [1, 0, 2, 0][Math.floor(phase * 4)]!
   }
 }
