@@ -37,6 +37,13 @@ export class BootScene extends Phaser.Scene {
       document.getElementById('offline')!.hidden = ok
     })
     const lab = import.meta.env.DEV && new URLSearchParams(location.search)
+    if (lab && lab.has('f4')) {
+      void import('../test-scenes/r09/f4-view').then(({experiment}) => {
+        this.registry.set('f4',experiment())
+        this.scene.start('town',{key:firstScene})
+      })
+      return
+    }
     if(lab && lab.has('d24') && !lab.has('bench')){
       this.scene.start('town',{key:'r08-junction'})
       return

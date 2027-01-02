@@ -46,7 +46,7 @@ export function corridor(scene: Phaser.Scene, a: Area) {
     },
   }
 }
-export function mountRoof(scene: Phaser.Scene, a: Area, ground: string) {
+export function mountRoof(scene: Phaser.Scene, a: Area, ground: string, rehearsal?: (scene: Phaser.Scene, leave: () => void, back: () => void) => Pick<ReturnType<typeof panel>, 'bar'|'end'|'tick'>) {
   const exit = a.targets.find((t) => t.connection === 'C08')!
   if (exit.kind !== 'door') throw Error('C08')
   const back = () => scene.scene.restart({ key: exit.to, entry: exit.entry })
@@ -90,7 +90,7 @@ export function mountRoof(scene: Phaser.Scene, a: Area, ground: string) {
       })
     })
   }
-  const ui = panel(scene, 'roof', leave)
+  const ui = rehearsal?.(scene, () => leave(), () => scene.scene.restart({key:'street'})) ?? panel(scene, 'roof', leave)
   const quiet = sound(scene, ui.bar)
   scene.cameras.main.fadeIn(420, 12, 20, 29)
   const key = (e: KeyboardEvent) => {

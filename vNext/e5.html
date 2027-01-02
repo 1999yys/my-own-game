@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><title>江湖见闻录 · R09-E5</title
+  ><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body {
+      margin: 0;
+      background: #192f30;
+      color: #403628;
+      font:
+        17px/1.65 KaiTi,
+        STKaiti,
+        serif;
+    }
+    main {
+      max-width: 1120px;
+      margin: 4vh auto;
+      background: #f4ecd9;
+      border: 5px double #b59769;
+      box-shadow: 0 16px 50px #101d20;
+    }
+    header,
+    footer {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 13px 26px;
+      gap: 6px;
+    }
+    header {
+      background: #254445;
+      color: #f6eace;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: normal;
+      letter-spacing: 5px;
+      margin: 0 auto 0 0;
+    }
+    section {
+      display: grid;
+      grid-template-columns: 38% 1fr;
+    }
+    article,
+    aside,
+    details {
+      padding: 20px 26px;
+    }
+    aside {
+      border-right: 1px solid #c4af87;
+      background: #ede1c8;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 21px;
+      color: #883d27;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      font-size: 16px;
+      padding: 5px 11px;
+      background: #fff9e9;
+      color: #3e3729;
+      border: 1px solid #b7a585;
+      border-radius: 3px;
+      margin: 3px;
+      cursor: pointer;
+    }
+    button:hover,
+    button.active {
+      background: #285957;
+      color: white;
+    }
+    button.primary {
+      background: #943e28;
+      color: white;
+    }
+    button:disabled {
+      opacity: 0.48;
+      cursor: default;
+    }
+    blockquote {
+      padding: 14px 18px;
+      border-left: 3px solid #aa6339;
+      background: #e9dfc9;
+      margin: 13px 0;
+    }
+    small {
+      color: #695942;
+    }
+    hr,
+    footer,
+    details {
+      border: 0;
+      border-top: 1px solid #c6b28d;
+    }
+    hr {
+      margin: 15px 0;
+    }
+    summary {
+      cursor: pointer;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font: 14px/1.6 monospace;
+    }
+    #list {
+      max-height: 320px;
+      overflow: auto;
+    }
+    #list button {
+      margin: 2px 0;
+      padding: 2px 9px;
+      line-height: 1.4;
+      display: block;
+      text-align: left;
+      width: 97%;
+    }
+    input {
+      width: 88%;
+    }
+    #log {
+      color: #315653;
+      min-height: 54px;
+    }
+    @media (max-width: 760px) {
+      section {
+        display: block;
+      }
+      main {
+        margin: 0;
+      }
+    }
+    #pager {
+      font-size: 14px;
+    }
+    #pager button {
+      font-size: 14px;
+      padding: 4px 7px;
+    }
+  </style>
+  <main></main>
+  <script type="module">
+    if (import.meta.env.DEV) import('/test-scenes/r09/e5-panel.ts')
+  </script>
+</html>

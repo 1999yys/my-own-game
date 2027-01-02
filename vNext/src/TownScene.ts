@@ -54,12 +54,15 @@ export class TownScene extends Phaser.Scene {
   }
   private mount(area: Area, entry: string) {
     const lab = import.meta.env.DEV ? (area.key === 'r02-home' ? home(this,area) : visit(this,area)) : undefined
+    const f4: ReturnType<typeof import('../test-scenes/r09/f4-view').experiment> | undefined =
+      import.meta.env.DEV ? this.registry.get('f4') : undefined
     const source = area
+    if (f4 && area.key === 'street') area = f4.street(area)
     if (lab) area = lab.area
     const journey = import.meta.env.DEV && new URLSearchParams(location.search).has('d24') && ['r08-junction','r08-inside'].includes(area.key)
     const spawn = journey && area.key==='r08-inside'?{x:851,y:742,face:'back'}:journey && entry==='porch'?{x:2240,y:532,face:'front'}:area.entries.get(entry)
     if (!spawn) throw new Error('缺少入口 ' + area.key + '/' + entry)
-    if (area.key === 'roof') return mountRoof(this, area, this.assets.enter(this, area).ground)
+    if (area.key === 'roof') return mountRoof(this, area, this.assets.enter(this, area).ground, f4?.roof)
     const street = import.meta.env.DEV && area.key === 'r08-road' ? road(this, area) : import.meta.env.DEV && area.key==='r08-junction' ? junction(this,area,spawn) : undefined
     if (street) area = street.area
     const traffic = import.meta.env.DEV && area.key === 'r04-mills' && /\b(d13|d24)\b/.test(location.search)
@@ -103,9 +106,11 @@ export class TownScene extends Phaser.Scene {
     }
     const trip = journey ? tripView(this,area,movement) : undefined
     const crowd = traffic ? trafficLab(this, area, movement, walker) : undefined
+    const chat = area.key === 'street' ? f4?.mount(this, area, movement, change) : undefined
     const night = corridor(this, area)
     const use = () => {
       const target = interaction.nearby()
+      if (chat?.use(target)) return
       if (crowd) return crowd.use(target)
       if (room?.use()) return
       if (room && target) interaction.release()
@@ -149,6 +154,7 @@ export class TownScene extends Phaser.Scene {
     const life = new Life(this, area, movement.position, pack, (s) => hud.notice(s))
     const controls = new InputController(this, {
       click: (p) => {
+        chat?.close()
         trip?.manual()
         if (crowd) return crowd.click(p, interaction.hit(p))
         if(room?.click(p))return
@@ -164,6 +170,7 @@ export class TownScene extends Phaser.Scene {
       use,
       debug: () => hud.debug(),
       interrupt: () => {
+        chat?.close()
         trip?.manual()
         crowd?.cancel()
         room?.interrupt()
@@ -200,7 +207,7 @@ export class TownScene extends Phaser.Scene {
       street?.update()
       night?.update(interaction.nearby()?.uid)
       const target = interaction.nearby()
-      const label = crowd?.label() ?? preview?.(target, seated, dt)
+      const label = chat?.tick(target) ?? crowd?.label() ?? preview?.(target, seated, dt)
       hud.update(target, seated, life.active, life.sleeping, life.cleanPreview, label)
       room?.tick()
     }
