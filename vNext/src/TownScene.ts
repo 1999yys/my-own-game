@@ -1,3 +1,4 @@
+import {tripView} from '../test-scenes/r09/trip-view'
 import { trafficArea, trafficLab } from '../test-scenes/r09/traffic-view'
 import { components } from '../test-scenes/r09/lab'
 import {junction,preload as prepareRoad} from '../test-scenes/r08d/view'
@@ -55,12 +56,13 @@ export class TownScene extends Phaser.Scene {
     const lab = import.meta.env.DEV ? (area.key === 'r02-home' ? home(this,area) : visit(this,area)) : undefined
     const source = area
     if (lab) area = lab.area
-    const spawn = area.entries.get(entry)
+    const journey = import.meta.env.DEV && new URLSearchParams(location.search).has('d24') && ['r08-junction','r08-inside'].includes(area.key)
+    const spawn = journey && area.key==='r08-inside'?{x:851,y:742,face:'back'}:journey && entry==='porch'?{x:2240,y:532,face:'front'}:area.entries.get(entry)
     if (!spawn) throw new Error('缺少入口 ' + area.key + '/' + entry)
     if (area.key === 'roof') return mountRoof(this, area, this.assets.enter(this, area).ground)
     const street = import.meta.env.DEV && area.key === 'r08-road' ? road(this, area) : import.meta.env.DEV && area.key==='r08-junction' ? junction(this,area,spawn) : undefined
     if (street) area = street.area
-    const traffic = import.meta.env.DEV && area.key === 'r04-mills' && new URLSearchParams(location.search).has('d13')
+    const traffic = import.meta.env.DEV && area.key === 'r04-mills' && /\b(d13|d24)\b/.test(location.search)
     if (traffic) area = trafficArea(area)
     const movement = street?.movement ?? new MovementSystem(area, spawn)
     const interaction = new InteractionSystem(area, movement)
@@ -99,6 +101,7 @@ export class TownScene extends Phaser.Scene {
       leaving = true
       this.scene.restart({ key, entry })
     }
+    const trip = journey ? tripView(this,area,movement) : undefined
     const crowd = traffic ? trafficLab(this, area, movement, walker) : undefined
     const night = corridor(this, area)
     const use = () => {
@@ -127,6 +130,7 @@ export class TownScene extends Phaser.Scene {
         }
         seated = !seated
       } else if (target.kind === 'door') {
+        if (trip?.yieldDoor()) return hud.notice('请稍让开，等里面的人出来再按 E')
         if (target.connection === 'C08' && !night?.gate()) return
         if (target.private && !(import.meta.env.DEV && this.registry.get('debug')))
           hud.notice('轻叩门扉，屋内无人应答。')
@@ -145,6 +149,7 @@ export class TownScene extends Phaser.Scene {
     const life = new Life(this, area, movement.position, pack, (s) => hud.notice(s))
     const controls = new InputController(this, {
       click: (p) => {
+        trip?.manual()
         if (crowd) return crowd.click(p, interaction.hit(p))
         if(room?.click(p))return
         if (life.occupied(interaction.hit(p))) return hud.notice('这个位置已经有人了')
@@ -159,6 +164,7 @@ export class TownScene extends Phaser.Scene {
       use,
       debug: () => hud.debug(),
       interrupt: () => {
+        trip?.manual()
         crowd?.cancel()
         room?.interrupt()
         life.cancel()
@@ -171,6 +177,7 @@ export class TownScene extends Phaser.Scene {
       const dt = Math.min(0.05, delta / 1000)
       const axis = room?.paused ? {x:0,y:0} : controls.axis()
       if (axis.x || axis.y) {
+        trip?.manual()
         crowd?.cancel()
         room?.interrupt()
         seated = approachingSeat = false
@@ -178,6 +185,7 @@ export class TownScene extends Phaser.Scene {
         interaction.release()
       }
       movement.update(dt, axis)
+      trip?.tick(dt)
       if (crowd) seated = crowd.tick(dt)
       if (approachingSeat && !movement.path.length) {
         approachingSeat = false

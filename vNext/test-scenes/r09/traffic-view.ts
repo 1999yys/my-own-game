@@ -1,3 +1,4 @@
+import { District } from './distance'
 import type Phaser from 'phaser'
 import type { Area, Point, Target } from '../../src/MapLoader'
 import type { MovementSystem } from '../../src/MovementSystem'
@@ -32,10 +33,29 @@ export function trafficLab(
   nav: MovementSystem,
   walker: Phaser.GameObjects.Image[],
 ) {
+  const q = new URLSearchParams(location.search),
+    modern = q.has('d24')
+  let stagger = false,
+    arrivals = 0,
+    peak = 0,
+    started = 0,
+    lastStart = 0,
+    boundary = 0,
+    back = 0,
+    peakFrame = 0
+  const recovering = new Set<string>()
+  let east = 0,
+    west = 0,
+    recovered = 0
+  const completed = new Set<string>()
+  let world = modern ? new District(Number(q.get('pop') || 100)) : undefined
+  world?.partition()
+  const waiting = new Map<string, number>()
+  let serial = 0
   const panel = document.createElement('div')
   panel.id = 'd13'
   panel.style.cssText =
-    'position:fixed;z-index:201;bottom:4px;left:50%;transform:translateX(-50%);color:#ffe5bd;background:#291f19ed;font:14px/1.7 serif;border:1px solid #967448;border-radius:6px;padding:6px 12px;width:660px;text-align:center;white-space:nowrap'
+    'position:fixed;z-index:201;bottom:4px;left:50%;transform:translateX(-50%);color:#ffe5bd;background:#291f19ed;font:14px/1.7 serif;border:1px solid #967448;border-radius:6px;padding:6px 12px;width:min(94vw,780px);text-align:center;white-space:nowrap'
   document.body.append(panel)
   const info = document.createElement('div')
   const button = (name: string, fn: () => void) => {
@@ -54,7 +74,7 @@ export function trafficLab(
     mode = 0,
     time = 0,
     book = new Book(),
-    flow = new Traffic(nav),
+    flow = new Traffic(nav, modern && !q.has('legacy')),
     people: Actor[] = [],
     gate = '',
     message = '',
@@ -85,6 +105,7 @@ export function trafficLab(
       book.release(t)
       log(id + ' 释放 ' + t.slot.uid)
     }
+    waiting.delete(id)
     if (id === player) {
       pending = undefined
       nav.cancel()
@@ -92,6 +113,12 @@ export function trafficLab(
   }
   function request(id: string, s: Slot, a?: Actor) {
     if (book.owners.get(id)?.slot.uid === s.uid) return true
+    if (modern && id === player) {
+      cancel()
+      pending = { slot: s, end: time + 12 }
+      waiting.set(id, time)
+      return true
+    }
     if (book.slots.has(s.uid)) {
       if (id === player) {
         cancel()
@@ -125,6 +152,7 @@ export function trafficLab(
       return
     }
     if (nav.go(point)) {
+      waiting.delete(player)
       pending = undefined
       const old = book.owners.get(player)
       if (old) book.release(old)
@@ -137,7 +165,8 @@ export function trafficLab(
     if (!flow.route(a, { x, y })) {
       a.phase = '结束'
       log(a.id + ' 不可达')
-    }
+    } else if (flow.lanes && phase === '往返')
+      flow.strip(a, 211, 297, { left: 80, right: 1580 })
   }
   function add(id: string, x: number, y: number, speed = params.slow) {
     const a = actor(id, x, y, speed)
@@ -149,10 +178,19 @@ export function trafficLab(
     // Keep the interaction prompt clear during facility trials.
     panel.style.top = n === 2 || n === 3 ? '8px' : 'auto'
     panel.style.bottom = n === 2 || n === 3 ? 'auto' : '4px'
+    waiting.clear()
+    completed.clear()
+    recovering.clear()
+    east = west = recovered = 0
+    arrivals = peak = started = lastStart = boundary = back = peakFrame = 0
+    if (world && n >= 4 && n <= 8 && !dead) {
+      world = new District(world.ids.size)
+      world.partition()
+    }
     mode = n
     cancel()
     book = new Book()
-    flow = new Traffic(nav)
+    flow = new Traffic(nav, modern && !q.has('legacy'))
     time = passed = 0
     gate = ''
     message = ''
@@ -183,16 +221,20 @@ export function trafficLab(
       }
       log('点凳或井参与，点地或按 E 取消')
     } else {
-      const count = [0, 10, 30][n - 4]!
+      const count = [0, 10, 30, 60, 100][n - 4] ?? 0
       for (let i = 0; i < count; i++) {
-        const row = Math.floor(i / 10)
+        const cols = Math.max(10, Math.ceil(count / 3)),
+          row = Math.floor(i / cols)
         const a = add(
           '行' + i,
-          120 + (i % 10) * 152,
+          120 + ((i % cols) * 1368) / (cols - 1),
           211 + row * 43,
           params.slow + (i % 4) * 18,
         )
-        send(a, '往返', i % 2 ? 80 : 1580, a.y)
+        if (modern) {
+          a.phase = '待发'
+          a.goal = { x: i % 2 ? 80 : 1580, y: a.y }
+        } else send(a, '往返', i % 2 ? 80 : 1580, a.y)
       }
     }
     people = order(people)
@@ -207,11 +249,54 @@ export function trafficLab(
     }
   }
   names.forEach((s, i) => button(s, () => reset(i)))
+  if (modern) {
+    button('60 人', () => reset(7))
+    button('100 人', () => reset(8))
+    button('错峰/齐发', () => {
+      stagger = !stagger
+      reset(mode)
+    })
+    button('候补', () => {
+      const x = [275, 355, 435, 515].find((x) =>
+        [p, ...people].every(
+          (b) => Math.hypot(x - b.x, 735 - b.y) > params.gap,
+        ),
+      )
+      if (x === undefined) return log('候位区已满')
+      const a = add('候' + ++serial, x, 735, 145)
+      a.phase = '排队'
+      a.wake = time + 12
+    })
+  }
+  if (modern) {
+    for (const [name, index] of [
+      ['双席', 9],
+      ['单席', 10],
+      ['井边', 11],
+    ] as const)
+      button(name, () => reset(index))
+    panel.style.whiteSpace = 'normal'
+  }
+
   button('堵口', () => click({ x: 810, y: 630 }))
   button('改道', divert)
   button('重置', () => reset(mode))
   panel.append(info)
   const report = () => ({
+    arrivals,
+    east,
+    west,
+    recovered,
+    unique: completed.size,
+    peak,
+    peakFrame,
+    lastStart,
+    started,
+    stagger,
+    boundary,
+    back,
+    due: world?.stats.due,
+    woken: world?.stats.woken.size,
     violations,
     activeFrames,
     mode,
@@ -262,7 +347,16 @@ export function trafficLab(
   function done(a: Actor) {
     switch (a.phase) {
       case '往返':
-        send(a, '往返', a.goal.x === 80 ? 1580 : 80, a.goal.y)
+        arrivals++
+        if (a.goal.x > 810) east++
+        else west++
+        if (recovering.delete(a.id)) recovered++
+        completed.add(a.id)
+        if (modern && !q.has('legacy')) {
+          a.goal = { x: a.goal.x === 80 ? 1580 : 80, y: a.goal.y }
+          a.phase = '续行'
+          a.wake = time
+        } else send(a, '往返', a.goal.x === 80 ? 1580 : 80, a.goal.y)
         break
       case '歇脚':
         a.phase = '暂歇'
@@ -301,6 +395,7 @@ export function trafficLab(
     if (a.phase === '折返' && time >= a.wake)
       send(a, '往返', a.goal.x === 80 ? 1580 : 80, a.goal.y)
     if (a.phase === '暂歇' && time >= a.wake) send(a, '离场', 1560, 290)
+    if (modern && a.phase === '排队') return
     if (a.phase === '排队') {
       const slot = (mode === 2 ? seats : [well]).find(
         (s) => !book.slots.has(s.uid),
@@ -315,6 +410,14 @@ export function trafficLab(
       }
     }
     if (a.phase === '让行') {
+      if (
+        modern &&
+        a.x > 810 &&
+        people.some(
+          (o) => o.x < 810 && o.phase === '候门' && time < a.wake - 10,
+        )
+      )
+        return
       if (time >= a.wake) {
         send(a, '离场', a.x < 800 ? 105 : 1540, 720)
         log(a.id + ' 久候离开')
@@ -338,6 +441,14 @@ export function trafficLab(
         return
       }
       if (a.phase === '往返') {
+        if (modern && !q.has('legacy')) {
+          recovering.add(a.id)
+          a.phase = '续行'
+          a.wake = time + 0.25 + (a.speed % 17) * 0.03
+          a.intent = '受阻稍候'
+          log(a.id + ' 受阻超时')
+          return
+        }
         a.phase = '折返'
         a.intent = '受阻改道'
         a.wake = time + 0.6
@@ -357,7 +468,7 @@ export function trafficLab(
     if (!ready) return false
     time += dt
     const stamp = performance.now()
-    if (last && samples.length < 7200) samples.push(stamp - last)
+    if (last && samples.length < 20000) samples.push(stamp - last)
     last = stamp
     for (const t of book.expire(time)) {
       if (t.id === player) nav.cancel()
@@ -365,7 +476,91 @@ export function trafficLab(
       if (a) send(a, '离场', 100, 735)
       log(t.id + (t.using ? ' 完成' : ' 预约超时'))
     }
-    if (pending) {
+    const before = flow.stats.plans
+    if (world) {
+      const prev = time - dt
+      if (mode >= 4 && mode <= 8 && time < 60)
+        world.advance(world.now + Math.round(dt * 8000000))
+      if (prev < 4 && time >= 4) {
+        const t = performance.now()
+        world.relocate('邻镇')
+        boundary = performance.now() - t
+      }
+      if (prev < 9 && time >= 9) {
+        const t = performance.now()
+        world.relocate('石街')
+        back = performance.now() - t
+      }
+      let budget = stagger ? 3 : Infinity
+      const batch = performance.now()
+      for (const a of people)
+        if (a.phase === '待发' && budget-- > 0) {
+          send(a, '往返', a.goal.x, a.goal.y)
+          started++
+          lastStart = time
+        }
+      peak = Math.max(peak, flow.stats.plans - before)
+      peakFrame = Math.max(peakFrame, performance.now() - batch)
+      // Someone can step into a stand after the reservation was issued.
+      for (const ticket of book.slots.values()) {
+        if (ticket.using) continue
+        const a = people.find((o) => o.id === ticket.id)
+        const others = a ? [p, ...people.filter((o) => o !== a)] : people
+        if (
+          !others.some(
+            (o) =>
+              Math.hypot(o.x - ticket.slot.stand.x, o.y - ticket.slot.stand.y) <
+              params.gap,
+          )
+        )
+          continue
+        book.release(ticket)
+        if (a) {
+          a.path = []
+          a.phase = '排队'
+          a.intent = '站位受阻'
+        } else {
+          nav.cancel()
+          pending = { slot: ticket.slot, end: ticket.end }
+        }
+        waiting.set(ticket.id, ticket.end - params.lease)
+      }
+      for (const a of people)
+        if (a.phase === '排队' && !waiting.has(a.id)) waiting.set(a.id, time)
+      if (!pending) waiting.delete(player)
+      for (const [id] of [...waiting].sort(
+        ([a, t], [b, u]) => t - u || a.localeCompare(b),
+      )) {
+        const a = people.find((p) => p.id === id)
+        const choices = a
+          ? mode === 3 || mode === 11
+            ? [well]
+            : mode === 10
+              ? seats.slice(0, 1)
+              : seats
+          : pending
+            ? [pending.slot]
+            : []
+        const spot = choices.find((slot) =>
+          book.available(slot, [
+            ...people.filter((o) => o !== a),
+            ...(a ? [p] : []),
+          ]),
+        )
+        if (time >= (a?.wake ?? pending?.end ?? 0)) {
+          cancel(id)
+          if (a) send(a, '离场', 100, 735)
+          log(id + ' 站位受阻超时')
+        } else if (spot) {
+          if (a) request(id, spot, a)
+          else {
+            cancel()
+            if (nav.go(spot.stand)) book.reserve(id, spot, time)
+          }
+        } else if (a) a.intent = '等候空位/让开'
+      }
+    }
+    if (!modern && pending) {
       if (pending.end <= time) {
         pending = undefined
         log('等候超时')
@@ -375,6 +570,16 @@ export function trafficLab(
     const mine = book.owners.get(player)
     if (mine && !mine.using && !nav.path.length && book.arrive(mine, p, time))
       log('玩家 使用 ' + mine.slot.uid)
+    if (modern && !q.has('legacy')) {
+      flow.budget = 3
+      for (const a of people
+        .filter((o) => o.phase === '续行' && o.wake <= time)
+        .sort((a, b) => a.wake - b.wake)) {
+        if (!flow.budget) break
+        flow.budget--
+        send(a, '往返', a.goal.x, a.goal.y)
+      }
+    }
     flow.index([p, ...people])
     for (const [i, a] of people.entries()) {
       update(a, dt)
@@ -418,7 +623,8 @@ export function trafficLab(
         )
         .join(' · ')
       info.innerText =
-        names[mode] +
+        (names[mode] ?? ['60 人', '100 人', '双席', '单席', '井边'][mode - 7]) +
+        (modern && mode >= 4 ? (stagger ? ' 错峰' : ' 齐发') : '') +
         '  ｜  ' +
         people.length +
         ' 人  ' +

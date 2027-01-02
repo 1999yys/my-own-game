@@ -17,6 +17,12 @@ export type Ticket = { slot: Slot; id: string; using: boolean; end: number }
 export class Book {
   slots = new Map<string, Ticket>()
   owners = new Map<string, Ticket>()
+  available(slot: Slot, blockers: Point[]) {
+    return (
+      !this.slots.has(slot.uid) &&
+      !blockers.some((p) => dist(p, slot.stand) < params.gap)
+    )
+  }
   reserve(id: string, slot: Slot, time: number) {
     if (this.slots.has(slot.uid) || this.owners.has(id)) return
     const t = { slot, id, using: false, end: time + params.lease }
@@ -62,6 +68,7 @@ export function actor(id: string, x: number, y: number, speed: number) {
     best: Infinity,
     stall: 0,
     retried: false,
+    circuit: false,
     soft: 0,
     side: 0,
     until: 0,
@@ -83,8 +90,12 @@ export class Traffic {
     steps: 0,
     planMs: 0,
   }
-  constructor(readonly nav: MovementSystem) {}
+  constructor(
+    readonly nav: MovementSystem,
+    readonly lanes = false,
+  ) {}
   route(a: Actor, p: Point, retry = false) {
+    a.circuit = false
     this.stats.plans++
     if (retry) this.stats.replans++
     const start = performance.now()
@@ -100,6 +111,34 @@ export class Traffic {
     }
     return !!path
   }
+  // A shared two-way strip. Arrive on the original point, then complete the turn.
+  strip(
+    a: Actor,
+    top: number,
+    bottom: number,
+    bounds: { left: number; right: number },
+  ) {
+    this.left = bounds.left
+    this.right = bounds.right
+    const east = a.goal.x === this.right
+    const route: Point[] = []
+    const lane = east ? bottom : top
+    const turn = a.x === this.left || a.x === this.right
+    const approach = turn ? 0 : Math.min(32, Math.abs(a.goal.x - a.x))
+    if (a.y !== lane)
+      route.push({ x: a.x + (east ? approach : -approach), y: lane })
+    if (lane !== a.goal.y) route.push({ x: a.goal.x, y: lane })
+    route.push(a.goal)
+    let p: Point = a
+    for (const b of route) {
+      if (!this.nav.clear(p, b)) return
+      p = b
+    }
+    a.path = route
+    a.circuit = true
+  }
+  left = 0
+  right = 0
   index(points: Point[]) {
     this.grid.clear()
     for (const p of points) {
@@ -110,6 +149,7 @@ export class Traffic {
       else this.grid.set(k, [p])
     }
   }
+  budget = Infinity
   step(a: Actor, dt: number, time: number, narrow: boolean) {
     const t = a.path[0]
     if (!t) return 'arrived'
@@ -138,14 +178,28 @@ export class Traffic {
       a.soft = time + 1.1
       this.stats.relax++
     }
+    const queued =
+      a.circuit &&
+      (Math.abs(dy) < 0.001 || a.x === this.left || a.x === this.right) &&
+      !near.includes(this.nav.position)
+    const split =
+      this.lanes &&
+      !narrow &&
+      Math.abs(dx) > 0.8 &&
+      d > 72 &&
+      near.some((b) => 'goal' in b && ((b.goal as Point).x - b.x) * dx < 0)
     const side = time < a.until ? a.side : 1
-    for (const angle of narrow
+    for (const angle of narrow || queued
       ? [0]
       : [
+          ...(split ? [0.57] : []),
           0,
           side * 0.83,
           side * 1.36,
           ...(time < a.until ? [] : [-0.95, -1.36]),
+          ...(this.lanes && a.stall > 0.15
+            ? [1.62, -1.62, 2.2, -2.2, 2.8, -2.8, Math.PI]
+            : []),
         ]) {
       const vx = dx * Math.cos(angle) - dy * Math.sin(angle),
         vy = dy * Math.cos(angle) + dx * Math.sin(angle)
@@ -160,10 +214,16 @@ export class Traffic {
             'path' in b &&
             Array.isArray(b.path) &&
             b.path.length > 0
-          const gap = soft ? 23 : params.gap
+          const gap = soft
+            ? 23
+            : a.circuit && b !== this.nav.position
+              ? 26
+              : params.gap
           return (
             dist(p, b) < Math.min(r, gap) - 1e-6 ||
-            (close > 0 && r < gap + (soft ? 3 : 9) && close > r * 0.84)
+            (close > 0 &&
+              r < gap + (a.circuit ? 0 : soft ? 3 : 9) &&
+              close > r * 0.84)
           )
         })
       )
@@ -194,7 +254,13 @@ export class Traffic {
       a.path = []
       return 'blocked'
     }
-    if (a.stall >= params.retry && !a.retried) {
+    if (
+      !a.circuit &&
+      a.stall >= params.retry &&
+      !a.retried &&
+      this.budget > 0
+    ) {
+      this.budget--
       a.retried = true
       if (!this.route(a, a.goal, true)) return 'blocked'
     }

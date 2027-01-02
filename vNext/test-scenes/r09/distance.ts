@@ -52,7 +52,13 @@ type Data = {
   visits: number
   fund: number
 }
-type Snapshot = { version: 1; data: Data; time: State; pending: Occurrence[] }
+type Snapshot = {
+  batching?: { count: number; visible: number }
+  version: 1
+  data: Data
+  time: State
+  pending: Occurrence[]
+}
 const travel = '探访玩家'
 export function releaseGuest(p: Person) {
   if (!p.temporary) return false
@@ -225,11 +231,23 @@ export class District {
     for (const h of data.homes) this.homes.set(h.id, h)
     this.clock = new WorldClock(pending, limit, (e) => this.dispatch(e), time)
     this.focus()
+    if (snapshot?.batching) {
+      this.partition(snapshot.batching.count)
+      this.visibleBatch = snapshot.batching.visible
+    }
   }
   save() {
     const { cursor, ...rest } = this.clock.s
     const snap: Snapshot = {
       version: 1,
+      ...(this.batches
+        ? {
+            batching: {
+              count: this.batches.length,
+              visible: this.visibleBatch,
+            },
+          }
+        : {}),
       data: this.data,
       time: { ...rest, cursor: 0, log: [] },
       pending: this.clock.queue.slice(cursor),
@@ -270,6 +288,10 @@ export class District {
   // Count only boundaries in (through, now]. Each completed shift pays one ration.
   private settle(p: Person) {
     if (p.through >= this.now) return
+    if (!p.home || !this.homes.has(p.home)) {
+      p.through = this.now
+      return
+    }
     const h = this.homes.get(p.home)!
     const count = (m: number) =>
       occurrences(this.now, m) - occurrences(p.through, m)
@@ -286,7 +308,7 @@ export class District {
   }
   private family(id: string) {
     const p = this.ids.get(id)!
-    for (const member of this.homes.get(p.home)!.members) {
+    for (const member of this.homes.get(p.home)?.members ?? [id]) {
       const relative = this.ids.get(member)!
       if (relative.location !== this.data.region) this.stats.woken.add(member)
       this.settle(relative)
@@ -316,7 +338,7 @@ export class District {
       if (
         p.site === e.label &&
         p.ties.length &&
-        this.homes.get(p.home)!.money >= 20
+        (this.homes.get(p.home)?.money ?? 0) >= 20
       ) {
         p.site = '粮行'
         p.job = '记账'
@@ -335,7 +357,8 @@ export class District {
     }
     const p = this.family(e.place)
     if (e.id.startsWith('grant/')) {
-      const h = this.homes.get(p.home)!
+      const h = this.homes.get(p.home)
+      if (!h) return
       this.stats.decisions++
       if (d.fund >= h.members.length && h.food <= 6) {
         d.fund -= h.members.length
@@ -411,7 +434,31 @@ export class District {
       if (next % day === 0) this.recover()
     }
   }
+  // Optional rotating household batches. Events still settle their entire family first.
+  private batches?: string[][]
+  private visibleBatch = 0
+  partition(count = 32) {
+    this.visibleBatch = 0
+    const groups = new Map<string, number>()
+    this.batches = Array.from({ length: count }, () => [])
+    for (const p of this.ids.values()) {
+      const key = this.homes.has(p.home) ? 'family/' + p.home : 'person/' + p.id
+      if (!groups.has(key)) groups.set(key, groups.size % count)
+      this.batches[groups.get(key)!]!.push(p.id)
+    }
+  }
+  visitBatch(i: number) {
+    if (!this.batches?.[i]) throw RangeError('街区未登记')
+    this.visibleBatch = i
+    for (const id of this.batches[i]!) this.settle(this.ids.get(id)!)
+  }
   private recover() {
+    if (this.batches) {
+      const visible = this.visibleBatch
+      this.visitBatch(Math.floor(this.now / day) % this.batches.length)
+      this.visitBatch(visible)
+      return
+    }
     for (const id of this.regions[this.data.region])
       this.settle(this.ids.get(id)!)
   }
